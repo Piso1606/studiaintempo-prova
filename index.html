@@ -534,10 +534,12 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
 {
 /* ---------- versione ed errori ----------
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
-const APPV='2026-12-18.3-prova';
+/* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
+const MAC_DMG='scarica/InTempo-prova.dmg';
+const APPV='2026-12-18.4-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
-const ACC_REVOKED=['67696546','704b64b4'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
+const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
 let LOCKED=true,ACC=null,ACC_ERR='';
 /* codice del dispositivo: casuale, creato alla prima apertura, mai nel backup. Il codice di accesso contiene solo la sua impronta (v) */
 const DEV_K='prova-quaderno-dispositivo',DEV_A='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -2090,7 +2092,7 @@ const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.sta
 const SWK='prova-quaderno-avviso-safari';
 function safWarn(){if(STANDALONE||!(SAFARI||IOS)||!location.protocol.startsWith('http')||!S.core.exams.some(e=>!String(e.id).startsWith('demo_')))return'';
  let x=null;try{x=localStorage.getItem(SWK)}catch{}if(x&&diffD(x,today())<3)return'';
- return `<div class="demob" style="border-left-color:var(--red)"><span><b style="color:var(--red)">Stai usando In Tempo da una pagina di Safari.</b> Se non lo apri per 7 giorni, Safari può cancellare i tuoi dati. ${IOS?'Aggiungilo alla schermata Home':'Aggiungilo al Dock'} (i dati di questa pagina vanno portati con Backup) e fai il backup ogni settimana.</span><span class="sp"></span><button type="button" class="hl" data-safinst>${IOS?'Aggiungi a Home':'Aggiungi al Dock'}</button><button type="button" class="ghost" data-safok>Più tardi</button></div>`}
+ return `<div class="demob" style="border-left-color:var(--red)"><span><b style="color:var(--red)">Stai usando In Tempo da una pagina di Safari.</b> Se non lo apri per 7 giorni, Safari può cancellare i tuoi dati. ${IOS?'Aggiungilo alla schermata Home':MAC_DMG&&DEV==='mac'?'Installalo come app':'Aggiungilo al Dock'} (i dati di questa pagina vanno portati con Backup) e fai il backup ogni settimana.</span><span class="sp"></span><button type="button" class="hl" data-safinst>${IOS?'Aggiungi a Home':MAC_DMG&&DEV==='mac'?'Installa app':'Aggiungi al Dock'}</button><button type="button" class="ghost" data-safok>Più tardi</button></div>`}
 document.addEventListener('click',e=>{if(e.target.closest('[data-safinst]'))$('#inst').click();else if(e.target.closest('[data-safok]')){try{localStorage.setItem(SWK,today())}catch{}render()}});
 const changed=()=>{save('core');regen();render()};
 function togglePause(d){const p=S.core.settings.pause=S.core.settings.pause||[];const i=p.indexOf(d);if(i>=0)p.splice(i,1);else p.push(d)}
@@ -2286,9 +2288,27 @@ $('#appv').textContent='versione '+APPV;
   if(DEV==='mac'&&SAFARI)return dlg('Aggiungi al Dock',['Apri il menu <b>File</b> di Safari.','Scegli <b>«Aggiungi al Dock…»</b>.','Conferma con <b>Aggiungi</b>: l\'app compare nel Dock e nella cartella Applicazioni.']);
   if(DEV==='android'||DEV==='tablet')return dlg('Installa l\'app',['Apri il menu <b>⋮</b> di Chrome, in alto a destra.','Tocca <b>«Installa app»</b> (o «Aggiungi a schermata Home»).','Conferma: l\'icona compare tra le tue app.']);
   return dlg('Installa l\'app',['In <b>Chrome</b> o <b>Edge</b> cerca l\'icona <b>Installa</b> a destra nella barra dell\'indirizzo (un monitor con la freccia).','In alternativa apri il menu <b>⋮</b> o <b>…</b> e scegli <b>«Installa In Tempo»</b> (in Chrome: «Trasmetti, salva e condividi › Installa pagina come app»).','Conferma con <b>Installa</b>.'],DEV==='mac'?'Su Mac puoi anche aprirla in <b>Safari</b> e usare <b>File › Aggiungi al Dock</b>.':'')};
+ const web=async()=>{if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;if(r?.outcome==='accepted')b.hidden=true;return}guide()};
+ /* sul Mac, se c'è l'app da scaricare: si sceglie tra il file .dmg e l'app dal browser */
+ const macPick=()=>{$('#dlg').innerHTML=`<h2>Installa In Tempo sul Mac</h2>
+  <p class="sm mut">Due modi, scegli quello che preferisci. In tutti e due i casi l'app ha dati suoi, separati da quelli di questa pagina: se hai già inserito dati qui, prima fai <b>Backup › Scarica</b>, poi importalo nell'app. Serve anche un codice di accesso nuovo, da chiedere dall'app.</p>
+  <div class="tlbox" style="justify-items:start;text-align:left;margin-top:12px"><h3 style="margin:0">Scarica l'app per Mac</h3>
+   <ol class="tlsteps" style="margin:0">
+    <li>Premi <b>Scarica</b>: il file <b>${MAC_DMG.split('/').pop()}</b> va nella cartella <b>Download</b> (la cartella con la freccia nel Dock, accanto al Cestino).</li>
+    <li>Fai doppio clic sul file e, nella finestra che si apre, trascina In Tempo sulla cartella <b>Applicazioni</b>.</li>
+    <li>Aprila da Applicazioni. La prima volta il Mac la blocca perché non è ancora verificata da Apple: premi <b>Fine</b>, apri <b>Impostazioni di Sistema › Privacy e sicurezza</b>, scorri in fondo e premi <b>Apri comunque</b>.</li>
+   </ol><p class="sm mut" style="margin:0">Funziona senza internet e si aggiorna da sola con un clic. Mac con chip Apple o Intel, macOS 12 o più recente.</p>
+   <a class="btn hlb" id="imd" href="${MAC_DMG}" download>Scarica</a></div>
+  <div class="tlbox" style="justify-items:start;text-align:left;margin-top:12px"><h3 style="margin:0">${SAFARI?'Aggiungi al Dock':'Installa dal browser'}</h3>
+   <p class="sm mut" style="margin:0">${SAFARI?'Da Safari: menu <b>File › «Aggiungi al Dock…»</b>, poi <b>Aggiungi</b>. Niente da scaricare e nessun avviso del Mac.':'Dal browser, senza scaricare niente e senza avvisi del Mac.'}</p>
+   <button type="button" id="iweb">${SAFARI?'Mostrami come':'Installa dal browser'}</button></div>
+  <div class="row" style="margin-top:14px"><button type="button" id="ic">Chiudi</button></div>`;
+  $('#ov').classList.add('on');$('#ic').onclick=closeDlg;$('#iweb').onclick=()=>{closeDlg();web()};
+  $('#imd').onclick=()=>toast('Download avviato: trovi il file nella cartella Download')};
  if(!standalone&&location.protocol.startsWith('http')){
-  b.textContent=innerWidth<=480?'Installa':IOS?'Aggiungi a Home':DEV==='mac'&&SAFARI?'Aggiungi al Dock':'Installa app';b.hidden=false;
-  b.onclick=async()=>{if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;if(r?.outcome==='accepted')b.hidden=true;return}guide()}}
+  const mac=MAC_DMG&&DEV==='mac';
+  b.textContent=innerWidth<=480?'Installa':IOS?'Aggiungi a Home':mac?'Installa app':DEV==='mac'&&SAFARI?'Aggiungi al Dock':'Installa app';b.hidden=false;
+  b.onclick=mac?macPick:web}
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
  addEventListener('appinstalled',()=>{b.hidden=true;toast('App installata')})}
 
