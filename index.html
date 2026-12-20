@@ -156,6 +156,8 @@ label.chip:has(input:checked){background:var(--ink);color:var(--bg);border-color
 .qz{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
 .qz .qq{font:600 18px/1.35 Sora,sans-serif;margin:8px 0 8px}.qz .qa{border-left:3px solid var(--hl);padding:4px 0 4px 8px;margin:8px 0;white-space:pre-wrap}
 .rv3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.rv3 button{justify-content:center;flex-direction:column;min-height:58px;gap:2px}.rv3 small{font-weight:500;color:var(--mut);font-size:11.5px}
+.fcr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.fcbig{font:600 clamp(48px,7vw,68px)/1 Sora,sans-serif;font-variant-numeric:tabular-nums}.fct{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aitag{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;border:1px solid var(--line);color:var(--mut)}
 .qli{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.qli .sm{white-space:pre-wrap}
 .t-rapido{background:color-mix(in srgb,#b25bd6 18%,transparent);color:light-dark(#8a3aa8,#d7a2ec)}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;flex:none;vertical-align:0}
@@ -557,7 +559,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
 <header><div class="hd">
 <div class="logo">In <b>Tempo</b></div>
 <nav id="nav">
-<a href="#oggi">Oggi</a><a href="#piano">Piano</a><a href="#calendario">Calendario</a><a href="#andamento">Andamento</a><a href="#metodo">Metodo</a><a href="#citta">Città</a>
+<a href="#oggi">Oggi</a><a href="#piano">Piano</a><a href="#flashcard">Flashcard</a><a href="#calendario">Calendario</a><a href="#andamento">Andamento</a><a href="#metodo">Metodo</a><a href="#citta">Città</a>
 </nav>
 <button id="inst" hidden>Aggiungi al Dock</button>
 <button id="th" type="button" title="Colore del tema" aria-label="Colore del tema" aria-haspopup="true" aria-expanded="false"><i></i></button>
@@ -577,7 +579,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='scarica/InTempo-prova.dmg';
-const APPV='2026-12-20.1-prova';
+const APPV='2026-12-20.2-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -743,8 +745,8 @@ function chState(c,ri,t=today()){const s=srsOf(c.k),r=readOn(ri,c.b);
  let due=s?.due||(r?addD(r,1):t);if(due<t)due=t;
  const st=!s?.n?'letto':s.q===0||!s.lvl?'debole':s.lvl<3?'medio':'solido';
  return{st,lab:{letto:'letto, da ripassare',debole:'debole',medio:'medio',solido:'solido'}[st],due,unc:!!s?.unclear}}
-/* durata di un ripasso breve: 8-15 minuti + 1 minuto per domanda (al massimo 5) */
-const revMin=(c,nq)=>clamp(Math.round(6+(c.b-c.a+1)*.25),8,15)+Math.min(5,nq);
+/* durata di un ripasso breve: 8-15 minuti + mezzo minuto per flashcard (al massimo 10 minuti) */
+const revMin=(c,nq)=>clamp(Math.round(6+(c.b-c.a+1)*.25),8,15)+Math.min(10,Math.ceil(nq/2));
 function rateChapter(k,q,unclear,base=today()){const all=S.core.srs=S.core.srs||{},s=all[k]||{},prev=all[k]?structuredClone(all[k]):null;
  const lvl=q===0?0:Math.min(INT.length-1,(s.lvl||0)+(q===2?2:1));let iv=q===0?1:INT[lvl];if(unclear)iv=Math.max(1,Math.round(iv/2));
  all[k]={...s,lvl,q,n:(s.n||0)+1,last:base,due:addD(base,iv),unclear:!!unclear};return{prev,iv}}
@@ -1592,7 +1594,7 @@ function chSection(f,ri){const cs=chapters(f),r=ri[f.id];if(!cs.length)return'';
  const nq=(S.core.questions||[]).filter(q=>q.fileId===f.id).length,weak=rows.filter(x=>x.st==='debole'||x.unc).length;
  return `<details class="chd" data-chd="${esc(f.id)}" ${chOpen.has(f.id)?'open':''} style="grid-column:1/-1"><summary class="sm">Capitoli e domande · ${cs.length} ${cs.toc?'capitoli':'parti'}${nq?` · ${nq} ${nq>1?'domande':'domanda'}`:''}${weak?` · <span class="unc">${weak} da rinforzare</span>`:''}</summary>
  <div class="chs">${rows.map(({c,st,lab,due,unc})=>{const n=qsOf(c.k).length;return `<div class="chr"><span class="cht" title="${esc(c.t)}">${esc(c.t)}</span><span class="sm mut">p. ${c.a}–${c.b}</span><span class="str s-${st}">${lab}</span>
-  <div class="chb">${due?`<span class="sm mut">ripasso breve ${tra(diffD(today(),due))}</span>`:''}${unc?'<span class="unc">non chiaro</span>':''}<span class="sp"></span>${st!=='new'||unc?`<button class="ghost sm" data-unc="${esc(c.k)}">${unc?'Togli «non chiaro»':'Non chiaro'}</button>`:''}<button class="ghost sm" data-qs="${esc(f.id)}|${esc(c.k)}">${n?`${n} ${n>1?'domande':'domanda'}`:'+ Domande'}</button></div></div>`}).join('')}</div>
+  <div class="chb">${due?`<span class="sm mut">ripasso breve ${tra(diffD(today(),due))}</span>`:''}${unc?'<span class="unc">non chiaro</span>':''}<span class="sp"></span>${st!=='new'||unc?`<button class="ghost sm" data-unc="${esc(c.k)}">${unc?'Togli «non chiaro»':'Non chiaro'}</button>`:''}<button class="ghost sm" data-qs="${esc(f.id)}|${esc(c.k)}">${n?`${n} ${n>1?'carte':'carta'}`:'+ Flashcard'}</button></div></div>`}).join('')}</div>
  <p class="sm mut" style="margin:8px 0 0">${cs.toc?'Capitoli presi dall\'indice del PDF.':'Senza indice il materiale è diviso in parti da 20 pagine.'} Ogni capitolo letto torna come ripasso breve: prima se lo ricordavi poco, più tardi se lo ricordavi bene.</p></details>`}
 
 /* allenamento sulle domande: una alla volta, prima quelle sbagliate e quelle mai provate */
@@ -1607,24 +1609,24 @@ function quizBox(el,list){let i=0,ok=0,shown=false;const L=list;
   if(i>=L.length){el.innerHTML=`<div class="qz"><b>Domande finite: ${ok} su ${L.length} sapute.</b>${L.length-ok?'<p class="sm mut" style="margin:4px 0 0">Quelle sbagliate o saltate torneranno per prime la prossima volta.</p>':''}</div>`;return}
   const q=L[i],f=fileById(q.fileId),c=f?chapters(f).find(x=>x.k===q.ck):null;
   el.innerHTML=`<div class="qz"><div class="sm mut">Domanda ${i+1} di ${L.length}${c?` · ${esc(c.t)}`:''}</div><div class="qq">${esc(q.q)}</div>
-  ${shown?(q.a?`<div class="qa">${esc(q.a)}</div>`:`<p class="sm mut">Nessuna risposta scritta: controlla sul libro${c?` (pagine ${c.a}–${c.b})`:''}.</p>`)+'<div class="row"><button type="button" class="pri" data-qk="1">La sapevo</button><button type="button" data-qk="0">Non la sapevo</button></div>'
+  ${shown?(q.a?`<div class="qa">${esc(q.a)}</div>${q.ai?'<p class="sm mut" style="margin:0 0 8px">Creata con l\'IA: può contenere errori, controlla sul libro se hai dubbi.</p>':''}`:`<p class="sm mut">Nessuna risposta scritta: controlla sul libro${c?` (pagine ${c.a}–${c.b})`:''}.</p>`)+'<div class="row"><button type="button" class="pri" data-qk="1">La sapevo</button><button type="button" data-qk="0">Non la sapevo</button></div>'
   :'<p class="sm mut" style="margin:0 0 8px">Rispondi a voce, poi controlla.</p><div class="row"><button type="button" class="hl" data-qshow>Mostra la risposta</button><button type="button" class="ghost" data-qskip>Salta</button></div>'}</div>`;
   el.querySelector('[data-qshow]')?.addEventListener('click',()=>{shown=true;draw()});
   el.querySelector('[data-qskip]')?.addEventListener('click',()=>{i++;shown=false;draw()});
   el.querySelectorAll('[data-qk]').forEach(b=>b.onclick=()=>{const r=b.dataset.qk==='1';rateCard(q,r?1:0);if(r)ok++;save('core');i++;shown=false;draw()})};
  draw()}
-const qForm=id=>`<form id="${id}" style="display:grid;gap:6px;margin:8px 0 12px"><input name="q" placeholder="Nuova domanda d'esame, es. Legge di Frank-Starling" autocomplete="off" aria-label="Nuova domanda" required><textarea name="a" rows="2" placeholder="Risposta o appunti (facoltativo)" aria-label="Risposta o appunti"></textarea><div class="row"><button type="submit">+ Aggiungi domanda</button></div></form>`;
+const qForm=(id,q)=>`<form id="${id}" style="display:grid;gap:6px;margin:8px 0 12px"><input name="q" placeholder="Domanda, es. Che cosa dice la legge di Frank-Starling?" autocomplete="off" aria-label="Domanda" required value="${esc(q?.q||'')}"><textarea name="a" rows="2" placeholder="Risposta (meglio breve: 1-2 frasi)" aria-label="Risposta">${esc(q?.a||'')}</textarea><div class="row"><button type="submit">${q?'Salva':'+ Aggiungi flashcard'}</button>${q?'<button type="button" class="ghost" data-qcancel>Annulla</button>':''}</div></form>`;
 const qAdd=(form,fileId,ck)=>{const fd=new FormData(form),q=String(fd.get('q')||'').trim();if(q.length<3)return false;
  S.core.questions.push({id:uid(),fileId,ck,q:q.slice(0,240),a:String(fd.get('a')||'').trim().slice(0,1200),added:today(),res:null,ok:0,ko:0});save('core');form.reset();return true};
 
 function openReview(t,date){const f=fileById(t.fileId),e=examById(t.examId),s=srsOf(t.ck);
  const next=q=>{const lvl=q===0?0:Math.min(INT.length-1,(s?.lvl||0)+(q===2?2:1));let iv=q===0?1:INT[lvl];if($('#rvun')?.checked)iv=Math.max(1,Math.round(iv/2));return iv===1?'domani':`tra ${iv} giorni`};
- const L=qOrder(qsOf(t.ck)).slice(0,8);
+ const L=qOrder(qsOf(t.ck)).slice(0,20);
  $('#dlg').innerHTML=`<h2>Ripasso breve</h2><p class="sm mut">${esc(e?.name||'')} · ${esc(f?.name||'')} · pagine ${t.from}–${t.to} · ${s?.n?`${s.n+1}° ripasso`:'1° ripasso'}</p>
  <h3 style="margin:10px 0 4px">${esc(t.note||'Capitolo')}</h3>
- <ol class="sm" style="padding-left:20px;margin:6px 0"><li>Senza aprire il libro, ripeti a voce i punti chiave.</li><li>${L.length?'Rispondi alle domande qui sotto.':'Scrivi 2 o 3 domande che potrebbero farti all\'esame.'}</li><li>Ricontrolla in fretta solo quello che non ricordavi.</li></ol>
+ <ol class="sm" style="padding-left:20px;margin:6px 0"><li>Senza aprire il libro, ripeti a voce i punti chiave.</li><li>${L.length?'Rispondi alle flashcard qui sotto.':'Scrivi 2 o 3 flashcard su quello che potrebbero chiederti all\'esame.'}</li><li>Ricontrolla in fretta solo quello che non ricordavi.</li></ol>
  ${f?.local?`<p class="sm" style="margin:4px 0"><a href="#" class="lnk" data-openpdf="${esc(f.id)}" data-pdfpage="${t.from}">Apri il PDF a pagina ${t.from}</a></p>`:''}
- <div id="rvq"></div><details ${L.length?'':'open'}><summary class="sm">+ Aggiungi una domanda d'esame</summary>${qForm('rvadd')}</details>
+ <div id="rvq"></div><details ${L.length?'':'open'}><summary class="sm">+ Aggiungi una flashcard</summary>${qForm('rvadd')}</details>
  <h3 style="margin:6px 0 2px">Quanto ricordavi senza guardare il libro?</h3>
  <div class="rv3"><button type="button" data-rq="0">Poco<small></small></button><button type="button" data-rq="1">Abbastanza<small></small></button><button type="button" data-rq="2">Bene<small></small></button></div>
  <label class="sm" style="display:flex;gap:8px;align-items:center;margin:4px 0 10px;cursor:pointer"><input type="checkbox" id="rvun" style="width:18px;height:18px;flex:none" ${s?.unclear?'checked':''}>Capitolo non chiaro: fallo tornare più spesso</label>
@@ -1633,7 +1635,7 @@ function openReview(t,date){const f=fileById(t.fileId),e=examById(t.examId),s=sr
  $('#ov').classList.add('on');
  const upd=()=>$('#dlg').querySelectorAll('[data-rq]').forEach(b=>b.querySelector('small').textContent='torna '+next(+b.dataset.rq));upd();$('#rvun').onchange=upd;
  quizBox($('#rvq'),L);
- $('#rvadd').onsubmit=ev=>{ev.preventDefault();if(qAdd(ev.target,t.fileId,t.ck)){toast('Domanda aggiunta: tornerà nei prossimi ripassi');render()}};
+ $('#rvadd').onsubmit=ev=>{ev.preventDefault();if(qAdd(ev.target,t.fileId,t.ck)){toast('Flashcard aggiunta: tornerà nei prossimi ripassi');render()}};
  $('#rvc').onclick=closeDlg;
  $('#dlg').querySelectorAll('[data-rq]').forEach(b=>b.onclick=()=>{const q=+b.dataset.rq,un=$('#rvun').checked,base=date>today()?today():date;
   const{prev,iv}=rateChapter(t.ck,q,un,base);const[tk]=findTask(t.id);if(tk){tk.done=true;tk.prev=prev||'none'}
@@ -1644,8 +1646,8 @@ function openReview(t,date){const f=fileById(t.fileId),e=examById(t.examId),s=sr
 function undoReview(id){const[t]=findTask(id);if(!t||t.type!=='richiamo'||!t.prev)return;const all=S.core.srs=S.core.srs||{};
  if(t.prev==='none')delete all[t.ck];else all[t.ck]=t.prev;delete t.prev;save('core')}
 
-function openQuiz(o){const e=examById(o.examId);const L=qOrder(o.ck?qsOf(o.ck):qsOfExam(o.examId));
- $('#dlg').innerHTML=`<h2>Domande d'esame</h2><p class="sm mut">${esc(e?.name||'')} · ${L.length} ${L.length===1?'domanda':'domande'} · prima quelle sbagliate e quelle mai provate</p><div id="qzb"></div>
+function openQuiz(o){const e=examById(o.examId);const L=o.list?qOrder(o.list):qOrder(o.ck?qsOf(o.ck):qsOfExam(o.examId));
+ $('#dlg').innerHTML=`<h2>${o.title||'Domande d\'esame'}</h2><p class="sm mut">${e?esc(e.name)+' · ':''}${L.length} ${o.title?(L.length===1?'carta':'carte'):(L.length===1?'domanda':'domande')} · prima quelle sbagliate e quelle mai provate</p><div id="qzb"></div>
  ${o.task?`<div class="fg" style="align-items:end"><label class="f"><span>Minuti</span><input type="number" id="qzmin" min="1" inputmode="numeric" value="${o.task.min}"></label><div class="row"><button type="button" class="pri" id="qzdone">Segna fatto</button></div></div>`:''}
  <div class="row" style="margin-top:8px"><button type="button" class="ghost" id="qzc">${o.task?'Chiudi senza segnare':'Chiudi'}</button></div>`;
  $('#ov').classList.add('on');quizBox($('#qzb'),L);$('#qzc').onclick=()=>{closeDlg();render()};
@@ -1653,17 +1655,106 @@ function openQuiz(o){const e=examById(o.examId);const L=qOrder(o.ck?qsOf(o.ck):q
   S.logs.logs.push({id:uid(),date:d,type:'simulazione',fileId:filesOf(t.examId)[0]?.id||null,pages:0,min:Math.max(1,+$('#qzmin').value||t.min),focus:3,comp:3,note:'',hour:new Date().getHours(),taskId:t.id});
   setTaskDone(t.id,true);save('logs');replanAfter(o.date);closeDlg();render();toast('Domande d\'esame fatte');celebrate(false)}}
 
+let qEdit=null;
 function openQuestions(fid,k){const f=fileById(fid),c=f?chapters(f).find(x=>x.k===k):null;if(!c)return;const L=qsOf(k);
- $('#dlg').innerHTML=`<h2>Domande del capitolo</h2><p class="sm mut">${esc(f.name)} · ${esc(c.t)} · pagine ${c.a}–${c.b}</p>
- ${L.length?L.map(q=>`<div class="qli"><div><b>${esc(q.q)}</b>${q.a?`<div class="sm mut">${esc(q.a)}</div>`:''}<div class="sm mut">${q.ok||q.ko?`sapute ${q.ok||0} · sbagliate ${q.ko||0}`:'mai provata'}</div></div><button type="button" class="ghost sm" data-delq="${esc(q.id)}">Elimina</button></div>`).join('')
-  :'<p class="mut sm">Ancora nessuna domanda. Scrivi quelle che potrebbero chiederti all\'esame: torneranno nei ripassi brevi e nei giorni di domande d\'esame.</p>'}
- ${qForm('qadd')}
- <div class="row">${L.length?'<button type="button" class="hl" id="qtr">Allenati su questo capitolo</button>':''}<button type="button" class="ghost" id="qcl">Chiudi</button></div>`;
- $('#ov').classList.add('on');$('#qadd [name=q]').focus();
- $('#qadd').onsubmit=ev=>{ev.preventDefault();if(qAdd(ev.target,fid,k)){render();openQuestions(fid,k);toast('Domanda aggiunta')}};
- $('#dlg').querySelectorAll('[data-delq]').forEach(b=>b.onclick=()=>{const at=S.core.questions.findIndex(q=>q.id===b.dataset.delq);if(at<0)return;const [q]=S.core.questions.splice(at,1);save('core');render();openQuestions(fid,k);
-  toastAct('Domanda eliminata','Annulla',()=>{if(!S.core.questions.includes(q)){S.core.questions.splice(at,0,q);save('core')}render();if($('#ov').classList.contains('on')&&$('#dlg [data-delq]'))openQuestions(fid,k);toast('Domanda rimessa')})});
- $('#qcl').onclick=closeDlg;const tr=$('#qtr');if(tr)tr.onclick=()=>openQuiz({examId:f.examId,ck:k})}
+ $('#dlg').innerHTML=`<h2>Flashcard del capitolo</h2><p class="sm mut">${esc(f.name)} · ${esc(c.t)} · pagine ${c.a}–${c.b}</p>
+ ${L.some(q=>q.ai)?'<p class="sm mut" style="margin:4px 0">Le carte segnate «IA» sono state create da un assistente: possono contenere errori. Controllale e correggile.</p>':''}
+ ${L.length?L.map(q=>q.id===qEdit?qForm('qed',q):`<div class="qli"><div><b>${esc(q.q)}</b>${q.a?`<div class="sm mut">${esc(q.a)}</div>`:''}<div class="sm mut">${q.ai?'<span class="aitag">IA</span> ':''}${q.ok||q.ko?`sapute ${q.ok||0} · sbagliate ${q.ko||0}`:'mai provata'}</div></div><div class="row" style="gap:4px;align-items:start"><button type="button" class="ghost sm" data-edq="${esc(q.id)}">Modifica</button><button type="button" class="ghost sm" data-delq="${esc(q.id)}">Elimina</button></div></div>`).join('')
+  :'<p class="mut sm">Ancora nessuna flashcard. Scrivi quello che potrebbero chiederti all\'esame, oppure fatti aiutare da un assistente con «Copia per l\'assistente»: le carte tornano nei ripassi brevi e nei giorni di domande d\'esame.</p>'}
+ ${qEdit?'':qForm('qadd')}
+ <div class="row">${L.length?'<button type="button" class="hl" id="qtr">Allenati su questo capitolo</button>':''}<button type="button" class="ghost" id="qai">Copia per l'assistente</button><button type="button" class="ghost" id="qim">Importa carte</button><button type="button" class="ghost" id="qcl">Chiudi</button></div>`;
+ $('#ov').classList.add('on');
+ const again=()=>{render();openQuestions(fid,k)};
+ const qa=$('#qadd');if(qa){if(!MOBILE)qa.querySelector('[name=q]').focus();qa.onsubmit=ev=>{ev.preventDefault();if(qAdd(ev.target,fid,k)){again();toast('Flashcard aggiunta')}}}
+ const qe=$('#qed');if(qe){qe.querySelector('[name=q]').focus();
+  qe.onsubmit=ev=>{ev.preventDefault();const q=S.core.questions.find(x=>x.id===qEdit),fd=new FormData(qe),t=String(fd.get('q')||'').trim();if(!q||t.length<3)return;
+   q.q=t.slice(0,240);q.a=String(fd.get('a')||'').trim().slice(0,1200);delete q.ai;qEdit=null;save('core');again();toast('Flashcard salvata')};
+  qe.querySelector('[data-qcancel]').onclick=()=>{qEdit=null;openQuestions(fid,k)}}
+ $('#dlg').querySelectorAll('[data-edq]').forEach(b=>b.onclick=()=>{qEdit=b.dataset.edq;openQuestions(fid,k)});
+ $('#dlg').querySelectorAll('[data-delq]').forEach(b=>b.onclick=()=>{const at=S.core.questions.findIndex(q=>q.id===b.dataset.delq);if(at<0)return;const [q]=S.core.questions.splice(at,1);save('core');again();
+  toastAct('Flashcard eliminata','Annulla',()=>{if(!S.core.questions.includes(q)){S.core.questions.splice(at,0,q);save('core')}render();if($('#ov').classList.contains('on')&&$('#dlg [data-delq]'))openQuestions(fid,k);toast('Flashcard rimessa')})});
+ $('#qcl').onclick=()=>{qEdit=null;closeDlg()};const tr=$('#qtr');if(tr)tr.onclick=()=>openQuiz({examId:f.examId,ck:k,title:'Flashcard'});
+ $('#qai').onclick=()=>{qEdit=null;openCopyAI(fid,k)};$('#qim').onclick=()=>{qEdit=null;openImport(fid,k)}}
+
+/* ---------- Flashcard ----------
+   sono le domande per capitolo (S.core.questions, con risposta): tornano nei ripassi brevi del piano.
+   Si scrivono a mano o si fanno con l'assistente dello studente (ChatGPT, Claude, Gemini…): «Copia per l'assistente» prepara la richiesta
+   col testo del capitolo, l'app non manda niente a nessuno; «Importa carte» legge la risposta (D: … / R: …). */
+const fcOpen=new Set(),fcShut=new Set();
+const fcExams=()=>examsSorted().filter(e=>e.date>=today()&&filesOf(e.id).length);
+function vFlash(){const ex=fcExams();
+ if(!ex.length)return `<div class="pan empty"><h2>Flashcard</h2><p class="mut">Aggiungi un esame con i suoi materiali in <a href="#piano">Piano</a>: qui potrai creare le flashcard di ogni capitolo e ripassarle.</p></div>`;
+ const ri=readInfo(),live=(S.core.questions||[]).filter(q=>ex.some(e=>e.id===fileById(q.fileId)?.examId)),due=live.filter(cardDue);
+ return `<section class="hero"><div class="hl1"><p class="hdate">Flashcard</p>
+ <div class="row" style="align-items:flex-end;gap:14px;margin:8px 0 6px"><span class="fcbig">${due.length}</span><div><h2>${due.length===1?'carta da ripassare oggi':'carte da ripassare oggi'}</h2><p class="hsub">${live.length} ${live.length===1?'carta':'carte'} in tutto${live.length?' · prima le nuove e quelle sbagliate':''}</p></div></div>
+ <div class="row" style="margin-top:14px;gap:8px">${due.length?`<button type="button" class="hl" data-fst="">Esercitati ora</button>`:''}<button type="button" class="${due.length?'ghost':'hl'}" data-fimp="">Importa carte</button>${live.length&&!due.length?'<span class="hsub">Per oggi hai finito: le carte tornano quando serve.</span>':''}</div></div></section>
+ <p class="sm mut" style="margin:14px 2px">Ogni capitolo ha le sue flashcard: tornano anche nei <b>ripassi brevi</b> del piano. Scrivile con <b>+ Carta</b> oppure fatti aiutare dal tuo assistente (ChatGPT, Claude, Gemini…): <b>Copia per l'assistente</b> prepara la richiesta con il testo del capitolo, tu la incolli e poi importi qui le carte. In Tempo non manda niente a nessuno.</p>
+ <div class="stack">${ex.map(e=>{const fs=filesOf(e.id),eq=live.filter(q=>fileById(q.fileId)?.examId===e.id),ed=eq.filter(cardDue).length;
+  return `<article class="pan"><div class="exhead">${exDot(e)}<h3 style="margin:0">${esc(e.name)}</h3><span class="sp"></span><span class="sm mut">${ed?`${ed} da ripassare · `:''}${eq.length} ${eq.length===1?'carta':'carte'}</span>${eq.length?`<button type="button" class="sm" data-fst="${esc(e.id)}">Esercitati</button>`:''}</div>
+  ${fs.map(f=>{const cs=chapters(f),fq=eq.filter(q=>q.fileId===f.id),op=fcOpen.has(f.id)||(fs.length===1&&!fcShut.has(f.id));
+   return `<details data-fco="${esc(f.id)}" ${op?'open':''} style="margin-top:10px"><summary><b>${esc(f.name)}</b> <span class="sm mut">· ${fq.length} ${fq.length===1?'carta':'carte'} · ${cs.length} ${cs.length===1?'capitolo':'capitoli'}</span></summary>
+   ${cs.map(c=>{const cq=fq.filter(q=>q.ck===c.k),cd=cq.filter(cardDue).length,r=readOn(ri[f.id],c.b);
+    return `<div class="fcr"><span class="fct" title="${esc(c.t)}">${esc(c.t)}</span><span class="sm mut">p. ${c.a}–${c.b}</span>
+    <div class="chb"><span class="sm mut">${cq.length?`${cq.length} ${cq.length===1?'carta':'carte'}${cd?` · ${cd} da ripassare`:''}`:r===null?'da leggere':'nessuna carta'}</span><span class="sp"></span><button type="button" class="ghost sm" data-fai="${esc(f.id)}|${esc(c.k)}">Copia per l'assistente</button><button type="button" class="ghost sm" data-qs="${esc(f.id)}|${esc(c.k)}">${cq.length?'Carte':'+ Carta'}</button>${cq.length?`<button type="button" class="sm" data-fstc="${esc(c.k)}">Esercitati</button>`:''}</div></div>`}).join('')}</details>`}).join('')}</article>`}).join('')}</div>`}
+
+/* testo delle pagine di un capitolo, dal PDF salvato sul dispositivo ('' se non c'è o è una scansione) */
+async function chText(f,c){try{if(!f?.local)return'';const b=await pdfGet(f.id);if(!b)return'';const lib=await loadPdf();
+ const doc=await lib.getDocument({data:await b.arrayBuffer()}).promise;let t='';
+ for(let p=c.a;p<=Math.min(c.b,doc.numPages);p++){const tc=await (await doc.getPage(p)).getTextContent();
+  const x=tc.items.map(i=>i.str+(i.hasEOL?'\n':' ')).join('').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();if(x)t+=`[pagina ${p}]\n${x}\n\n`}
+ return t.replace(/\[pagina \d+\]\n/g,'').trim().length<80*(c.b-c.a+1)/4?'':t.trim()}catch{return''}}
+const fcN=c=>clamp(Math.round((c.b-c.a+1)*.8),8,40);
+const fcPrompt=(f,c,txt)=>`Sei un tutor universitario. Crea delle flashcard per ripassare questo capitolo: «${c.t}» (${f.name}, pagine ${c.a}–${c.b}).
+
+Regole:
+- circa ${fcN(c)} flashcard, una per ogni concetto importante (definizioni, meccanismi, differenze, dati da ricordare);
+- la domanda è breve e riguarda un solo concetto;
+- la risposta è breve: al massimo due frasi (3-4 righe), senza ripetere la domanda;
+- usa solo quello che c'è nel testo; se nel testo trovi un errore evidente, correggilo e aggiungi «(corretto)»;
+- scrivi in italiano.
+
+Rispondi solo con le flashcard, in questo formato, con una riga vuota tra una carta e l'altra:
+D: domanda
+R: risposta
+
+${txt?'Ecco il testo del capitolo:\n\n'+txt:`Il testo è nel PDF che ti allego: usa solo le pagine ${c.a}–${c.b}.`}`;
+async function openCopyAI(fid,k){const f=fileById(fid),c=f?chapters(f).find(x=>x.k===k):null;if(!c)return;
+ $('#dlg').innerHTML=`<h2>Copia per l'assistente</h2><p class="sm mut">${esc(f.name)} · ${esc(c.t)} · pagine ${c.a}–${c.b}</p><p class="mut" style="padding:16px 0">${f.local?'Preparo il testo del capitolo…':''}</p>`;$('#ov').classList.add('on');
+ const txt=await chText(f,c),pr=fcPrompt(f,c,txt);if(!$('#ov').classList.contains('on'))return;
+ $('#dlg').innerHTML=`<h2>Copia per l'assistente</h2><p class="sm mut">${esc(f.name)} · ${esc(c.t)} · pagine ${c.a}–${c.b}</p>
+ <ol class="sm" style="padding-left:20px;margin:8px 0"><li>Premi <b>Copia la richiesta</b>.</li><li>Apri il tuo assistente (ChatGPT, Claude, Gemini…) e incollala${txt?'':`, <b>allegando il PDF</b>`}.</li><li>Copia la sua risposta, torna qui e premi <b>Importa le carte</b>.</li></ol>
+ ${txt?'':`<p class="sm" style="margin:6px 0">${f.local?'In questo PDF non trovo il testo di queste pagine (forse è una scansione):':'Il PDF non è su questo '+DEVN+':'} la richiesta chiede all'assistente di leggerlo dal file che alleghi.</p>`}
+ <textarea id="aipr" rows="6" readonly aria-label="Richiesta per l'assistente" style="width:100%;font-size:13px">${esc(pr)}</textarea>
+ <p class="sm mut" style="margin:6px 0">${txt?`${Math.round(pr.length/1000)} mila caratteri. `:''}Quello che incolli va all'assistente che usi, secondo le sue regole: In Tempo non manda nulla. Le carte create dall'IA possono contenere errori: controllale.</p>
+ <div class="row"><button type="button" class="hl" id="aicp">Copia la richiesta</button><button type="button" id="aiim">Importa le carte</button><button type="button" class="ghost" id="aicl">Chiudi</button></div>`;
+ $('#aicp').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(pr);b.textContent='Copiata'}catch{const t=$('#aipr');t.focus();t.select();try{document.execCommand('copy');b.textContent='Copiata'}catch{b.textContent='Copia il testo selezionato'}}};
+ $('#aiim').onclick=()=>openImport(fid,k);$('#aicl').onclick=closeDlg}
+
+/* legge le carte incollate: «D: … / R: …» (anche Q/A, Domanda/Risposta, elenchi numerati, grassetti) oppure «domanda | risposta» o con il tab */
+function parseCards(s){const out=[];let cur=null;const push=()=>{if(cur&&cur.q&&cur.a)out.push(cur);cur=null};
+ for(let line of String(s||'').replace(/\r/g,'').split('\n')){line=line.trim().replace(/^[-*•]\s+/,'').replace(/^#+\s*/,'').replace(/\*\*/g,'').replace(/^\d+[.)]\s*(?=\S)/,'');
+  let m=/^(?:D|Q|Domanda|Question)\s*\d*\s*[:：]\s*(.+)$/i.exec(line);if(m){push();cur={q:m[1].trim(),a:''};continue}
+  m=/^(?:R|A|Risposta|Answer)\s*\d*\s*[:：]\s*(.*)$/i.exec(line);if(m&&cur){cur.a=(cur.a?cur.a+' ':'')+m[1].trim();continue}
+  if(!line){if(cur?.a)push();continue}
+  if(cur){if(cur.a)cur.a+=' '+line;else cur.q+=' '+line;continue}
+  m=/^(.{3,}?)\s*(?:\t|\s\|\s)\s*(.+)$/.exec(line);if(m)out.push({q:m[1].trim(),a:m[2].trim()})}
+ push();return out.map(c=>({q:c.q.slice(0,240),a:c.a.slice(0,1200)})).filter(c=>c.q.length>=3&&c.a)}
+function openImport(fid,k){const ex=fcExams(),opts=ex.flatMap(e=>filesOf(e.id).flatMap(f=>chapters(f).map(c=>({e,f,c}))));
+ if(!opts.length){toast('Prima aggiungi un esame con i suoi materiali in Piano');return}
+ const sel=opts.find(o=>o.c.k===k)||opts[0];
+ $('#dlg').innerHTML=`<h2>Importa carte</h2><p class="sm mut">Incolla la risposta del tuo assistente, oppure carte scritte così: una riga «D: domanda» e una «R: risposta».</p>
+ <label class="f"><span>Capitolo</span><select id="imch">${ex.map(e=>`<optgroup label="${esc(e.name)}">${filesOf(e.id).flatMap(f=>chapters(f).map(c=>`<option value="${esc(f.id)}|${esc(c.k)}" ${c.k===sel.c.k?'selected':''}>${esc(f.name)} · ${esc(c.t)} (p. ${c.a}–${c.b})</option>`)).join('')}</optgroup>`).join('')}</select></label>
+ <textarea id="imtx" rows="9" placeholder="D: Che cos'è un allele?&#10;R: Una delle forme alternative di uno stesso gene.&#10;&#10;D: …" aria-label="Carte da importare" style="width:100%;margin-top:8px"></textarea>
+ <label class="sm" style="display:flex;gap:8px;align-items:center;margin:8px 0;cursor:pointer"><input type="checkbox" id="imai" checked style="width:18px;height:18px;flex:none">Create con un assistente IA (le segno «IA», da controllare)</label>
+ <p class="sm mut" id="imn" style="margin:4px 0">Nessuna carta trovata, per ora.</p>
+ <div class="row"><button type="button" class="hl" id="imok" disabled>Importa</button><button type="button" class="ghost" id="imcl">Chiudi</button></div>`;
+ $('#ov').classList.add('on');if(!MOBILE)$('#imtx').focus();
+ const upd=()=>{const n=parseCards($('#imtx').value).length;$('#imn').textContent=n?`${n} ${n===1?'carta trovata':'carte trovate'}.`:'Nessuna carta trovata, per ora.';$('#imok').disabled=!n;$('#imok').textContent=n?`Importa ${n} ${n===1?'carta':'carte'}`:'Importa'};
+ $('#imtx').oninput=upd;$('#imcl').onclick=closeDlg;
+ $('#imok').onclick=()=>{const[f2,k2]=$('#imch').value.split('|'),ai=$('#imai').checked,have=new Set(qsOf(k2).map(q=>q.q.toLowerCase()));let n=0;
+  for(const c of parseCards($('#imtx').value)){if(have.has(c.q.toLowerCase()))continue;have.add(c.q.toLowerCase());
+   S.core.questions.push({id:uid(),fileId:f2,ck:k2,q:c.q,a:c.a,added:today(),res:null,ok:0,ko:0,...(ai?{ai:true}:{})});n++}
+  save('core');render();openQuestions(f2,k2);toast(n?`${n} ${n===1?'carta importata':'carte importate'}: controllale`:'Queste carte c\'erano già')}}
 
 function vPiano(){
  const st=S.core.settings,s=stats(),t=today(),ri=readInfo();
@@ -2106,7 +2197,7 @@ function bindCitta(){const s=$('#citys');if(s)s.onchange=()=>{if(s.value)citySta
  const sim=citySim(M,cs);
  const show=ev=>{const i=ev.target.dataset?.ci;if(i==null){T.textContent='Tocca o passa sopra un isolato per vedere di chi è';return}
   const o=sim.own[+i],m=M.lm.filter(x=>x[3]===+i).map(x=>x[0]);T.textContent=(o?`Isolato di ${cityExInfo(o,cs).n}`:'Isolato ancora grigio')+(m.length?` · ${m.join(', ')}`:'')};svg.addEventListener('mousemove',show);svg.addEventListener('click',show)}
-const V={oggi:vOggi,piano:vPiano,calendario:vCal,andamento:vAnd,metodo:vMet,citta:vCitta};
+const V={oggi:vOggi,piano:vPiano,flashcard:vFlash,calendario:vCal,andamento:vAnd,metodo:vMet,citta:vCitta};
 let tInt=null;
 /* numero sull'icona (Dock, Home del telefono): pagine ancora da fare oggi. Solo nell'app installata; scelta del dispositivo, non va nel backup */
 const BADGE_OK=()=>STANDALONE&&'setAppBadge' in navigator,badgeOn=()=>{try{return localStorage.getItem('prova-quaderno-numero-icona')==='1'}catch(e){return false}};
@@ -2194,6 +2285,16 @@ function bind(k){
   v.querySelectorAll('[data-quiz]').forEach(b=>b.onclick=()=>openQuiz({examId:b.dataset.quiz}));
   $('#aib').onclick=aiStrategy;const ax=$('#aix');if(ax)ax.onclick=()=>{S.core.strategy=null;changed()};
  }
+ if(k==='flashcard'){
+  v.querySelectorAll('[data-qs]').forEach(b=>b.onclick=()=>{const[fid,k]=b.dataset.qs.split('|');openQuestions(fid,k)});
+  v.querySelectorAll('[data-fai]').forEach(b=>b.onclick=()=>{const[fid,k]=b.dataset.fai.split('|');openCopyAI(fid,k)});
+  v.querySelectorAll('[data-fimp]').forEach(b=>b.onclick=()=>openImport());
+  v.querySelectorAll('[data-fco]').forEach(d=>d.ontoggle=()=>{const id=d.dataset.fco;if(d.open){fcOpen.add(id);fcShut.delete(id)}else{fcOpen.delete(id);fcShut.add(id)}});
+  v.querySelectorAll('[data-fst]').forEach(b=>b.onclick=()=>{const eid=b.dataset.fst,ex=fcExams().map(e=>e.id);
+   const L=(S.core.questions||[]).filter(q=>{const e=fileById(q.fileId)?.examId;return eid?e===eid:ex.includes(e)});const due=L.filter(cardDue);
+   openQuiz({examId:eid||null,list:(due.length?due:L).slice(0,40),title:'Flashcard'})});
+  v.querySelectorAll('[data-fstc]').forEach(b=>b.onclick=()=>{const k=b.dataset.fstc,q=qsOf(k)[0],f=fileById(q?.fileId);openQuiz({examId:f?.examId,ck:k,title:'Flashcard'})});
+ }
  if(k==='calendario'){
   v.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{const n=+b.dataset.cm;if(!n){calSel=today();calM=calSel.slice(0,8)+'01'}else{const d=pd(calM);d.setMonth(d.getMonth()+n);calM=dk(d)}render()});
   const af=$('#askf');if(af){af.onsubmit=e=>{e.preventDefault();askAI($('#askq').value)};
@@ -2229,7 +2330,7 @@ const GUIDE=[
   m:`<div class="row"><b>Fisio finale A</b><span class="sp"></span><span class="chipx">400 pagine</span><span class="chipx">280 già studiate</span></div>`},
  {t:'Ogni giorno: Oggi',b:`<p>Premi <b>Inizia</b> per far partire il cronometro e studia quello che vuoi: con <b>Ho finito</b> scegli su cosa hai lavorato e scrivi solo <b>a che pagina sei arrivato</b>: da dove eri partito lo ricorda l'app. Le pagine a sinistra scendono man mano che le fai. Oppure, quando finisci un compito, toccalo e salva.</p><ul><li><b>✓ verde</b>: fatto tutto</li><li><b>percentuale arancio</b>: iniziato; il compito resta aperto e dice da che pagina riprendere</li></ul>`,
   m:`<div class="row"><span class="tk ok">✓</span><span><span class="tag t-studio">prima lettura</span>pagine 281–290</span></div><div class="row"><span class="tk pc">60%</span><span><span class="tag t-studio">prima lettura</span>pagine 194–204</span></div><div class="row"><span class="tk no"></span><span><span class="tag t-studio">prima lettura</span>pagine 1–15</span></div>`},
- {t:'Ripassi brevi e domande',b:`<p>Ogni capitolo che finisci torna come <b>ripasso breve</b> facoltativo (10–15 minuti) dopo 1, 3, 7, 14 e 30 giorni. Li trovi in una colonna a parte: non tolgono tempo allo studio.</p><ul><li>Alla fine ti chiede <b>quanto ricordavi</b>: «poco» lo fa tornare domani, «bene» lo allontana.</li><li>Scrivi le <b>domande d'esame</b> di ogni capitolo: te le ripropone nei ripassi e nei giorni di domande d'esame.</li></ul><p class="sm mut">In Piano, sotto ogni materiale, vedi quali capitoli sono deboli, medi o solidi.</p>`,
+ {t:'Ripassi brevi e domande',b:`<p>Ogni capitolo che finisci torna come <b>ripasso breve</b> facoltativo (10–15 minuti) dopo 1, 3, 7, 14 e 30 giorni. Li trovi in una colonna a parte: non tolgono tempo allo studio.</p><ul><li>Alla fine ti chiede <b>quanto ricordavi</b>: «poco» lo fa tornare domani, «bene» lo allontana.</li><li>In <b>Flashcard</b> crei le carte di ogni capitolo, a mano o con il tuo assistente (ChatGPT, Claude, Gemini…): te le ripropone nei ripassi e nei giorni di domande d'esame.</li></ul><p class="sm mut">In Piano, sotto ogni materiale, vedi quali capitoli sono deboli, medi o solidi.</p>`,
   m:`<div class="row"><span class="tk no"></span><span><span class="tag t-richiamo">ripasso breve</span>Cuore · 12 min</span></div><div class="row" style="gap:6px;flex-wrap:wrap"><span class="chipx">Poco · domani</span><span class="chipx">Abbastanza · tra 3 giorni</span><span class="chipx">Bene · tra 7 giorni</span></div>`},
  {t:'Dillo al calendario',b:`<p>In <b>Calendario</b> scrivi come parleresti: scadenze, giorni liberi, materie da mettere in pausa, ore massime. Funziona tutto sul dispositivo.</p><p class="sm mut">Sotto il riquadro trovi «Cosa posso scrivere?» con tutti gli esempi.</p>`,
   m:`<div><span class="chipx">Voglio finire Fisiologia entro il 23 dicembre</span></div><div><span class="chipx">Dal 24 al 26 non studio</span></div><div><span class="chipx">Niente Genetica per una settimana</span></div>`},
