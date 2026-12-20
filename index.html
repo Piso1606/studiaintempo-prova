@@ -371,7 +371,7 @@ a.btn.hlb{background:var(--hl);color:var(--hlink);border-color:var(--hl)}
 .guide .gbtn{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:12px}.guide .gbtn .sp{flex:1}
 .demob{max-width:1240px;margin:0 auto 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;border:1px dashed var(--orange);border-radius:14px;background:color-mix(in srgb,var(--orange) 10%,transparent);font-size:14px}.demob b{color:var(--orange)}.demob .sp{flex:1}
 .foot{max-width:1240px;margin:-50px auto 0;padding:0 max(4vw,16px) 32px;font-size:12.5px;color:var(--mut)}.foot a{color:var(--mut)}
-@media(max-width:700px){.foot{margin-top:calc(-86px - env(safe-area-inset-bottom));padding-bottom:calc(88px + env(safe-area-inset-bottom))}}
+@media(max-width:700px){.foot{margin-top:calc(-86px - var(--sab,env(safe-area-inset-bottom)));padding-bottom:calc(88px + var(--sab,env(safe-area-inset-bottom)))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* telefono: menu in basso come nelle app, intestazione compatta */
 @media(max-width:700px){
@@ -379,11 +379,11 @@ a.btn.hlb{background:var(--hl);color:var(--hlink);border-color:var(--hl)}
  .hd{flex-wrap:nowrap;gap:8px;padding:8px 16px;padding-top:max(8px,env(safe-area-inset-top))}
  .logo{font-size:19px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
  #bk,#inst{min-height:32px;padding:0 8px;font-size:12px;flex:none}#gd,#th{min-height:32px;width:32px;flex:none}
- nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(5,5,6,.98);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:2px;overflow:visible}
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(5,5,6,.98);border-top:1px solid var(--line);padding:8px 8px calc(8px + var(--sab,env(safe-area-inset-bottom)));gap:2px;overflow:visible}
  nav a{flex:1;text-align:center;padding:8px 2px;font-size:12.5px;min-width:0}
- main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
- #toast{bottom:calc(76px + env(safe-area-inset-bottom))}
- #ov{padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ main{padding-bottom:calc(96px + var(--sab,env(safe-area-inset-bottom)))}
+ #toast{bottom:calc(76px + var(--sab,env(safe-area-inset-bottom)))}
+ #ov{padding:8px;padding-bottom:max(8px,var(--sab,env(safe-area-inset-bottom)))}
  #dlg{padding:16px;max-height:88vh}
 }
 @media(max-width:480px){.logo{font-size:16px}.hd{gap:4px;padding-left:12px;padding-right:12px}#bk,#inst{padding:0 8px}}
@@ -543,6 +543,14 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
 .lmore{margin:4px 0 16px;border-top:1px solid var(--line);padding-top:8px}.lmore>summary{cursor:pointer;color:var(--ink2);font-size:14px;padding:4px 0}.lmore[open]>summary{margin-bottom:10px}
 .resume{font-weight:600;color:var(--ink)}
 @media(max-width:520px){.lrate{grid-template-columns:1fr}.lpgr button{flex:1 1 100%}}
+/* barra in basso del telefono (2026-12-20, scelta dell'utente): voci grandi, fino al bordo, scorrevole se non ci stanno.
+   --sab = spazio sotto la barra (la mette l'app Apple; altrimenti quello del sistema) */
+@media(max-width:700px){
+ nav{display:flex;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;gap:4px;padding:8px 12px calc(8px + var(--sab,env(safe-area-inset-bottom)))}
+ nav::-webkit-scrollbar{display:none}
+ nav a{flex:0 0 auto;min-width:auto;font-size:15px;padding:12px 16px;letter-spacing:0;white-space:nowrap}
+ #toast{bottom:calc(84px + var(--sab,env(safe-area-inset-bottom)))}
+}
 </style>
 </head>
 <body><div aria-hidden="true" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2147483647;background:#f0a04b;color:#111;font:700 11px/1 sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:0 0 6px 6px;pointer-events:none">VERSIONE DI PROVA</div>
@@ -569,7 +577,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='scarica/InTempo-prova.dmg';
-const APPV='2026-12-18.7-prova';
+const APPV='2026-12-20.1-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -1437,6 +1445,8 @@ async function tlImport(file){
  return true}
 $('#ov').onclick=e=>{if(e.target.id==='ov')closeDlg()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg()});
+/* barra in basso del telefono: scorre in orizzontale, la voce della pagina aperta resta in vista */
+function navShow(){const n=$('#nav'),a=n&&n.querySelector('a.on');if(!a||n.scrollWidth<=n.clientWidth+1)return;const l=a.offsetLeft-12,r=a.offsetLeft+a.offsetWidth+12;if(l<n.scrollLeft)n.scrollLeft=l;else if(r>n.scrollLeft+n.clientWidth)n.scrollLeft=r-n.clientWidth}
 function findTask(id){for(const d of S.plan.plan?.days||[])for(const t of d.tasks)if(t.id===id)return[t,d];return[]}
 function setTaskDone(id,v){const[t]=findTask(id);if(t){t.done=v;save('plan')}}
 
@@ -2113,7 +2123,7 @@ function render(){
  if(LOCKED){lockView();return}
  badgeUpd();
  let h=location.hash.slice(1);if(h==='materiali')h='piano';const k=V[h]?h:'oggi';
- document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+k));
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+k));navShow();
  applyTheme();
  if(S.core.city&&cityLoad(S.core.city.id))try{cityCheck()}catch(e){showErr(e?.message||e,e?.stack)}
  try{$('#view').innerHTML=tlBar()+safWarn()+(k!=='citta'?cityDoneBar():'')+(isDemo()?`<div class="demob"><span><b>Stai guardando un esempio</b>: esami e pagine sono finti. Esplora pure, spunta, scrivi al calendario.</span><span class="sp"></span><button type="button" class="hl" data-cleardemo>Cancella l'esempio e inizia</button></div>`:'')+V[k]();
