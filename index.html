@@ -285,6 +285,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:linear-gradient(to right,var(--hl) var(--f),color-mix(in srgb,var(--ink) 14%,transparent) var(--f))}
 input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
 input[type=range]:focus-visible{outline:none}input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--blue);outline-offset:2px}
+/* Libretto: tre riquadri pari in alto, sotto gli esami a tutta larghezza su due colonne; sul telefono prima gli esami */
+.lbt{display:flex;flex-direction:column}.lbt>.lbsim{flex:1;align-content:center}.lbt>label.f:last-child{margin-top:auto!important;margin-bottom:0}
+@media(min-width:901px){.lbrs.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}.lbrs.two>.lbr:nth-child(2){border-top:0}.lbt .lbsim{padding:12px 16px}.lbt .lbsim b{font-size:32px}}
+.lbrs>.lbr:first-child{border-top:0}.lbhow{display:grid;gap:12px;margin:0 0 16px;font-size:14px;line-height:1.45}.lbhow dt{font-weight:500}.lbhow dd{margin:0;color:var(--mut)}
+@media(max-width:900px){.lbl{order:-1}}
 .lbsk{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:0 12px}.lbsk.one{grid-template-columns:1fr}
 .lbsk select{-webkit-appearance:none;appearance:none;height:44px;padding-right:32px;text-overflow:ellipsis;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23999' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center}.lbsk input{height:44px}
 @media(max-width:520px){.lbr{grid-template-columns:minmax(0,1fr) auto auto;gap:2px 8px}.lbn{grid-row:1/3}.lbc{grid-column:2;grid-row:2;font-size:13px;color:var(--mut)}.lbv{grid-column:2;grid-row:1}.lbc:not(:has(+.lbv)){grid-row:1/3}.lbr>button{grid-column:3;grid-row:1/3}.lbr.late>button{grid-column:1/-1;grid-row:3;justify-self:start;margin-top:8px}}
@@ -602,7 +607,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-22.10-prova';
+const APPV='2026-12-22.11-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -2672,22 +2677,22 @@ function vLib(){const L=LB(),{done,todo}=lbList(),s=lbStats(done,L.lode),t=today
  const row=r=>{const late=r.v==null&&r.date&&r.date<=t;return `<div class="lbr ${late?'late':''}"><div class="lbn">${r.color?exDot(r):''}<span><b>${esc(r.name)}</b><small>${late?`${day(r.date)} · com'è andata?`:day(r.date)}</small></span></div>
   <span class="lbc">${r.cfu?`${r.cfu} CFU`:'<span class="mut">CFU?</span>'}</span>${r.v!=null?`<span class="lbv ${r.v==='I'?'id':''}">${r.v==='L'?'30<small>e lode</small>':lbV(r.v)}</span>`:''}
   <button type="button" class="${late?'':'ghost '}sm" data-lb="${esc(r.id||'e:'+r.examId)}" aria-label="${r.v!=null?'Modifica':late?'Registra il voto di':'Modifica'} ${esc(r.name)}">${late?'Registra il voto':'Modifica'}</button></div>`};
+ const rows=l=>`<div class="lbrs${l.length>1?' two':''}">${l.map(row).join('')}</div>`;
  return `<section class="hero"><div class="hl1"><p class="hdate">Libretto</p>
  <div class="row" style="align-items:flex-end;gap:14px;margin:8px 0 6px"><span class="fcbig">${lbN(s.pond)}</span><div><h2>media ponderata</h2><p class="hsub">${s.arit==null?'Registra il primo voto: calcolo io medie e CFU':`media aritmetica ${lbN(s.arit)} · base di laurea ${lbN(s.base,1)} su 110`}</p></div></div>
  <div class="row" style="margin-top:14px;gap:8px"><button type="button" class="hl" data-lb="">Aggiungi un esame</button></div></div></section>
- <div class="grid" style="margin-top:16px"><section class="c8 stack">
- <div class="pan"><h3>Esami superati${done.length?` <span class="mut sm">${done.length}</span>`:''}</h3>${s.no?`<p class="sm mut">${s.no===1?'A un esame mancano':`A ${s.no} esami mancano`} i CFU: finché non li scrivi non ${s.no===1?'conta':'contano'} nella media ponderata.</p>`:''}
- ${done.length?done.map(row).join(''):'<p class="mut">Ancora nessuno. Aggiungi gli esami già dati, anche quelli di anni fa: bastano nome, CFU e voto.</p>'}</div>
- <div class="pan"><h3>Da dare${todo.length?` <span class="mut sm">${todo.length}</span>`:''}</h3>${todo.length?`${todo.map(row).join('')}<p class="sm mut" style="margin-top:12px">Gli esami di <a href="#piano">Piano</a> compaiono qui da soli: aggiungi i CFU e, dopo l'esame, il voto.</p>`:'<p class="mut">Gli esami che aggiungi in <a href="#piano">Piano</a> compaiono qui da soli.</p>'}</div>
- </section><aside class="c4 stack">
- <div class="pan"><h3>CFU</h3><div class="lbcr" role="img" aria-label="${s.cfu} CFU su ${L.tot}, ${lbN(pct,0)}% del corso">${lbWreath(pct/100)}<p class="lbcfu"><b>${s.cfu}</b>su ${L.tot}</p></div>
+ <div class="grid eq lbg" style="margin-top:16px">
+ <div class="pan c4 lbt"><h3>CFU</h3><div class="lbcr" role="img" aria-label="${s.cfu} CFU su ${L.tot}, ${lbN(pct,0)}% del corso">${lbWreath(pct/100)}<p class="lbcfu"><b>${s.cfu}</b>su ${L.tot}</p></div>
  <p class="sm mut" style="margin:8px 0 16px;text-align:center">${s.cfu>=L.tot?'Corona completa: hai tutti i CFU del corso':s.cfu?`Mancano ${L.tot-s.cfu} CFU alla corona completa`:'La corona si riempie con i CFU degli esami superati'}</p>
  <label class="f"><span>CFU del tuo corso</span><select data-lbtot>${[...new Set([120,180,300,360,L.tot])].sort((a,b)=>a-b).map(n=>`<option value="${n}" ${n===L.tot?'selected':''}>${n}${{120:' · magistrale',180:' · triennale',300:' · ciclo unico, 5 anni',360:' · ciclo unico, 6 anni'}[n]||''}</option>`).join('')}<option value="x">Un altro numero…</option></select></label></div>
- <div class="pan"><h3>E se prendessi…</h3><div class="lbsk ${sim.length?'':'one'}">${sim.length?`<label class="f"><span>Esame</span><select data-lbsk><option value="">Un esame qualsiasi</option>${sim.map(x=>`<option value="${esc(lbKey(x))}" ${lbKey(x)===lbSim.k?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''}<label class="f"><span>CFU</span><input type="number" min="1" max="60" step="1" inputmode="numeric" value="${lbSim.cfu||''}" data-lbsc placeholder="es. 9"></label></div>
+ <div class="pan c4 lbt"><h3>E se prendessi…</h3><div class="lbsk ${sim.length?'':'one'}">${sim.length?`<label class="f"><span>Esame</span><select data-lbsk><option value="">Un esame qualsiasi</option>${sim.map(x=>`<option value="${esc(lbKey(x))}" ${lbKey(x)===lbSim.k?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''}<label class="f"><span>CFU</span><input type="number" min="1" max="60" step="1" inputmode="numeric" value="${lbSim.cfu||''}" data-lbsc placeholder="es. 9"></label></div>
  <label class="f"><span>Voto: <b data-lbsl>${lbV(lbSim.v===31?'L':lbSim.v)}</b></span><input type="range" min="18" max="31" value="${lbSim.v}" style="--p:${lbP()}" data-lbsv aria-label="Voto da provare" aria-valuetext="${lbV(lbSim.v===31?'L':lbSim.v)}"></label><div class="lbsim" data-lbso aria-live="polite">${lbSimOut()}</div></div>
- <div class="pan"><h3>Come calcolo</h3><p class="sm mut">Nella ponderata ogni voto pesa quanto i suoi CFU. La base di laurea è la ponderata × 110 ÷ 30. Le idoneità danno CFU ma non entrano nelle medie. Ogni ateneo ha regole sue (punti in più, esami esclusi): fa fede il libretto ufficiale.</p>
+ <div class="pan c4 lbt"><h3>Come calcolo</h3><dl class="lbhow"><div><dt>Media ponderata</dt><dd>Ogni voto pesa quanto i suoi CFU</dd></div><div><dt>Base di laurea</dt><dd>Ponderata × 110 ÷ 30</dd></div><div><dt>Idoneità</dt><dd>Danno CFU ma non entrano nelle medie</dd></div><div><dt>Il tuo ateneo</dt><dd>Può avere regole sue (punti in più, esami esclusi): fa fede il libretto ufficiale</dd></div></dl>
  <label class="f" style="margin-top:12px"><span>Il 30 e lode vale</span><select data-lblode>${[30,31,32,33].map(n=>`<option value="${n}" ${n===L.lode?'selected':''}>${n}</option>`).join('')}</select></label></div>
- </aside></div>`}
+ <div class="pan c12 lbl"><h3>Esami superati${done.length?` <span class="mut sm">${done.length}</span>`:''}</h3>${s.no?`<p class="sm mut">${s.no===1?'A un esame mancano':`A ${s.no} esami mancano`} i CFU: finché non li scrivi non ${s.no===1?'conta':'contano'} nella media ponderata.</p>`:''}
+ ${done.length?rows(done):'<p class="mut">Ancora nessuno. Aggiungi gli esami già dati, anche quelli di anni fa: bastano nome, CFU e voto.</p>'}</div>
+ <div class="pan c12 lbl"><h3>Da dare${todo.length?` <span class="mut sm">${todo.length}</span>`:''}</h3>${todo.length?`${rows(todo)}<p class="sm mut" style="margin-top:12px">Gli esami di <a href="#piano">Piano</a> compaiono qui da soli: aggiungi i CFU e, dopo l'esame, il voto.</p>`:'<p class="mut">Gli esami che aggiungi in <a href="#piano">Piano</a> compaiono qui da soli.</p>'}</div>
+ </div>`}
 /* finestra di un esame: key = '' nuovo, 'e:<id>' esame di Piano non ancora nel libretto, altrimenti id della riga */
 function openLb(key){if(abbAsk())return;
  const L=LB(),r=key.startsWith('e:')?null:L.rows.find(x=>x.id===key),e=examById(key.startsWith('e:')?key.slice(2):r?.examId);if(key&&!r&&!e)return;
