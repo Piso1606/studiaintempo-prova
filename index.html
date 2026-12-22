@@ -586,7 +586,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-22.5-prova';
+const APPV='2026-12-22.6-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -1389,16 +1389,18 @@ function bookInfo(r){
  if(!t)return null;
  const f=String(r.fisica||''),m=/\d\s*v(ol)?\b/i.test(f)?null:f.match(/^(.*?\d.*?)\s*p(?:p|ag|agine)?\b/i);
  const n=m?(m[1].replace(/\[[^\]]*\]/g,' ').replace(/[IVXLC]+-\d+/g,' ').match(/\d+/g)||[]).map(Number).filter(x=>x>0&&x<10000):[];
- return{name:t.slice(0,120),pages:n.length?Math.max(...n):0,by:[r.autore,r.editore].map(x=>String(x||'').replace(/[\u0080-\u009f*]/g,'').replace(/;\s*(?=[:,])/g,'').replace(/\s+([:,])/g,'$1').replace(/\s+/g,' ').trim()).filter(Boolean).join(' · ')}}
+ return{name:t.slice(0,120),pages:n.length?Math.max(...n):0,by:[r.autore,r.editore].map(x=>String(x||'').replace(/[\u0080-\u009f*]/g,'').replace(/;\s*(?=[:,])/g,'').replace(/\s+([:,])/g,'$1').replace(/\s+/g,' ').replace(/[\s.]+$/,'')).map(x=>x.trim()).filter(Boolean).join(' · ')}}
 /* riempie titolo e pagine del modulo «libro cartaceo»: il libro si aggiunge solo quando l'utente preme Aggiungi */
 async function findBook(form){
  const id=form.dataset.isbn,st=t=>{const e=document.querySelector(`[data-isbnst="${id}"]`);if(e)e.textContent=t},codes=isbnCodes(form.isbn.value),btn=form.querySelector('button');
  if(!codes){st('Questo codice non è giusto: sono 13 cifre (10 nei libri più vecchi), sul retro del libro vicino al codice a barre.');return}
+ /* via i dati del libro cercato prima (non quelli scritti a mano): non devono restare se questo non si trova */
+ const old=document.querySelector(`[data-book="${id}"]`);if(old?.dataset.auto&&old.elements.name.value===old.dataset.auto){old.elements.name.value='';old.elements.pages.value=''}
  btn.disabled=true;st('Cerco il libro nei cataloghi…');
  try{const b=bookInfo(await window.webkit.messageHandlers.libro.postMessage(codes)),bf=document.querySelector(`[data-book="${id}"]`);
   if(!bf)return;
   if(!b){st('Non trovo questo libro nei cataloghi: scrivi titolo e pagine qui sotto.');bf.elements.name.focus();return}
-  bf.elements.name.value=b.name;bf.elements.pages.value=b.pages||'';
+  bf.elements.name.value=bf.dataset.auto=b.name;bf.elements.pages.value=b.pages||'';
   st(`Trovato: ${b.name}${b.by?' · '+b.by:''}. ${b.pages?`${b.pages} pagine: controlla e premi «Aggiungi».`:'Il catalogo non dice quante pagine ha: scrivile e premi «Aggiungi».'}`);
   (b.pages?bf.querySelector('button'):bf.elements.pages).focus()}
  catch{st('Il catalogo non risponde: controlla internet e riprova, oppure scrivi titolo e pagine qui sotto.')}
