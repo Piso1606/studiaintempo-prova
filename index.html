@@ -287,6 +287,9 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 input[type=range]:focus-visible{outline:none}input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--blue);outline-offset:2px}
 /* Flashcard: un esame alla volta, una tessera per capitolo; i pulsanti del capitolo scelto stanno in una barra fissa sopra le tessere, che resta in vista scorrendo */
 .tdl>.task{grid-template-columns:44px minmax(0,1fr) auto;padding:12px 0;border-top:1px solid var(--line)}.tdl>.task:first-child{border-top:0}.tdl .tt{display:flex;align-items:center;gap:8px;font-size:16px}.tdl .tt .dot{width:10px;height:10px;margin:0;flex:none}.tmin{font-size:14px;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}.task.done .tmin{color:var(--mut)}
+.pan>.row>#logb.ghost{margin-right:-16px}
+.ogc>.streak{display:flex;flex-direction:column;gap:12px}.ogc>.streak .wk7{flex:1;min-height:52px;align-items:stretch}.ogc>.streak .wk7>div{display:flex;flex-direction:column}.ogc>.streak .wk7 i{flex:1;min-height:44px;height:auto;position:relative;overflow:hidden;background:var(--soft)}.wk7 u{position:absolute;left:0;right:0;bottom:0;background:var(--hl);border-radius:6px}
+@media(max-width:900px){.ogc{display:contents}.ogc>*{grid-column:1/-1}.ogc>.streak{order:9}}
 .chg{margin-top:12px;font-size:13px;color:var(--mut)}.chgr{margin-top:12px}.chgr b{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--ink2)}.chgr .dot{width:8px;height:8px;margin:0}.chg .why{background:none;padding:0;margin:4px 0 0 16px;font-size:13px;color:var(--mut)}
 button.prg{position:relative;display:grid;gap:8px;width:calc(100% + 24px);min-height:0;margin:0 -12px;padding:12px;border:0;border-radius:12px;background:transparent;color:inherit;font-weight:400;text-align:left;justify-items:stretch;white-space:normal}
 /* la riga divisoria sfuma accanto all'esame sotto il cursore, così lo sfondo arrotondato resta pulito */
@@ -621,7 +624,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-22.17-prova';
+const APPV='2026-12-22.18-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -1832,22 +1835,21 @@ function oggiBody(tasks,rv,t,P,tips,s,week,tm){
  /* spiegazioni del piano, chiuse: cosa è cambiato da ieri e i consigli */
  const chg=[...new Set([...tasks.map(k=>k.examId||fileById(k.fileId)?.examId),...Object.keys(P?.why?.date===t?P.why.was:{})])].filter(id=>examById(id)).map(id=>{const e=examById(id),ts=tasks.filter(k=>(k.examId||fileById(k.fileId)?.examId)===id),tip=tips.find(x=>x.examId===id)?.tip,w=whyLine(id,studyPages(ts));
   return w||tip?`<div class="chgr"><b>${exDot(e)}${esc(e.name)}</b>${w}${tip?`<p class="why">Consiglio: ${esc(words(tip,18))}</p>`:''}</div>`:''}).join('');
+ /* due colonne pari: sotto i compiti va la serie (o «A che punto sei» se a destra ci sono i ripassi brevi); l'ultimo riquadro di ogni colonna si allunga */
+ const wmax=Math.max(1,...week.map(d=>s.byDay[d]?.min||0)); /* ogni giorno si riempie in proporzione ai minuti studiati */
+ const serie=`<div class="pan streak"><div class="row">${FLAME}<div><b class="sn">${s.streak}</b> <span>${s.streak===1?'giorno':'giorni'} di fila</span></div></div>
+ <div class="wk7">${week.map(d=>{const m=s.byDay[d]?.min||0;return `<div class="${s.byDay[d]?'on':''} ${d===t?'td':''}" title="${esc(fmtD(d,{weekday:'long',day:'numeric',month:'long'}))}: ${m?fmtMin(m):s.byDay[d]?'studiato':'niente'}"><i><u style="height:${s.byDay[d]?Math.max(12,Math.round(m/wmax*100)):0}%"></u></i><span>${WD[wdi(d)].slice(0,1)}</span></div>`}).join('')}</div></div>`;
+ const altro=heavyBox()+(S.core.strategy?.advice?`<div class="pan"><h3>Strategia</h3><p class="keyline sm">${esc(words(S.core.strategy.advice,24))}</p></div>`:'');
  return `<div class="grid eq" style="margin-top:18px">
- <section class="pan c7">${tasks.length?`<div class="row" style="margin-bottom:4px"><h2>I compiti di oggi</h2><span class="sp"></span><button type="button" class="ghost sm" id="logb" title="Registra pagine e minuti studiati">Registra a mano</button></div>
+ <div class="c7 stack grow ogc"><section class="pan">${tasks.length?`<div class="row" style="margin-bottom:4px"><h2>I compiti di oggi</h2><span class="sp"></span><button type="button" class="ghost sm" id="logb" title="Registra pagine e minuti studiati">Registra a mano</button></div>
  <div class="tdl">${groupByExam(tasks).flatMap(([,ts])=>ts).map(todayLine).join('')}</div>${chg?`<details class="chg" data-keep="oggi-why" ${KEEP.has('oggi-why')?'open':''}><summary>Perché il piano è cambiato</summary>${chg}</details>`:''}`
  :`<h2>Niente da spuntare oggi</h2><p class="mut">Guarda il <a href="#calendario">Calendario</a> per i prossimi giorni. Se studi lo stesso, registralo: il piano ne tiene conto.</p><div class="row" style="margin-top:12px">${tm?'':'<button type="button" class="pri" data-freego>Avvia cronometro</button>'}<button type="button" id="logb">Registra a mano</button></div>`}
  </section>
- <aside class="c5 stack grow">
- ${rv.length?`<div class="pan" style="padding:6px">${optBox(rv)}</div>`:progBox()}
+ ${rv.length?progBox():serie}</div>
+ <aside class="c5 stack grow ogc">
+ ${rv.length?`<div class="pan" style="padding:6px">${optBox(rv)}</div>${serie}`:progBox()}
  </aside></div>
- <div class="tiles">
- ${rv.length?progBox():''}
- ${heavyBox()}
- <div class="stack grow">
- <div class="pan streak"><div class="row">${FLAME}<div><b class="sn">${s.streak}</b> <span>${s.streak===1?'giorno':'giorni'} di fila</span></div></div>
- <div class="wk7">${week.map(d=>`<div class="${s.byDay[d]?'on':''} ${d===t?'td':''}"><i></i><span>${WD[wdi(d)].slice(0,1)}</span></div>`).join('')}</div></div>
- ${S.core.strategy?.advice?`<div class="pan"><h3>Strategia</h3><p class="keyline sm">${esc(words(S.core.strategy.advice,24))}</p></div>`:''}
- </div></div>`;
+ ${altro?`<div class="tiles">${altro}</div>`:''}`;
 }
 /* niente coriandoli: il messaggio di fine giornata basta */
 function celebrate(){}
