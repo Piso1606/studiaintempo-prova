@@ -274,7 +274,11 @@ body.locked .foot [data-guide],body.locked #nav,body.locked #inst,body.locked #t
 .mem{list-style:none;padding:0;margin:0;display:grid;gap:8px}.mem li{display:flex;gap:8px;align-items:center;background:var(--soft);border-radius:10px;padding:8px 8px 8px 8px;font-size:14px}
 .mem .mt{flex:1}.msrc{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--hl);color:#1a1a1a}.msrc.ai{background:var(--brand);color:#fff}
 .pill{display:inline-block;font-size:13px;font-weight:600;padding:4px 8px;border-radius:99px;background:var(--soft);white-space:nowrap}
-.mats{margin-top:12px}
+.mats{margin-top:12px}.kv{margin:10px 0 0;display:grid}.kv>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.kv>div:first-child{border-top:0}.kv dt{color:var(--mut)}.kv dd{margin:0;text-align:right;font-weight:500}
+.setsec{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.setsec h4{margin:0 0 8px;font-size:15px}.setsec .fg{margin-bottom:6px}.setsec .fg.sg2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:520px){.setsec .fg.sg2{grid-template-columns:minmax(0,1fr)}}.mh{display:flex;align-items:center;gap:8px;margin:14px 0 2px}.mh .lab{font-size:12.5px;font-weight:600;color:var(--mut)}
+.exst{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 8px}.loadbox.exst .bar{display:block;padding:0;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent)}.loadbox.exst .bar i{display:block;height:100%;border-radius:99px}.exst b small{font-size:14px;font-weight:500;color:var(--mut)}.exst .fitn{font-size:16px;line-height:1.4;padding-top:4px}.fitn.ok{color:var(--ok)}.fitn.part{color:var(--orange)}.fitn.no{color:var(--red)}
+.ctl.fctl{grid-column:1/-1;justify-content:flex-start;background:var(--soft);border-radius:12px;padding:10px 12px}
+@container (max-width:520px){.exst{grid-template-columns:1fr 1fr}.exst>div:last-child{grid-column:1/-1}}
 .addm{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .drop{display:flex;align-items:center;justify-content:center;gap:8px;flex:1 1 220px;min-height:52px;border:2px dashed var(--line);border-radius:12px;padding:8px 16px;cursor:pointer;font-weight:600;font-size:15px;text-align:center}
 .drop{position:relative}.drop input{position:absolute;opacity:0;width:1px;height:1px}
@@ -282,7 +286,7 @@ body.locked .foot [data-guide],body.locked #nav,body.locked #inst,body.locked #t
 .book{flex:1 1 100%;display:grid;grid-template-columns:minmax(0,1fr) 96px 120px auto;gap:8px}
 @media(max-width:600px){.book{grid-template-columns:1fr 1fr}.book input[name=name]{grid-column:1/-1}}
 .ctl{display:flex;gap:8px;align-items:end;flex-wrap:wrap;justify-content:flex-end}.ctl label{display:grid;gap:3px;font-size:12px;font-weight:600;color:var(--mut)}.ctl input{width:92px}
-@media(max-width:700px){.fl{grid-template-columns:minmax(0,1fr)}.ctl{justify-content:flex-start}}
+@media(max-width:700px){.ctl{justify-content:flex-start}}
 
 
 table.t{width:100%;border-collapse:collapse;font-size:15px}
@@ -581,7 +585,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='scarica/InTempo-prova.dmg';
-const APPV='2026-12-21.1-prova';
+const APPV='2026-12-22.1-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -637,6 +641,9 @@ const COLN=['Rosso','Grigio','Arancio','Bordeaux','Oro','Rosa','Antracite','Cora
 const DF={1:1.25,2:1,3:.75};
 const r1=n=>Math.round(n*10)/10;
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.remove('act');t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),Math.max(3500,m.length*55))};
+/* app Apple: il Mac sta scaricando da iCloud i file scelti (null = finito) */
+window.__icloud=(names,pct)=>{const t=$('#toast');if(!names){if(t.dataset.ic){delete t.dataset.ic;t.classList.remove('on')}return}
+ t.dataset.ic=1;t.classList.remove('act');clearTimeout(toast.t);t.textContent=`Il Mac sta scaricando ${names.length>1?names.length+' file':'«'+names[0]+'»'} da iCloud${pct!=null?' · '+pct+'%':''}… I file grandi possono richiedere un minuto.`;t.classList.add('on')};
 const fmtMin=m=>{m=Math.round(m);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')};
 /* dispositivo: testi e installazione giusti per Mac, iPhone, iPad, Android, Windows */
 const UA=navigator.userAgent;
@@ -1096,17 +1103,119 @@ function applyActions(acts){
  }catch{}}
  if(hoursDates.length){const h=hoursDates[0][1],a=hoursDates[0][0],b=hoursDates[hoursDates.length-1][0];ch.push(`${fmtD(a)}${b!==a?' – '+fmtD(b):''}: ${h==null?'senza limite':h===0?'niente studio':'max '+h+' h'}`)}
  return ch}
+/* «Dillo al calendario» con l'IA di Apple (solo app Apple): si usa solo per quello che le regole (parseLocal) non capiscono.
+   La pagina prepara le istruzioni con le date già calcolate, il modello del dispositivo risponde con un elenco di azioni,
+   iaActs le controlla e le porta nella forma di parseLocal; il piano cambia solo dopo «Applica» (iaProp). */
+let iaProp=null,iaBusy=false,iaN=0;
+const coreSnap=()=>JSON.stringify({settings:S.core.settings,rules:S.core.rules,exams:S.core.exams,memory:S.core.memory});
+const coreBack=j=>{const b=JSON.parse(j);Object.assign(S.core,{settings:b.settings,rules:b.rules,exams:b.exams,memory:b.memory})};
+/* domande vere («ce la faccio?», «che tempo fa?»): niente IA, il modello risponderebbe cambiando il piano */
+const iaSkip=q=>/\?\s*$/.test(q)&&!/\b(puoi|potresti|riesci a|possiamo|si puo)\b/.test(norm(q));
+function iaCalCtx(){const t=today(),ex=upcoming().filter(e=>e.date>t).slice(0,12),mat={},reg={};
+ ex.forEach((e,i)=>mat['m'+(i+1)]=e.id);(S.core.rules||[]).slice(0,20).forEach((r,i)=>reg['r'+(i+1)]=r.id);
+ const G=['lunedì','martedì','mercoledì','giovedì','venerdì','sabato','domenica'],mon=addD(t,7-wdi(t)),d=pd(t),fm=addD(d.getMonth()===11?`${d.getFullYear()+1}-01-01`:`${d.getFullYear()}-${String(d.getMonth()+2).padStart(2,'0')}-01`,-1);
+ const cal=[...Array(6)].map((_,w)=>[...Array(7)].map((_,i)=>{const x=addD(t,w*7+i);return G[wdi(x)].slice(0,3)+' '+x}).join(', ')).join('\n');
+ const ist=`Sei l'assistente del calendario di studio di uno studente universitario. Trasformi una frase in italiano in azioni sul piano di studio.
+Oggi è ${G[wdi(t)]} ${t}. La settimana va da lunedì a domenica.
+Date già calcolate (usale così come sono):
+oggi = ${t}; domani = ${addD(t,1)}; dopodomani = ${addD(t,2)}
+questa settimana = da ${t} a ${addD(mon,-1)}
+settimana prossima = da ${mon} a ${addD(mon,6)}
+fine mese = ${fm}
+giorni della settimana nominati da soli (il prossimo): ${G.map((g,i)=>`${g} = ${nextWd(i)}`).join(', ')}
+Calendario:
+${cal}
+Esami (codice, nome, data dell'esame):
+${Object.entries(mat).map(([k,id])=>{const e=examById(id);return `- ${k}: ${e.name}, esame il ${e.date}`}).join('\n')||'- nessuno'}
+Regole già attive:
+${Object.entries(reg).map(([k,id])=>`- ${k}: ${ruleText(S.core.rules.find(r=>r.id===id))}`).join('\n')||'- nessuna'}
+
+Azioni:
+- scadenza: finire una materia (o il suo ripasso) entro una data. materia, fase, a = data di fine.
+- pausa: giorni precisi in cui lo studente non studia niente, di nessuna materia. da, a (uguali se è un giorno solo).
+- pausa-via: togliere giorni di pausa già messi. da, a.
+- ore: ore massime di studio. Per una data precisa («il 20 gennaio», «domani»): da = a = quella data, senza giornoSettimana. Per un giorno che si ripete ogni settimana («il sabato», «ogni lunedì», «nei weekend» = sab e dom): giornoSettimana, senza date, un'azione per ogni giorno. «La domenica non studio» = ore 0 con giornoSettimana dom. «Un paio d'ore» = 2.
+- limiti-via: togliere tutti i limiti di ore.
+- inizio: cominciare una materia da una data (da).
+- materie: quante materie al giorno al massimo (numero). Una alla volta = 1.
+- priorita: una materia più (su) o meno (giu) importante, o che ha bisogno di più (su) o meno (giu) spazio.
+- togli-regola: togliere una regola già attiva (regola = il suo codice).
+- pausa-materia: non studiare UNA materia per un periodo («niente X fino al 20», «X in pausa», «lascia stare X»). da (oggi se non detto), a (fino al giorno prima di quando si riprende; «dopo l'esame di X» = fino al giorno dell'esame di X). fase ripasso se riguarda solo il ripasso, studio se solo le pagine nuove, altrimenti tutto.
+- riprendi: togliere la pausa di una materia.
+- nota: un'informazione da ricordare che non cambia subito il piano (lezioni, abitudini, preferenze).
+Regole: una data senza mese è nel mese giusto più vicino nel futuro. Se la frase nomina una materia, usa le azioni con la materia (pausa-materia, non pausa). «Entro» una data = scadenza; «fino al» con niente/pausa = pausa-materia.
+Usa solo le azioni che la frase chiede davvero. Domande e frasi che non chiedono di cambiare il piano: nessuna azione.`;
+ return{ist,mat,reg}}
+/* risposta del modello → azioni di applyActions; quello che non torna (materia o data inventata, ore assurde) si scarta */
+/* errori tipici del modello, corretti con quello che la frase dice davvero: materie non nominate, giorno della settimana
+   al posto di una data, periodo mancante, pausa messa invece di tolta, «dopo l'esame di X» */
+function iaFix(L,ctx,q){const s=norm(q),named=findExams(s).map(x=>x.e||x),ds=findDates(s).map(o=>o.d),wds=mentionedWd(s),sp=spanIn(s),W=['lun','mar','mer','gio','ven','sab','dom'],t=today();
+ const code=id=>Object.keys(ctx.mat).find(k=>ctx.mat[k]===id),names=x=>named.some(e=>e.id===ctx.mat[x.materia]);
+ const m=/\b(?:dopo|fino a|finche non (?:do|faccio))\s*l?l?'?\s*esame (?:di |d')?(.+)$/.exec(s),until=m&&findExams(m[1])[0],ux=until&&(until.e||until);
+ const span=sp&&(sp.from||sp.len||sp.to)?(()=>{const f=sp.from||t;return[f,sp.len?addD(f,sp.len-1):sp.to]})():null;
+ return(Array.isArray(L)?L:[]).flatMap(x0=>{if(!x0)return[];const x={...x0},w=W.indexOf(x.giornoSettimana);
+  if(x.materia&&!names(x)){if(x.tipo==='pausa-materia'&&!named.length){x.tipo='pausa';delete x.materia}else return[]}
+  if(ux&&named.length>1&&ctx.mat[x.materia]===ux.id)return[];
+  if(ux&&x.tipo==='pausa-materia'){x.da=t;x.a=ux.date}
+  if(x.tipo==='pausa-materia'&&/\b(non|togli|annulla|basta|leva)\b.*\bpausa\b/.test(s)&&(S.core.rules||[]).some(r=>r.kind==='hold'&&r.examId===ctx.mat[x.materia]))return[{tipo:'riprendi',materia:x.materia}];
+  if(x.tipo==='ore'&&w>=0&&!wds.length&&ds.length)return ds.map(d=>({tipo:'ore',da:d,a:d,ore:x.ore}));
+  if(x.tipo==='pausa'&&!x.da&&!x.a){
+   if(span)return[{tipo:'pausa',da:span[0],a:span[1]}];
+   if(ds.length&&!wds.length)return ds.map(d=>({tipo:'pausa',da:d,a:d}));
+   if(w>=0&&wds.includes(w))return/\b(ogni|tutti i|tutte le|il|la|di|nei) (lun|mar|mer|gio|ven|sab|dom|weekend|fine settimana)/.test(s)?[{tipo:'ore',giornoSettimana:x.giornoSettimana,ore:0}]:[{tipo:'pausa',da:nextWd(w),a:nextWd(w)}];
+   return[]}
+  return[x]})}
+function iaActs(L,ctx,q){if(q)L=iaFix(L,ctx,q);const t=today(),far=addD(t,400),out=[],seen=new Set(),W=['lun','mar','mer','gio','ven','sab','dom'];
+ const dt=v=>isD(v)&&v>=t&&v<=far?v:null;
+ for(const x of (Array.isArray(L)?L:[]).slice(0,12)){if(!x)continue;const ex=ctx.mat[x.materia],a=dt(x.a),da=dt(x.da)||(isD(x.da)&&x.da<t&&a?t:null),ph=x.fase==='studio'||x.fase==='ripasso'?x.fase:null;
+  const sk=JSON.stringify([x.tipo,x.materia,x.fase,x.da,x.a,x.giornoSettimana,x.ore,x.regola]);if(seen.has(sk))continue;seen.add(sk);
+  const tp=x.tipo==='pausa'&&ex?'pausa-materia':x.tipo;
+  if(tp==='scadenza'){const by=a||da;if(ex&&by)out.push({type:'deadline',examId:ex,phase:x.fase==='rapido'?'rapido':ph||'studio',by})}
+  else if(tp==='pausa'||tp==='pausa-via'){const f=da||a;if(f)out.push({type:tp==='pausa'?'pause':'unpause',from:f,to:a&&a>=f?a:f})}
+  else if(tp==='ore'){const h=x.ore;if(typeof h!=='number'||!(h>=0&&h<=16))continue;const w=W.indexOf(x.giornoSettimana);
+   if(w>=0)out.push({type:'hours',weekday:w,hours:h});else if(da||a){const f=da||a,to=a&&a>=f?a:f;for(let d=f,i=0;d<=to&&i<60;d=addD(d,1),i++)out.push({type:'hours',date:d,hours:h})}}
+  else if(tp==='limiti-via')out.push({type:'clearHours'});
+  else if(tp==='inizio'){if(ex&&da)out.push({type:'start',examId:ex,date:da})}
+  else if(tp==='materie'){if(x.numero>=1&&x.numero<=6)out.push({type:'maxSubj',value:x.numero})}
+  else if(tp==='priorita'){if(ex&&(x.verso==='su'||x.verso==='giu'))out.push({type:'priority',examId:ex,value:x.verso==='su'?1.6:.7})}
+  else if(tp==='togli-regola'){if(ctx.reg[x.regola])out.push({type:'removeRule',id:ctx.reg[x.regola]})}
+  else if(tp==='pausa-materia'){if(ex&&a)out.push({type:'hold',examId:ex,from:da||t,to:a,phase:ph})}
+  else if(tp==='riprendi'){if(ex)out.push({type:'resume',examId:ex,from:da&&da>t?da:null,phase:ph})}
+  else if(tp==='nota'){const n=String(x.testo||'').trim();if(n.length>2)out.push({type:'memory',text:n})}}
+ return out}
+/* cosa cambierebbe, senza cambiare niente */
+function iaPreview(acts){const b=coreSnap();try{return applyActions(acts)}finally{coreBack(b)}}
+async function askIA(q,first){const my=++iaN;iaProp=null;iaBusy=true;iaShow();
+ let acts=[],err=false,ctx=iaCalCtx();
+ try{acts=iaActs(await window.webkit.messageHandlers.ia.postMessage({kind:'cal',text:`Frase dello studente: «${q}»`,rules:ctx.ist}),ctx,q)}catch{err=true}
+ if(my!==iaN)return;iaBusy=false;
+ const ch=acts.length?iaPreview(acts):[];if(ch.length)iaProp={q,acts,ch,first};
+ else if(S.core.aiLast&&err)S.core.aiLast.reply+=' (L\'IA di Apple non ha risposto.)';
+ save('core');iaShow()}
+/* ridisegna solo se si è nel Calendario, senza perdere quello che si sta scrivendo */
+function iaShow(){if(!$('#askf'))return;const q=$('#askq'),v=q.value,foc=document.activeElement===q;render();const n=$('#askq');if(n&&(v||foc)){n.value=v;if(foc)n.focus()}}
+function iaApply(){const p=iaProp;if(!p)return;iaProp=null;
+ const now=coreSnap(),ch=applyActions(p.acts);
+ if(!ch.length){render();toast('Non c\'è più niente da cambiare');return}
+ /* se la frase era stata capita in parte e da allora non è cambiato altro, «Annulla» toglie tutto insieme */
+ const join=p.first&&aiUndo&&p.first.after===now;if(!join)aiUndo=now;
+ S.core.aiLast={q:p.q,reply:'Fatto, calendario ricalcolato.',changes:join?[...p.first.ch,...ch]:ch,at:today(),ok:true};
+ save('core');regen();render();toast('Calendario aggiornato')}
+function iaNo(){iaProp=null;if(!S.core.aiLast?.changes?.length)S.core.aiLast={q:'',reply:'Va bene, non ho cambiato niente. Prova a scriverlo in un altro modo, per esempio con materia e data.',changes:[],at:today(),ok:true};save('core');render()}
+const iaBox=()=>iaBusy?`<div class="aireply" role="status"><p class="mut">Chiedo all'IA di Apple cosa intendi: ci vuole qualche secondo…</p></div>`:
+ iaProp?`<div class="aireply" role="status"><p><b>Ho capito così:</b> <span class="aitag">IA</span></p><div class="chips">${iaProp.ch.map(c=>`<span class="tag2">${esc(c)}</span>`).join('')}</div><p class="sm mut" style="margin:8px 0">L'IA può sbagliare: controlla soprattutto le date. Il piano cambia solo se premi «Applica».</p><div class="row" style="gap:8px"><button type="button" class="pri" id="iaok">Applica</button><button type="button" class="ghost" id="iano">No, lascia com'è</button></div></div>`:'';
 function askAI(q){
- q=String(q||'').trim().slice(0,500);if(!q)return;
- const before=JSON.stringify({settings:S.core.settings,rules:S.core.rules,exams:S.core.exams,memory:S.core.memory});
+ q=String(q||'').trim().slice(0,500);if(!q)return;iaProp=null;iaBusy=false;iaN++;
+ const before=coreSnap();
  const{actions,miss}=parseLocal(q);const ch=applyActions(actions);
  const when=miss.find(x=>x.endsWith('(fino a quando?)'));
  const reply=when&&!ch.length?`Per quanto tempo? Aggiungi una data o una durata, per esempio «${when.replace(' (fino a quando?)','')} fino al 20 dicembre» o «… per una settimana».`:!ch.length&&!miss.length?'Non c\'era niente da cambiare.':ch.length?(miss.length?`Fatto. Non ho capito questa parte: «${miss[0]}».`:'Fatto, calendario ricalcolato.'):
   `Non ho capito${miss.length?' «'+miss[0]+'»':''}. Scrivi materia + data, per esempio «finire Fisiologia entro il 23 dicembre», «dal 24 al 26 non studio», «niente Genetica fino al 20», «il sabato massimo 2 ore». Trovi tutte le frasi in «Cosa posso scrivere?».`;
  aiUndo=ch.length?before:null;
  S.core.aiLast={q,reply,changes:ch,at:today(),ok:!!ch.length};
- if(ch.length){save('core');regen();render();toast('Calendario aggiornato')}else{save('core');render()}}
-function undoAI(){if(!aiUndo)return;const b=JSON.parse(aiUndo);Object.assign(S.core,{settings:b.settings,rules:b.rules,exams:b.exams,memory:b.memory});aiUndo=null;
+ if(ch.length){save('core');regen();render();toast('Calendario aggiornato')}else{save('core');render()}
+ if(miss.length&&IA_OK()&&!iaSkip(q))askIA(ch.length?miss.map(x=>x.replace(' (fino a quando?)','')).join(', '):q,ch.length?{ch,after:coreSnap()}:null)}
+function undoAI(){if(!aiUndo)return;iaProp=null;const b=JSON.parse(aiUndo);Object.assign(S.core,{settings:b.settings,rules:b.rules,exams:b.exams,memory:b.memory});aiUndo=null;
  if(S.core.aiLast){S.core.aiLast.changes=[];S.core.aiLast.reply='Modifiche annullate.'}changed();toast('Modifiche annullate')}
 
 function method(){
@@ -1210,11 +1319,12 @@ async function addFiles(list,examId){
  for(const file of list){
   if(!/pdf$/i.test(file.type)&&!/\.pdf$/i.test(file.name)){toast(file.name+': leggo solo PDF. Per altri formati usa «Libro cartaceo».');continue}
   if(st())st().textContent='Leggo '+file.name+'…';
-  try{const info=await readPdf(file);
+  const slow=setTimeout(()=>{if(st())st().textContent=`Leggo ${file.name}… Ci vuole un po': se il file è su iCloud, il ${DEVN} prima lo scarica.`},1500);
+  try{const info=await readPdf(file);clearTimeout(slow);
    const f={id:uid(),examId,name:file.name.replace(/\.pdf$/i,'').slice(0,120),pages:info.pages,outline:info.outline,toc:info.toc,diff:2,asset:null,added:today()};
    try{await pdfPut(f.id,file);f.local=true}catch{}
    const b0=fitNo();S.core.files.push(f);save('core');regen();render();toast(`${f.name}: ${f.pages} pagine${f.outline.length?', '+f.outline.length+' capitoli':''}. ${fitMsg(examId,b0)}`)}
-  catch{toast('Non riesco a leggere '+file.name)}
+  catch{clearTimeout(slow);toast('Non riesco a leggere '+file.name)}
  }
  if(st())st().textContent='';
 }
@@ -1690,7 +1800,7 @@ function openQuestions(fid,k){const f=fileById(fid),c=f?chapters(f).find(x=>x.k=
  ${L.length?L.map(q=>q.id===qEdit?qForm('qed',q):`<div class="qli"><div><b>${esc(q.q)}</b>${q.a?`<div class="sm mut">${esc(q.a)}</div>`:''}<div class="sm mut">${q.ai?'<span class="aitag">IA</span> ':''}${q.ok||q.ko?`sapute ${q.ok||0} · sbagliate ${q.ko||0}`:'mai provata'}</div></div><div class="row" style="gap:4px;align-items:start"><button type="button" class="ghost sm" data-edq="${esc(q.id)}">Modifica</button><button type="button" class="ghost sm" data-delq="${esc(q.id)}">Elimina</button></div></div>`).join('')
   :'<p class="mut sm">Ancora nessuna flashcard. Scrivi quello che potrebbero chiederti all\'esame, oppure fatti aiutare da un assistente con «Copia per l\'assistente»: le carte tornano nei ripassi brevi e nei giorni di domande d\'esame.</p>'}
  ${qEdit?'':qForm('qadd')}
- <div class="row">${L.length?'<button type="button" class="hl" id="qtr">Allenati su questo capitolo</button>':''}<button type="button" class="ghost" id="qai">Copia per l'assistente</button><button type="button" class="ghost" id="qim">Importa carte</button><button type="button" class="ghost" id="qcl">Chiudi</button></div>`;
+ <div class="row">${L.length?'<button type="button" class="hl" id="qtr">Allenati su questo capitolo</button>':''}${IA_OK()?'<button type="button" class="ghost" id="qia">Crea con l\'IA</button>':''}<button type="button" class="ghost" id="qai">Copia per l'assistente</button><button type="button" class="ghost" id="qim">Importa carte</button><button type="button" class="ghost" id="qcl">Chiudi</button></div>`;
  $('#ov').classList.add('on');
  const again=()=>{render();openQuestions(fid,k)};
  const qa=$('#qadd');if(qa){if(!MOBILE)qa.querySelector('[name=q]').focus();qa.onsubmit=ev=>{ev.preventDefault();if(qAdd(ev.target,fid,k)){again();toast('Flashcard aggiunta')}}}
@@ -1702,7 +1812,7 @@ function openQuestions(fid,k){const f=fileById(fid),c=f?chapters(f).find(x=>x.k=
  $('#dlg').querySelectorAll('[data-delq]').forEach(b=>b.onclick=()=>{const at=S.core.questions.findIndex(q=>q.id===b.dataset.delq);if(at<0)return;const [q]=S.core.questions.splice(at,1);save('core');again();
   toastAct('Flashcard eliminata','Annulla',()=>{if(!S.core.questions.includes(q)){S.core.questions.splice(at,0,q);save('core')}render();if($('#ov').classList.contains('on')&&$('#dlg [data-delq]'))openQuestions(fid,k);toast('Flashcard rimessa')})});
  $('#qcl').onclick=()=>{qEdit=null;closeDlg()};const tr=$('#qtr');if(tr)tr.onclick=()=>openQuiz({examId:f.examId,ck:k,title:'Flashcard'});
- $('#qai').onclick=()=>{qEdit=null;openCopyAI(fid,k)};$('#qim').onclick=()=>{qEdit=null;openImport(fid,k)}}
+ $('#qai').onclick=()=>{qEdit=null;openCopyAI(fid,k)};const qia=$('#qia');if(qia)qia.onclick=()=>{qEdit=null;openMakeAI(fid,k)};$('#qim').onclick=()=>{qEdit=null;openImport(fid,k)}}
 
 /* ---------- Flashcard ----------
    sono le domande per capitolo (S.core.questions, con risposta): tornano nei ripassi brevi del piano.
@@ -1716,14 +1826,14 @@ function vFlash(){const ex=fcExams();
  return `<section class="hero"><div class="hl1"><p class="hdate">Flashcard</p>
  <div class="row" style="align-items:flex-end;gap:14px;margin:8px 0 6px"><span class="fcbig">${due.length}</span><div><h2>${due.length===1?'carta da ripassare oggi':'carte da ripassare oggi'}</h2><p class="hsub">${live.length} ${live.length===1?'carta':'carte'} in tutto${live.length?' · prima le nuove e quelle sbagliate':''}</p></div></div>
  <div class="row" style="margin-top:14px;gap:8px">${due.length?`<button type="button" class="hl" data-fst="">Esercitati ora</button>`:''}<button type="button" class="${due.length?'ghost':'hl'}" data-fimp="">Importa carte</button>${live.length&&!due.length?'<span class="hsub">Per oggi hai finito: le carte tornano quando serve.</span>':''}</div></div></section>
- <p class="sm mut" style="margin:14px 2px">Ogni capitolo ha le sue flashcard: tornano anche nei <b>ripassi brevi</b> del piano. Scrivile con <b>+ Carta</b> oppure fatti aiutare dal tuo assistente (ChatGPT, Claude, Gemini…): <b>Copia per l'assistente</b> prepara la richiesta con il testo del capitolo, tu la incolli e poi importi qui le carte. In Tempo non manda niente a nessuno.</p>
+ <p class="sm mut" style="margin:14px 2px">Ogni capitolo ha le sue flashcard: tornano anche nei <b>ripassi brevi</b> del piano. Scrivile con <b>+ Carta</b> oppure ${IA_OK()?`crea quelle di un capitolo con <b>Crea con l'IA</b>: le prepara l'IA di Apple su questo ${DEVN}, senza internet, e tu scegli quali tenere. Da «Carte» puoi anche usare il tuo assistente (ChatGPT, Claude, Gemini…).`:`fatti aiutare dal tuo assistente (ChatGPT, Claude, Gemini…): <b>Copia per l'assistente</b> prepara la richiesta con il testo del capitolo, tu la incolli e poi importi qui le carte. In Tempo non manda niente a nessuno.`}</p>
  <div class="stack">${ex.map(e=>{const fs=filesOf(e.id),eq=live.filter(q=>fileById(q.fileId)?.examId===e.id),ed=eq.filter(cardDue).length;
   return `<article class="pan"><div class="exhead">${exDot(e)}<h3 style="margin:0">${esc(e.name)}</h3><span class="sp"></span><span class="sm mut">${ed?`${ed} da ripassare · `:''}${eq.length} ${eq.length===1?'carta':'carte'}</span>${eq.length?`<button type="button" class="sm" data-fst="${esc(e.id)}">Esercitati</button>`:''}</div>
   ${fs.map(f=>{const cs=chapters(f),fq=eq.filter(q=>q.fileId===f.id),op=fcOpen.has(f.id)||(fs.length===1&&!fcShut.has(f.id));
    return `<details data-fco="${esc(f.id)}" ${op?'open':''} style="margin-top:10px"><summary><b>${esc(f.name)}</b> <span class="sm mut">· ${fq.length} ${fq.length===1?'carta':'carte'} · ${cs.length} ${cs.length===1?'capitolo':'capitoli'}</span></summary>
    ${cs.map(c=>{const cq=fq.filter(q=>q.ck===c.k),cd=cq.filter(cardDue).length,r=readOn(ri[f.id],c.b);
     return `<div class="fcr"><span class="fct" title="${esc(c.t)}">${esc(c.t)}</span><span class="sm mut">p. ${c.a}–${c.b}</span>
-    <div class="chb"><span class="sm mut">${cq.length?`${cq.length} ${cq.length===1?'carta':'carte'}${cd?` · ${cd} da ripassare`:''}`:r===null?'da leggere':'nessuna carta'}</span><span class="sp"></span><button type="button" class="ghost sm" data-fai="${esc(f.id)}|${esc(c.k)}">Copia per l'assistente</button><button type="button" class="ghost sm" data-qs="${esc(f.id)}|${esc(c.k)}">${cq.length?'Carte':'+ Carta'}</button>${cq.length?`<button type="button" class="sm" data-fstc="${esc(c.k)}">Esercitati</button>`:''}</div></div>`}).join('')}</details>`}).join('')}</article>`}).join('')}</div>`}
+    <div class="chb"><span class="sm mut">${cq.length?`${cq.length} ${cq.length===1?'carta':'carte'}${cd?` · ${cd} da ripassare`:''}`:r===null?'da leggere':'nessuna carta'}</span><span class="sp"></span>${IA_OK()?`<button type="button" class="ghost sm" data-fia="${esc(f.id)}|${esc(c.k)}">Crea con l'IA</button>`:`<button type="button" class="ghost sm" data-fai="${esc(f.id)}|${esc(c.k)}">Copia per l'assistente</button>`}<button type="button" class="ghost sm" data-qs="${esc(f.id)}|${esc(c.k)}">${cq.length?'Carte':'+ Carta'}</button>${cq.length?`<button type="button" class="sm" data-fstc="${esc(c.k)}">Esercitati</button>`:''}</div></div>`}).join('')}</details>`}).join('')}</article>`}).join('')}</div>`}
 
 /* testo delle pagine di un capitolo, dal PDF salvato sul dispositivo ('' se non c'è o è una scansione) */
 async function chText(f,c){try{if(!f?.local)return'';const b=await pdfGet(f.id);if(!b)return'';const lib=await loadPdf();
@@ -1758,6 +1868,50 @@ async function openCopyAI(fid,k){const f=fileById(fid),c=f?chapters(f).find(x=>x
  $('#aicp').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(pr);b.textContent='Copiata'}catch{const t=$('#aipr');t.focus();t.select();try{document.execCommand('copy');b.textContent='Copiata'}catch{b.textContent='Copia il testo selezionato'}}};
  $('#aiim').onclick=()=>openImport(fid,k);$('#aicl').onclick=closeDlg}
 
+/* flashcard con l'IA di Apple: solo nell'app Apple, su Mac, iPhone e iPad con Apple Intelligence (window.__iaApple lo mette l'app).
+   Il testo del capitolo va al modello del dispositivo a pezzi di circa 3500 caratteri (messaggio «ia», risposta [{q,a}]): non esce dal dispositivo. */
+const IA_OK=()=>!!(window.__iaApple&&window.webkit?.messageHandlers?.ia);
+function iaChunks(txt,n,max=3500){const parts=[];let buf='';
+ for(const p0 of String(txt||'').split(/\n{2,}/)){let p=p0.trim();if(!p)continue;
+  while(p.length>max){if(buf){parts.push(buf);buf=''}parts.push(p.slice(0,max));p=p.slice(max).trim()}
+  if(buf&&buf.length+p.length+2>max){parts.push(buf);buf=''}if(p)buf+=(buf?'\n\n':'')+p}
+ if(buf)parts.push(buf);const tot=parts.reduce((x,q)=>x+q.length,0)||1;
+ return parts.map(q=>({text:q,n:clamp(Math.round(n*q.length/tot),2,8)}))}
+let iaRun=null;
+async function openMakeAI(fid,k){const f=fileById(fid),c=f?chapters(f).find(x=>x.k===k):null;if(!c||!IA_OK())return;
+ const head=`<h2 id="iahd">Crea flashcard con l'IA</h2><p class="sm mut">${esc(f.name)} · ${esc(c.t)} · pagine ${c.a}–${c.b}</p>`,open=()=>$('#ov').classList.contains('on')&&!!$('#iahd');
+ const show=h=>{$('#dlg').innerHTML=head+h;$('#ov').classList.add('on')};
+ const run={stop:false};iaRun=run;show('<p class="mut" style="padding:16px 0">Leggo il capitolo…</p>');
+ const txt=(await chText(f,c)).replace(/\[pagina \d+\]\n/g,'');if(iaRun!==run||!open())return;
+ if(!txt){iaRun=null;show(`<p style="margin:10px 0">${f.local?'In questo PDF non trovo il testo di queste pagine (forse è una scansione).':'Il PDF di questo materiale non è su questo '+DEVN+'.'} L'IA ha bisogno del testo: puoi usare «Copia per l'assistente» allegando il PDF.</p>
+  <div class="row"><button type="button" class="hl" id="iacp">Copia per l'assistente</button><button type="button" class="ghost" id="iacl">Chiudi</button></div>`);
+  $('#iacp').onclick=()=>openCopyAI(fid,k);$('#iacl').onclick=closeDlg;return}
+ const parts=iaChunks(txt,fcN(c)),got=[],errs=[],t0=Date.now();
+ for(let i=0;i<parts.length;i++){if(run.stop)break;
+  show(`<p style="margin:14px 0 8px">Creo le flashcard con l'IA del ${DEVN}, senza internet: parte <b>${i+1} di ${parts.length}</b></p>
+  <div class="bar"><i style="width:${Math.round(i/parts.length*100)}%"></i></div>
+  <p class="sm mut" style="margin:8px 0">${got.length} ${got.length===1?'carta':'carte'} finora. Ogni parte richiede circa mezzo minuto.</p>
+  <div class="row"><button type="button" class="ghost" id="iast">${got.length?'Fermati qui':'Annulla'}</button></div>`);
+  $('#iast').onclick=e=>{run.stop=true;e.target.disabled=true;e.target.textContent='Mi fermo dopo questa parte…';if(!got.length){iaRun=null;closeDlg()}};
+  try{const r=await window.webkit.messageHandlers.ia.postMessage({text:parts[i].text,n:parts[i].n,title:c.t});
+   for(const x of Array.isArray(r)?r:[]){const q=String(x?.q||'').trim().slice(0,240),a=String(x?.a||'').trim().slice(0,1200);if(q.length>=3&&a&&!got.some(g=>g.q.toLowerCase()===q.toLowerCase()))got.push({q,a})}}
+  catch(e){errs.push(String(e?.message||e))}
+  if(iaRun!==run||!open())return}
+ iaRun=null;
+ if(!got.length){show(`<p style="margin:10px 0">Non sono riuscito a creare carte per questo capitolo${errs.length?`: ${esc(errs[0])}`:''}. Puoi scriverle a mano o usare «Copia per l'assistente».</p>
+  <div class="row"><button type="button" class="hl" id="iacp">Copia per l'assistente</button><button type="button" class="ghost" id="iacl">Chiudi</button></div>`);
+  $('#iacp').onclick=()=>openCopyAI(fid,k);$('#iacl').onclick=closeDlg;return}
+ const have=new Set(qsOf(k).map(q=>q.q.toLowerCase())),sec=Math.round((Date.now()-t0)/1000);
+ show(`<p class="sm" style="margin:8px 0">${got.length} ${got.length===1?'carta creata':'carte create'} in ${sec<90?sec+' secondi':Math.round(sec/60)+' minuti'}${run.stop?' (ti sei fermato prima della fine)':''}${errs.length?`. ${errs.length} ${errs.length===1?'parte non letta':'parti non lette'}: ${esc(errs[0])}`:''}.
+  Possono contenere errori: togli la spunta a quelle che non vuoi, poi correggi le altre con «Modifica».</p>
+ <div style="max-height:52vh;overflow:auto;margin:6px 0">${got.map((g,i)=>`<label class="qli" style="cursor:pointer;gap:10px;grid-template-columns:auto minmax(0,1fr);text-align:left;align-items:start"><input type="checkbox" data-iak="${i}" ${have.has(g.q.toLowerCase())?'disabled':'checked'} style="width:18px;height:18px;flex:none;margin-top:3px"><div><b>${esc(g.q)}</b><div class="sm mut">${esc(g.a)}</div>${have.has(g.q.toLowerCase())?'<div class="sm mut">c\'è già</div>':''}</div></label>`).join('')}</div>
+ <div class="row"><button type="button" class="hl" id="iaok"></button><button type="button" class="ghost" id="iacl">Non aggiungere</button></div>`);
+ const upd=()=>{const n=$('#dlg').querySelectorAll('[data-iak]:checked').length,b=$('#iaok');b.disabled=!n;b.textContent=n?`Aggiungi ${n} ${n===1?'carta':'carte'}`:'Aggiungi'};
+ $('#dlg').querySelectorAll('[data-iak]').forEach(x=>x.onchange=upd);upd();$('#iacl').onclick=closeDlg;
+ $('#iaok').onclick=()=>{let n=0;for(const x of $('#dlg').querySelectorAll('[data-iak]:checked')){const g=got[+x.dataset.iak];if(have.has(g.q.toLowerCase()))continue;have.add(g.q.toLowerCase());
+   S.core.questions.push({id:uid(),fileId:fid,ck:k,q:g.q,a:g.a,added:today(),res:null,ok:0,ko:0,ai:true});n++}
+  save('core');render();openQuestions(fid,k);toast(`${n} ${n===1?'carta aggiunta':'carte aggiunte'}: controllale`)}}
+
 /* legge le carte incollate: «D: … / R: …» (anche Q/A, Domanda/Risposta, elenchi numerati, grassetti) oppure «domanda | risposta» o con il tab */
 function parseCards(s){const out=[];let cur=null;const push=()=>{if(cur&&cur.q&&cur.a)out.push(cur);cur=null};
  for(let line of String(s||'').replace(/\r/g,'').split('\n')){line=line.trim().replace(/^[-*•]\s+/,'').replace(/^#+\s*/,'').replace(/\*\*/g,'').replace(/^\d+[.)]\s*(?=\S)/,'');
@@ -1784,6 +1938,33 @@ function openImport(fid,k){const ex=fcExams(),opts=ex.flatMap(e=>filesOf(e.id).f
    S.core.questions.push({id:uid(),fileId:f2,ck:k2,q:c.q,a:c.a,added:today(),res:null,ok:0,ko:0,...(ai?{ai:true}:{})});n++}
   save('core');render();openQuestions(f2,k2);toast(n?`${n} ${n===1?'carta importata':'carte importate'}: controllale`:'Queste carte c\'erano già')}}
 
+/* impostazioni del piano: riassunto nella pagina, modifica in una finestra divisa in Studio / Ripassi / Icona */
+const SUBJ=[[1,'1 materia'],[2,'2 materie'],[3,'3 materie'],[0,'Tutte insieme']];
+function setsSummary(){const st=S.core.settings,ms=+st.maxSubj||0,fs=+(st.fastSpeed??5),sv=st.srsOn===false?0:+st.srsMax||4,x=v=>String(v).replace('.',',')+'×';
+ return [['Ritmo',`${String(st.pph).replace('.',',')} pagine all'ora`],['Materie al giorno',ms?`al massimo ${ms}`:'tutte insieme'],
+  ['Ripassi',`completo ${x(+st.revSpeed||2)} · veloce ${fs?x(fs):'no'}`],['Ripassi brevi',sv?`fino a ${sv} al giorno`:'no'],
+  ...(BADGE_OK()?[['Numero sull\'icona',badgeOn()?'attivo':'spento']]:[])]}
+function openSets(){const st=S.core.settings,s=stats();
+ $('#dlg').innerHTML=`<h2>Impostazioni del piano</h2>
+ <form id="hf">
+ <section class="setsec"><h4>Studio</h4>
+  <div class="fg"><label class="f"><span>Pagine nuove in un'ora</span><input type="number" min="1" step="0.5" name="pph" value="${esc(st.pph)}" inputmode="decimal"></label>
+  <label class="f"><span>Materie al giorno</span><select name="maxSubj">${SUBJ.map(([v,l])=>`<option value="${v}" ${(+st.maxSubj||0)===v?'selected':''}>${v?'Al massimo '+l:l}</option>`).join('')}</select></label></div>
+  <p class="sm mut">${s.realPph?`Dalle tue sessioni leggi ${r1(s.realPph)} pagine all'ora; il calendario usa ${effPph()}. `:''}Con meno materie al giorno ne alterni di più nei giorni, prima l'esame più vicino o più indietro.</p></section>
+ <section class="setsec"><h4>Ripassi</h4>
+  <div class="fg sg2"><label class="f"><span>Ripasso completo</span><select name="revSpeed">${[1.5,2,2.5,3,4].map(v=>`<option value="${v}" ${(+st.revSpeed||2)===v?'selected':''}>${String(v).replace('.',',')}× · ≈ ${Math.round(effPph()*v)} pag./ora</option>`).join('')}</select></label>
+  <label class="f"><span>Ripasso veloce</span><select name="fastSpeed">${[[0,'Non farlo'],[3],[4],[5],[6],[8]].map(([v,l])=>`<option value="${v}" ${(+(st.fastSpeed??5))===v?'selected':''}>${l||`${v}× · ≈ ${Math.round(effPph()*v)} pag./ora`}</option>`).join('')}</select></label>
+  <label class="f" style="grid-column:1/-1"><span>Ripassi brevi per capitolo</span><select name="srs">${[[0,'Non farli'],[2,'Fino a 2 al giorno'],[3,'Fino a 3 al giorno'],[4,'Fino a 4 al giorno'],[6,'Fino a 6 al giorno']].map(([v,l])=>`<option value="${v}" ${(st.srsOn===false?0:+st.srsMax||4)===v?'selected':''}>${l}</option>`).join('')}</select></label></div>
+  <p class="sm mut">Quante volte più veloce della prima lettura: se i ripassi ti richiedono più tempo, scegli un numero più basso. I ripassi brevi riportano ogni capitolo letto per 10–15 minuti dopo 1, 3, 7, 14 e 30 giorni.</p></section>
+ </form>
+ ${BADGE_OK()?`<section class="setsec">${badgeBox()}</section>`:''}
+ <p class="sm mut" style="margin:14px 0 0">Per i giorni in cui non puoi studiare: <a href="#calendario" id="setcal">Calendario › Segna giorni di pausa</a>.</p>
+ <div class="row" style="margin-top:14px"><button type="button" class="pri" id="setok">Fatto</button></div>`;
+ $('#ov').classList.add('on');
+ const hf=$('#hf');hf.onchange=()=>{const fd=new FormData(hf);st.pph=Math.max(1,+fd.get('pph')||8);st.maxSubj=+fd.get('maxSubj')||0;st.revSpeed=+fd.get('revSpeed')||2;st.fastSpeed=+fd.get('fastSpeed')||0;const sv=+fd.get('srs');st.srsOn=sv>0;if(sv)st.srsMax=sv;changed()};
+ hf.onsubmit=e=>e.preventDefault();
+ const bdg=$('#dlg [data-badge]');if(bdg)bdg.onclick=async()=>{await badgeToggle();openSets()};
+ $('#setok').onclick=closeDlg;$('#setcal').onclick=closeDlg}
 function vPiano(){
  const st=S.core.settings,s=stats(),t=today(),ri=readInfo();
  const ex=examsSorted(),fut=ex.filter(e=>e.date>=t),past=ex.filter(e=>e.date<t);
@@ -1801,18 +1982,19 @@ function vPiano(){
    <label class="f"><span>Pagine/ora per questa materia</span><input type="number" name="pph" min="1" step="0.5" value="${esc(e.pph||'')}" placeholder="come le altre (${effPph()})"></label>
    <div class="f" style="grid-column:1/-1"><span>Colore</span><div class="sws" role="radiogroup" aria-label="Colore della materia">${COLS.map((c,i)=>`<label class="sw" title="${COLN[i]}"><input type="radio" name="color" value="${c}" ${e.color===c?'checked':''} aria-label="${COLN[i]}"><i style="background:${c}"></i></label>`).join('')}</div></div>
    <div class="row"><button class="pri" type="submit">Salva</button><button type="button" class="ghost" data-delex="${esc(e.id)}">Elimina esame</button></div></form>`:''}
-  <p class="sm mut" style="margin-top:8px">${!open&&fit?`<span class="pill ${fit.cls} fitp" title="${esc(fit.txt)}">${fit.short}</span>`:''}${fs.length?`${fs.length} ${fs.length>1?'materiali':'materiale'} · ${es.tot} pagine · ${es.done} studiate${es.need!=null&&es.left>0?` · servono circa <b>${es.need} pag./giorno</b>`:es.left<=0&&es.tot?' · tutto studiato, ora ripassi':''}`:'Nessun materiale: aggiungine uno qui sotto.'}</p>
-  ${open&&fit?`<p class="sm fitl ${fit.cls}">${esc(fit.txt)}</p>`:''}
-  ${es.tot?`<div class="bar" style="height:8px;margin-top:6px"><i style="width:${es.done/es.tot*100}%;background:${esc(e.color)}"></i></div>`:''}
+  ${open&&fs.length?`<div class="loadbox exst"><div><b>${es.done}<small> / ${es.tot}</small></b><span>pagine studiate</span><div class="bar" style="height:5px;margin-top:6px"><i style="width:${es.tot?es.done/es.tot*100:0}%;background:${esc(e.color)}"></i></div></div>
+   <div><b>${es.left>0&&es.need!=null?es.need:'—'}</b><span>${es.left>0?'pagine al giorno':'tutto letto: ora ripassi'}</span></div>
+   ${fit?`<div><b class="fitn ${fit.cls}">${fit.short[0].toUpperCase()+fit.short.slice(1)}</b><span>con gli altri esami</span></div>`:`<div><b>${fs.length}</b><span>${fs.length>1?'materiali':'materiale'}</span></div>`}</div>`:`<p class="sm mut" style="margin-top:8px">${!open&&fit?`<span class="pill ${fit.cls} fitp" title="${esc(fit.txt)}">${fit.short}</span>`:''}${fs.length?`${fs.length} ${fs.length>1?'materiali':'materiale'} · ${es.tot} pagine · ${es.done} studiate${es.need!=null&&es.left>0?` · servono circa <b>${es.need} pag./giorno</b>`:es.left<=0&&es.tot?' · tutto studiato, ora ripassi':''}`:'Nessun materiale: aggiungine uno qui sotto.'}</p>`}
+  ${open&&fit&&fit.cls!=='ok'?`<p class="sm fitl ${fit.cls}">${esc(fit.txt)}</p>`:''}
+  ${es.tot&&!open?`<div class="bar" style="height:8px;margin-top:6px"><i style="width:${es.done/es.tot*100}%;background:${esc(e.color)}"></i></div>`:''}
   ${open?`${tip?`<p class="sm" style="margin-top:8px"><b>Consiglio:</b> ${esc(words(tip,18))}</p>`:''}
-  ${qsOfExam(e.id).length?`<div class="row" style="margin-top:10px"><button class="sm" data-quiz="${esc(e.id)}">Allenati con le domande (${qsOfExam(e.id).length})</button></div>`:''}
-  <div class="mats">${fs.map(f=>`<div class="fl"><div><div class="tt">${esc(f.name)}</div>
-   <div class="sm mut">${(()=>{const d=s.dbf[f.id]||0;return d>=f.pages?`${f.pages} pagine · prima lettura finita`:d?`<b class="resume">sei a pag. ${d} di ${f.pages}</b>`:`${f.pages} pagine · da iniziare`})()}${f.outline?.length?` · ${f.outline.length} capitoli`:''}${f.local?` · <a href="#" class="lnk" data-openpdf="${esc(f.id)}"${(s.dbf[f.id]||0)&&(s.dbf[f.id]||0)<f.pages?` data-pdfpage="${(s.dbf[f.id]||0)+1}">apri PDF a pag. ${(s.dbf[f.id]||0)+1}`:'>apri PDF'}</a>`:f.asset?` · <label class="lnk">allega il PDF<input type="file" accept=".pdf,application/pdf" data-attpdf="${esc(f.id)}" hidden></label>`:''}</div>
-   ${f.outline?.length?`<details style="margin-top:4px"><summary class="sm">Indice</summary><div class="sm" style="columns:2 200px;margin-top:6px">${f.outline.map(o=>`<div>${esc(o.t)} <span class="mut">p.${o.p}</span></div>`).join('')}</div></details>`:''}</div>
-   <div class="ctl"><label>Difficoltà<select data-diff="${esc(f.id)}" style="width:auto">${['facile','media','difficile'].map((d,i)=>`<option value="${i+1}" ${(f.diff||2)==i+1?'selected':''}>${d}</option>`).join('')}</select></label>
+  <div class="mats">${fs.length?`<div class="mh"><span class="lab">Materiali</span><span class="sp"></span>${qsOfExam(e.id).length?`<button class="ghost sm" data-quiz="${esc(e.id)}">Allenati con le domande (${qsOfExam(e.id).length})</button>`:''}</div>`:''}${fs.map(f=>{const mo=KEEP.has('mf-'+f.id);return `<div class="fl"><div><div class="tt">${esc(f.name)}</div>
+   <div class="sm mut">${(()=>{const d=s.dbf[f.id]||0;return d>=f.pages?`${f.pages} pagine · prima lettura finita`:d?`<b class="resume">sei a pag. ${d} di ${f.pages}</b>`:`${f.pages} pagine · da iniziare`})()}${f.outline?.length?` · ${f.outline.length} capitoli`:''}${f.local?` · <a href="#" class="lnk" data-openpdf="${esc(f.id)}"${(s.dbf[f.id]||0)&&(s.dbf[f.id]||0)<f.pages?` data-pdfpage="${(s.dbf[f.id]||0)+1}">apri PDF a pag. ${(s.dbf[f.id]||0)+1}`:'>apri PDF'}</a>`:f.asset?` · <label class="lnk">allega il PDF<input type="file" accept=".pdf,application/pdf" data-attpdf="${esc(f.id)}" hidden></label>`:''}${(f.diff||2)!==2?` · ${f.diff==1?'facile':'difficile'}`:''}${+f.pre?` · ${f.pre} studiate prima`:''}</div></div>
+   <button type="button" class="ghost sm" data-fset="${esc(f.id)}" aria-expanded="${mo}">${mo?'Chiudi':'Modifica'}</button>
+   ${mo?`<div class="ctl fctl"><label>Difficoltà<select data-diff="${esc(f.id)}" style="width:auto">${['facile','media','difficile'].map((d,i)=>`<option value="${i+1}" ${(f.diff||2)==i+1?'selected':''}>${d}</option>`).join('')}</select></label>
    <label>Pagine totali<input type="number" min="1" data-pg="${esc(f.id)}" value="${f.pages}"></label>
    <label>Studiate prima<input type="number" min="0" max="${f.pages}" data-pre="${esc(f.id)}" value="${+f.pre||0}" title="Le prime pagine che hai già studiato prima di usare l'app"></label>
-   <button class="ghost sm" data-delf="${esc(f.id)}">Rimuovi</button></div>${chSection(f,ri)}</div>`).join('')}</div>
+   <button class="ghost sm" data-delf="${esc(f.id)}">Rimuovi</button></div>`:''}${chSection(f,ri)}</div>`}).join('')}</div>
   <details class="addd" data-keep="add-${esc(e.id)}" ${!fs.length||KEEP.has('add-'+e.id)?'open':''}><summary>Aggiungi un materiale (PDF o libro)</summary>
   <div class="addm"><label class="drop" data-drop="${esc(e.id)}"><input type="file" accept="application/pdf,.pdf" multiple data-up="${esc(e.id)}">${MOBILE?'Scegli un PDF':'Carica o trascina PDF'}</label>
   <form class="book" data-book="${esc(e.id)}"><input name="name" placeholder="Oppure libro cartaceo: titolo" required aria-label="Titolo libro"><input name="pages" type="number" min="1" placeholder="Pagine" required aria-label="Pagine totali" inputmode="numeric"><input name="pre" type="number" min="0" placeholder="Già studiate" aria-label="Pagine già studiate" inputmode="numeric"><button type="submit">Aggiungi</button></form></div>
@@ -1837,21 +2019,10 @@ function vPiano(){
  ${load?`<div class="loadbox"><div><b>${fmtMin(load.avg)}</b><span>al giorno in media</span></div><div><b>${fmtMin(load.max)}</b><span>giorno più pieno</span></div></div>`:''}
  <p class="sm mut">Nessun tetto di ore: il carico di ogni giorno nasce da date d'esame, pause e dai tuoi obiettivi. Per cambiarlo <a href="#calendario">scrivilo nel Calendario</a>.</p>
  ${lims.length?`<div class="rules" style="margin:8px 0 4px"><span class="sm mut">Limiti che hai chiesto</span>${lims.map(l=>`<span class="rule" style="--c:var(--orange)">${esc(l.t)}<button data-dellim="${esc(l.k)}" aria-label="Togli limite">×</button></span>`).join('')}</div>`:''}
- <details class="sets" data-keep="sets" ${KEEP.has('sets')?'open':''}><summary>Impostazioni del piano</summary>
- <form id="hf" style="margin-top:12px">
- <label class="f"><span>Pagine studiate in un'ora</span><input type="number" min="1" step="0.5" name="pph" value="${esc(st.pph)}"></label>
- <label class="f"><span>Materie al giorno, al massimo</span><select name="maxSubj">${[[1,'1 materia'],[2,'2 materie'],[3,'3 materie'],[0,'Tutte insieme']].map(([v,l])=>`<option value="${v}" ${(+st.maxSubj||0)===v?'selected':''}>${l}</option>`).join('')}</select></label></form>
- <p class="sm mut">Con meno materie al giorno fai più pagine di ciascuna e le alterni nei giorni, dando precedenza all'esame più vicino o più indietro.</p>
- <h3 style="font-size:19px;margin:16px 0 6px">Velocità dei ripassi</h3>
- <div class="fg"><label class="f"><span>Ripasso completo</span><select name="revSpeed" form="hf">${[1.5,2,2.5,3,4].map(v=>`<option value="${v}" ${(+st.revSpeed||2)===v?'selected':''}>${String(v).replace('.',',')}× · ≈ ${Math.round(effPph()*v)} pag./ora</option>`).join('')}</select></label>
- <label class="f"><span>Ripasso veloce</span><select name="fastSpeed" form="hf">${[[0,'Non farlo'],[3],[4],[5],[6],[8]].map(([v,l])=>`<option value="${v}" ${(+(st.fastSpeed??5))===v?'selected':''}>${l||`${v}× · ≈ ${Math.round(effPph()*v)} pag./ora`}</option>`).join('')}</select></label></div>
- <p class="sm mut">Quante volte più veloce della prima lettura. Se i ripassi ti richiedono più tempo, scegli un numero più basso.</p>
- <label class="f" style="margin-top:10px"><span>Ripassi brevi per capitolo</span><select name="srs" form="hf">${[[0,'Non farli'],[2,'Fino a 2 al giorno'],[3,'Fino a 3 al giorno'],[4,'Fino a 4 al giorno'],[6,'Fino a 6 al giorno']].map(([v,l])=>`<option value="${v}" ${(st.srsOn===false?0:+st.srsMax||4)===v?'selected':''}>${l}</option>`).join('')}</select></label>
- <p class="sm mut">Ogni capitolo letto torna per 10–15 minuti dopo 1, 3, 7, 14 e 30 giorni. Vicino all'esame tornano solo quelli deboli.</p>
- <p class="sm mut" style="margin-top:12px">Per i giorni in cui non puoi studiare usa <a href="#calendario">Calendario → Segna giorni di pausa</a>.</p>
- ${badgeBox()}
- ${s.realPph?`<p class="sm mut">Dalle tue sessioni: ${r1(s.realPph)} pag./ora reali. Il calendario usa ${effPph()}.</p>`:''}
- </details></div>
+ </div>
+ <div class="pan"><div class="row"><h3 style="margin:0">Impostazioni del piano</h3><span class="sp"></span><button type="button" class="ghost sm" data-sets>Cambia</button></div>
+ <dl class="kv">${setsSummary().map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+</div>
  <div class="pan"><h3>Strategia</h3><p class="sm mut">Urgenza, fase attuale e ritmo reale di ogni esame, calcolati dai tuoi dati.</p>
  <div class="row" style="margin-top:10px"><button class="pri" id="aib">${strat?'Aggiorna strategia':'Calcola strategia'}</button>${strat?'<button class="ghost sm" id="aix">Togli</button>':''}</div><div id="aist"></div>
  ${stratView(strat)}</div>
@@ -1873,7 +2044,7 @@ function askHelp(){const a=upcoming(),n1=a[0]?.name||'Fisiologia',n2=a[1]?.name|
   ['Priorità e materie al giorno',[`Dai priorità a ${n1}`,`${n2} è meno importante`,'Massimo 2 materie al giorno','Una materia alla volta']],
   ['Cose da ricordare',['Ricorda che studio meglio la mattina']]];
  return `<div class="sm" style="columns:2 260px;margin-top:8px">${G.map(([t,xs])=>`<div style="break-inside:avoid;margin-bottom:10px"><b>${esc(t)}</b>${xs.map(x=>`<div><button type="button" class="lnk0" data-ex="${esc(x)}">${esc(x)}</button></div>`).join('')}</div>`).join('')}</div>
- <p class="sm mut">Puoi mettere più richieste nella stessa frase, separate da virgola o «e».</p>`}
+ <p class="sm mut">Puoi mettere più richieste nella stessa frase, separate da virgola o «e».${IA_OK()?' Puoi anche scrivere con parole tue: se la frase non è tra queste, l\'IA di Apple prova a capirla e ti chiede conferma prima di cambiare il piano.':''}</p>`}
 function askView(){
  const L=S.core.aiLast,R=S.core.rules||[],P=S.plan.plan;const e0=upcoming()[0];
  const dw=(P?.warns||[]).filter(w=>w.includes(' entro il '));
@@ -1883,7 +2054,8 @@ function askView(){
  <div class="chips exs">${ex.map(x=>`<button type="button" class="ghost sm" data-ex="${esc(x)}">${esc(x)}</button>`).join('')}</div>
  <details class="askhelp"><summary class="sm">Cosa posso scrivere?</summary>${askHelp()}</details>
  <div id="askst"></div>
- ${L?`<div class="aireply"><p class="${L.ok===false?'dn':''}"><b>Assistente:</b> ${esc(L.reply||'Fatto.')}</p>${L.changes?.length?`<div class="chips">${L.changes.map(c=>`<span class="tag2 hi">✓ ${esc(c)}</span>`).join('')}${aiUndo?'<button class="ghost sm" id="undob">Annulla</button>':''}</div>`:''}</div>`:''}
+ ${iaBox()}
+ ${L&&!((iaBusy||iaProp)&&!L.changes?.length)?`<div class="aireply"><p class="${L.ok===false?'dn':''}"><b>Assistente:</b> ${esc(L.reply||'Fatto.')}</p>${L.changes?.length?`<div class="chips">${L.changes.map(c=>`<span class="tag2 hi">✓ ${esc(c)}</span>`).join('')}${aiUndo?'<button class="ghost sm" id="undob">Annulla</button>':''}</div>`:''}</div>`:''}
  ${R.length?`<div class="rules"><span class="sm mut">Obiettivi attivi</span>${R.map(r=>{const e=examById(r.examId);return `<span class="rule" style="--c:${esc(e?.color||'#888')}">${r.kind==='deadline'?'⚑':r.kind==='hold'?'⏸':'↑'} ${esc(ruleText(r))}<button data-delrule="${esc(r.id)}" aria-label="Togli obiettivo">×</button></span>`}).join('')}</div>`:''}
  ${dw.map(w=>`<p class="warn">${esc(w)}</p>`).join('')}
  </section>`}
@@ -2232,7 +2404,7 @@ const BADGE_OK=()=>STANDALONE&&'setAppBadge' in navigator,badgeOn=()=>{try{retur
 function badgeUpd(){if(!BADGE_OK())return;try{let n=0;if(badgeOn()&&!LOCKED&&!isDemo()){const t=today(),day=S.plan?.plan?.days?.find(d=>d.date===t),tasks=mainT(day?.tasks||[]),dp=dayProg(tasks,t);n=dp.tot?dp.left:tasks.filter(k=>!k.done).length}
  (n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}catch(e){}}
 function badgeBox(){if(!BADGE_OK())return'';const on=badgeOn(),den=(SAFARI||IOS)&&'Notification' in window&&Notification.permission==='denied';
- return `<h3 style="font-size:19px;margin:16px 0 6px">Numero sull'icona</h3><p class="sm mut">${on?(den?`Il permesso per le notifiche è negato, quindi il numero non compare: riattivalo da ${IOS?'Impostazioni › Notifiche › In Tempo':'Impostazioni di Sistema › Notifiche › In Tempo'}.`:`Attivo: l'icona dell'app mostra le pagine ancora da fare oggi.`):`Mostra sull'icona dell'app le pagine ancora da fare oggi, come le mail non lette.${SAFARI||IOS?` ${IOS?'iPhone e iPad':'Il Mac'} ti ${IOS?'chiedono':'chiede'} il permesso per le notifiche: serve solo al numero, l'app non manda notifiche.`:''}`}</p>
+ return `<h4>Numero sull'icona</h4><p class="sm mut">${on?(den?`Il permesso per le notifiche è negato, quindi il numero non compare: riattivalo da ${IOS?'Impostazioni › Notifiche › In Tempo':'Impostazioni di Sistema › Notifiche › In Tempo'}.`:`Attivo: l'icona dell'app mostra le pagine ancora da fare oggi.`):`Mostra sull'icona dell'app le pagine ancora da fare oggi, come le mail non lette.${SAFARI||IOS?` ${IOS?'iPhone e iPad':'Il Mac'} ti ${IOS?'chiedono':'chiede'} il permesso per le notifiche: serve solo al numero, l'app non manda notifiche.`:''}`}</p>
  <button type="button" class="${on?'ghost sm':'sm'}" data-badge>${on?'Disattiva':'Attiva'}</button>`}
 async function badgeToggle(){if(badgeOn()){try{localStorage.setItem('prova-quaderno-numero-icona','0')}catch(e){}badgeUpd();render();return}
  if((SAFARI||IOS)&&'Notification' in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}
@@ -2287,9 +2459,7 @@ function bind(k){
    const used=new Set(S.core.exams.filter(x=>x.date>=today()).map(x=>x.color));
    const ex={id:uid(),name:String(fd.get('name')).trim().slice(0,80),date,start:fd.get('start')&&fd.get('start')<date?fd.get('start'):null,color:COLS.find(c=>!used.has(c))||COLS[S.core.exams.length%COLS.length],pph:null};
    S.core.exams.push(ex);KEEP.delete('newex');KEEP.add('ex-'+ex.id);changed();toast(ex.name+' aggiunto: carica i materiali e ti dico se ci sta');document.querySelector(`[data-exam="${ex.id}"]`)?.scrollIntoView({block:'center'})};
-  const hf=$('#hf');hf.onchange=()=>{const fd=new FormData(hf),st=S.core.settings;st.pph=Math.max(1,+fd.get('pph')||8);st.maxSubj=+fd.get('maxSubj')||0;st.revSpeed=+fd.get('revSpeed')||2;st.fastSpeed=+fd.get('fastSpeed')||0;const sv=+fd.get('srs');st.srsOn=sv>0;if(sv)st.srsMax=sv;changed()};
-  v.querySelectorAll('[form=hf]').forEach(x=>x.onchange=hf.onchange);
-  const bdg=v.querySelector('[data-badge]');if(bdg)bdg.onclick=badgeToggle;
+  v.querySelector('[data-sets]')?.addEventListener('click',openSets);
   v.querySelectorAll('[data-dellim]').forEach(b=>b.onclick=()=>{const k=b.dataset.dellim,st=S.core.settings;if(k[0]==='w')st.hours[+k.slice(1)]=null;else delete st.hoursOverride[k.slice(1)];changed();toast('Limite tolto')});
   v.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{editEx=editEx===b.dataset.edit?null:b.dataset.edit;render()});
   v.querySelectorAll('[data-exf]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const ex=examById(f.dataset.exf),fd=new FormData(f),b0=fitNo();
@@ -2303,6 +2473,7 @@ function bind(k){
   v.querySelectorAll('[data-book]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const fd=new FormData(f),b0=fitNo();
    S.core.files.push({id:uid(),examId:f.dataset.book,name:String(fd.get('name')).slice(0,120),pages:Math.max(1,+fd.get('pages')||1),pre:Math.max(0,Math.min(+fd.get('pages')||1,+fd.get('pre')||0)),outline:[],diff:2,asset:null,added:today()});changed();toast('Materiale aggiunto. '+fitMsg(f.dataset.book,b0))});
   v.querySelectorAll('[data-pre]').forEach(s=>s.onchange=()=>{const f=fileById(s.dataset.pre);f.pre=clamp(Math.round(+s.value||0),0,f.pages);changed();toast(f.pre?`${f.name}: si riparte da pagina ${Math.min(f.pages,f.pre+1)}`:'Aggiornato')});
+  v.querySelectorAll('[data-fset]').forEach(b=>b.onclick=()=>{const k='mf-'+b.dataset.fset;KEEP.has(k)?KEEP.delete(k):KEEP.add(k);render()});
   v.querySelectorAll('[data-diff]').forEach(s=>s.onchange=()=>{fileById(s.dataset.diff).diff=+s.value;changed()});
   v.querySelectorAll('[data-pg]').forEach(s=>s.onchange=()=>{fileById(s.dataset.pg).pages=Math.max(1,+s.value||1);changed()});
   v.querySelectorAll('[data-delf]').forEach(b=>b.onclick=()=>{const fid=b.dataset.delf;
@@ -2317,6 +2488,7 @@ function bind(k){
  if(k==='flashcard'){
   v.querySelectorAll('[data-qs]').forEach(b=>b.onclick=()=>{const[fid,k]=b.dataset.qs.split('|');openQuestions(fid,k)});
   v.querySelectorAll('[data-fai]').forEach(b=>b.onclick=()=>{const[fid,k]=b.dataset.fai.split('|');openCopyAI(fid,k)});
+  v.querySelectorAll('[data-fia]').forEach(b=>b.onclick=()=>{const[fid,k]=b.dataset.fia.split('|');openMakeAI(fid,k)});
   v.querySelectorAll('[data-fimp]').forEach(b=>b.onclick=()=>openImport());
   v.querySelectorAll('[data-fco]').forEach(d=>d.ontoggle=()=>{const id=d.dataset.fco;if(d.open){fcOpen.add(id);fcShut.delete(id)}else{fcOpen.delete(id);fcShut.add(id)}});
   v.querySelectorAll('[data-fst]').forEach(b=>b.onclick=()=>{const eid=b.dataset.fst,ex=fcExams().map(e=>e.id);
@@ -2331,7 +2503,8 @@ function bind(k){
    aq.oninput=grow;grow();aq.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();af.requestSubmit()}};
    v.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{aq.value=b.dataset.ex;grow();aq.focus()});
    v.querySelectorAll('[data-delrule]').forEach(b=>b.onclick=()=>{S.core.rules=S.core.rules.filter(r=>r.id!==b.dataset.delrule);changed();toast('Obiettivo tolto: calendario ricalcolato')});
-   const ub=$('#undob');if(ub)ub.onclick=undoAI}
+   const ub=$('#undob');if(ub)ub.onclick=undoAI;
+   const io=$('#iaok');if(io){io.onclick=iaApply;$('#iano').onclick=iaNo}}
   v.querySelectorAll('#pmb,#pmb2').forEach(b=>b.onclick=()=>{pauseMode=!pauseMode;render()});
   v.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{const d=b.dataset.day;
    if(pauseMode){if(d<today()){toast('Puoi mettere in pausa solo da oggi in poi');return}if(S.core.exams.some(e=>e.date===d)){toast('È un giorno d\'esame');return}togglePause(d);changed();return}
