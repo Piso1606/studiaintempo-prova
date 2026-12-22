@@ -281,7 +281,7 @@ input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:lin
 input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
 input[type=range]:focus-visible{outline:none}input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--blue);outline-offset:2px}
 /* Flashcard: un esame alla volta, una tessera per capitolo; i pulsanti del capitolo scelto stanno in una barra fissa sopra le tessere, che resta in vista scorrendo */
-.tdl>.task{grid-template-columns:44px minmax(0,1fr) auto;padding:12px 0;border-top:1px solid var(--line)}.tdl>.task:first-child{border-top:0}.tdl .tt{display:flex;align-items:center;gap:8px;font-size:16px}.tdl .tt .dot{width:10px;height:10px;margin:0;flex:none}.tmin{font-size:14px;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}.task.done .tmin{color:var(--mut)}
+.tdl>.task{grid-template-columns:44px minmax(0,1fr) auto;padding:12px 0;border-top:1px solid var(--line)}.tdl>.task:first-child{border-top:0}.tdl .tt{display:flex;align-items:center;gap:8px;font-size:16px}.tdl .tt .dot{width:10px;height:10px;margin:0;flex:none}.tpg{font-weight:500;color:var(--ink)}.task.done .tpg{color:inherit}.tmin{font-size:14px;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}.task.done .tmin{color:var(--mut)}
 .pan>.row>#logb.ghost{margin-right:-16px}
 .ogc>.streak{display:flex;flex-direction:column;gap:12px}.ogc>.streak .wk7{flex:1;min-height:52px;align-items:stretch}.ogc>.streak .wk7>div{display:flex;flex-direction:column}.ogc>.streak .wk7 i{flex:1;min-height:44px;height:auto;position:relative;overflow:hidden;background:var(--soft)}.wk7 u{position:absolute;left:0;right:0;bottom:0;background:var(--hl);border-radius:6px}
 @media(max-width:900px){.ogc{display:contents}.ogc>*{grid-column:1/-1}.ogc>.streak{order:9}}
@@ -630,7 +630,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-22.22-prova';
+const APPV='2026-12-23.1-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -1817,12 +1817,12 @@ function vOggi(){
  </div>
  </section>${oggiBody(tasks,rv,t,P,tips,s,week,tm)}`}
 /* sotto il riquadro rosso: compiti, ripassi brevi e la fila di riquadri */
-/* compito in Oggi: solo materia, pagine e tempo; il tipo si scrive se non è la prima lettura, il materiale se l'esame ne ha più d'uno */
-function todayLine(t){const f=fileById(t.fileId),e=examById(t.examId||f?.examId),pg=taskProg(t,today()),full=pg.st==='full';
+/* compito in Oggi: solo materia, quante pagine (quelle che mancano, se è iniziato) con l'intervallo, e tempo; il tipo si scrive se non è la prima lettura, il materiale se l'esame ne ha più d'uno */
+function todayLine(t){const f=fileById(t.fileId),e=examById(t.examId||f?.examId),pg=taskProg(t,today()),full=pg.st==='full',left=pg.st==='go'?pg.need-pg.got:t.to-t.from+1,np=t.type==='simulazione'?'':`<b class="tpg">${pg.st==='go'?(left===1?'manca ':'mancano '):''}${left} ${left===1?'pagina':'pagine'}</b>`;
  const lab=full?'Fatto: segna da fare':pg.st==='go'?`Fatto fino a pag. ${pg.at}: registra il resto`:'Segna fatto';
- const w=[t.type==='studio'?'':LBL[t.type]||t.type,t.type!=='simulazione'&&e&&filesOf(e.id).length>1?f?.name||'Materiale rimosso':'',t.type==='simulazione'?'':t.type==='ripasso'&&t.from===1&&t.to===f?.pages?'tutto il materiale':pg.st==='go'?`riprendi da pag. ${pg.next}, fino a ${t.to}`:`pagine ${t.from}–${t.to}`,t.note||''].filter(Boolean).join(' · ');
+ const w=[t.type==='studio'?'':LBL[t.type]||t.type,t.type!=='simulazione'&&e&&filesOf(e.id).length>1?f?.name||'Materiale rimosso':'',t.type==='simulazione'?'':t.type==='ripasso'&&t.from===1&&t.to===f?.pages?'tutto il materiale':pg.st==='go'?`riprendi da pag. ${pg.next}, fino a ${t.to}`:t.from===t.to?`pag. ${t.from}`:`da ${t.from} a ${t.to}`,t.note||''].filter(Boolean).join(' · ');
  return `<div class="task ${full?'done':pg.st}"><button class="tick" data-tick="${esc(t.id)}" aria-label="${esc(e?.name||'')}: ${lab}" title="${lab}" style="--p:${pg.pct||0}%">${full?'✓':pg.st==='part'||pg.st==='go'?pg.pct+'%':''}</button>
- <div><div class="tt">${exDot(e)}<span>${esc(e?.name||'Esame')}</span></div><div class="sm mut" title="${esc(GLOSS[t.type]||'')}">${esc(w)}</div></div><span class="tmin">${fmtMin(t.min)}</span></div>`}
+ <div><div class="tt">${exDot(e)}<span>${esc(e?.name||'Esame')}</span></div><div class="sm mut" title="${esc(GLOSS[t.type]||'')}">${[np,esc(w)].filter(Boolean).join(' · ')}</div></div><span class="tmin">${fmtMin(t.min)}</span></div>`}
 function oggiBody(tasks,rv,t,P,tips,s,week,tm){
  /* spiegazioni del piano, chiuse: cosa è cambiato da ieri e i consigli */
  const chg=[...new Set([...tasks.map(k=>k.examId||fileById(k.fileId)?.examId),...Object.keys(P?.why?.date===t?P.why.was:{})])].filter(id=>examById(id)).map(id=>{const e=examById(id),ts=tasks.filter(k=>(k.examId||fileById(k.fileId)?.examId)===id),tip=tips.find(x=>x.examId===id)?.tip,w=whyLine(id,studyPages(ts));
