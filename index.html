@@ -290,6 +290,8 @@ input[type=range]:focus-visible{outline:none}input[type=range]:focus-visible::-w
 .pan>.row>#logb.ghost{margin-right:-16px}
 .ogc>.streak{display:flex;flex-direction:column;gap:12px}.ogc>.streak .wk7{flex:1;min-height:52px;align-items:stretch}.ogc>.streak .wk7>div{display:flex;flex-direction:column}.ogc>.streak .wk7 i{flex:1;min-height:44px;height:auto;position:relative;overflow:hidden;background:var(--soft)}.wk7 u{position:absolute;left:0;right:0;bottom:0;background:var(--hl);border-radius:6px}
 @media(max-width:900px){.ogc{display:contents}.ogc>*{grid-column:1/-1}.ogc>.streak{order:9}}
+#cum{position:relative;margin-top:12px;cursor:crosshair;touch-action:pan-y;border-radius:8px;user-select:none;-webkit-user-select:none}#cum:focus{outline:none}#cum:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.cumt{position:absolute;top:8px;z-index:1;pointer-events:none;display:grid;gap:4px;min-width:148px;padding:12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:13px;color:var(--mut)}.cumt[hidden]{display:none}.cumt b{font-weight:500;color:var(--ink);font-size:14px}.cumt b::first-letter{text-transform:uppercase}.cumt>span{display:flex;justify-content:space-between;gap:16px;white-space:nowrap}.cumt em{font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums}.cumt small{color:var(--mut);font-size:12px}.cumt .no{color:var(--red)}.cumt .part{color:var(--orange)}.cumt .ok{color:var(--ok)}.cumt .cume{color:color-mix(in srgb,var(--c) 70%,var(--ink))}
 .chg{margin-top:12px;font-size:13px;color:var(--mut)}.chgr{margin-top:12px}.chgr b{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--ink2)}.chgr .dot{width:8px;height:8px;margin:0}.chg .why{background:none;padding:0;margin:4px 0 0 16px;font-size:13px;color:var(--mut)}
 button.prg{position:relative;display:grid;gap:8px;width:calc(100% + 24px);min-height:0;margin:0 -12px;padding:12px;border:0;border-radius:12px;background:transparent;color:inherit;font-weight:400;text-align:left;justify-items:stretch;white-space:normal}
 /* la riga divisoria sfuma accanto all'esame sotto il cursore, così lo sfondo arrotondato resta pulito */
@@ -624,7 +626,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-22.18-prova';
+const APPV='2026-12-22.19-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -2275,8 +2277,10 @@ function vAnd(){
  <div class="kpi"><span>Giorni di fila</span><b>${s.streak}</b><span>serie attuale</span></div>
  </div>
  <div class="grid eq">
- <section class="pan c8"><h3>Pagine cumulative: calendario e realtà</h3><div class="fig" id="cum"><svg></svg></div>
- <div class="leg"><span><i style="background:var(--hl);height:3px;border:0;vertical-align:3px"></i>Studiate</span><span><i style="background:none;border:0;border-top:1.5px dashed var(--mut);height:0;vertical-align:3px"></i>Da calendario</span></div></section>
+ <section class="pan c8"><div class="row" style="gap:12px"><h3 style="margin:0">Pagine studiate e previste</h3><span class="sp"></span><div class="fcex" role="group" aria-label="Periodo">${[['tutto','Tutto'],['mese','30 giorni']].map(([k,l])=>`<button type="button" class="ghost sm" data-cumr="${k}" aria-pressed="${cumR===k}">${l}</button>`).join('')}</div></div>
+ ${up.length>1?`<div class="fcex" style="margin-top:12px" role="group" aria-label="Esame">${[{id:'',name:'Tutti'},...up].map(e=>`<button type="button" class="ghost sm" data-cume="${esc(e.id)}" aria-pressed="${(up.some(x=>x.id===cumEx)?cumEx:'')===e.id}">${e.id?`<i style="background:${esc(e.color)}"></i>`:''}${esc(e.name)}</button>`).join('')}</div>`:''}
+ <div class="fig" id="cum" tabindex="0" role="slider" aria-label="Grafico delle pagine giorno per giorno: usa le frecce" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><svg aria-hidden="true"></svg><div class="cumt" hidden></div></div>
+ <div class="leg"><span><i class="cums" style="background:var(--hl);height:3px;border:0;vertical-align:3px"></i>Studiate</span><span><i style="background:none;border:0;border-top:1.5px dashed var(--mut);height:0;vertical-align:3px"></i>Previste dal piano</span></div></section>
  <section class="pan c4"><h3>Per esame</h3>${up.map(e=>{const es=examStats(e,s);const ok=es.delta>=0;return `<div style="margin:14px 0"><div class="row sm">${exDot(e)}<b>${esc(e.name)}</b><span class="sp"></span><span class="mut">${tra(es.days)}</span></div>
   <div class="bar" style="margin:6px 0"><i style="width:${es.tot?es.done/es.tot*100:0}%;background:${esc(e.color)}"></i></div>
   <p class="sm mut">${es.done}/${es.tot} pag. · servono ${es.need??'—'} pag./giorno · tuo ritmo ${r1(es.pace)} · <span class="${ok?'up':'dn'}">${ok?'+':''}${es.delta}</span></p></div>`}).join('')}</section>
@@ -2286,29 +2290,55 @@ function vAnd(){
  <div class="badges" style="margin-top:12px">${BADGES(s).map(b=>`<div class="bdg ${b.ok?'':'off'}"><span class="md2">${b.ok?'✓':Math.round(Math.min(99,b.v/b.g*100))+'%'}</span>${esc(b.n)}<small>${b.ok?'sbloccato':`${Math.floor(b.v)} / ${b.g}`}</small></div>`).join('')}</div></section>
  </div>`;
 }
+/* grafico di Andamento: esame e periodo a scelta (cumEx '' = tutti); passando sopra, trascinando il dito o con le frecce si legge ogni giorno */
+let cumEx='',cumR='tutto',cumG=null,cumI=null;
+/* pagine cumulative studiate (dn) e previste (pl) dal primo giorno all'ultimo esame; oggi si confronta come in stats(): contano solo i compiti già fatti */
+function cumData(eid=''){const P=S.plan.plan,t=today(),mine=x=>!eid||(x.examId||fileById(x.fileId)?.examId)===eid,st_=k=>k.type==='studio'&&mine(k);
+ const days=(P?.days||[]).map(d=>({d:d.date,k:(d.tasks||[]).filter(st_)})).filter(d=>!eid||d.k.length),logs=S.logs.logs.filter(l=>l.type==='studio'&&mine(l));
+ const dates=[...days.map(d=>d.d),...(eid?logs:S.logs.logs).map(l=>l.date)].sort(),exs=upcoming().filter(e=>!eid||e.id===eid);
+ const st=dates[0]&&dates[0]<t?dates[0]:t,en=exs.reduce((a,e)=>e.date>a?e.date:a,addD(t,7)),n=Math.max(1,diffD(st,en)),ti=diffD(st,t);
+ const pb={},lb={};let td=0;for(const d of days){pb[d.d]=d.k.reduce((a,k)=>a+k.to-k.from+1,0);if(d.d===t)td=d.k.filter(k=>k.done).reduce((a,k)=>a+k.to-k.from+1,0)}
+ for(const l of logs)lb[l.date]=(lb[l.date]||0)+(+l.pages||0);
+ const pl=[],dn=[],day=[];let cp=0,cd=0;for(let i=0;i<=n;i++){const d=addD(st,i);cp+=pb[d]||0;pl.push(cp);day.push({d,p:pb[d]||0,l:lb[d]||0});if(i<=ti){cd+=lb[d]||0;dn.push(cd)}}
+ const delta=i=>dn[i]-(i===ti?(pl[i-1]||0)+td:pl[i]);
+ return{st,en,n,ti,pl,dn,day,exs,delta}}
 function drawCum(){
- const box=$('#cum');if(!box)return;const svg=box.querySelector('svg');const P=S.plan.plan,s=stats(),t=today();
- const W=box.clientWidth,H=box.clientHeight;if(!W)return;
- const dates=[...(P?.days||[]).map(d=>d.date),...S.logs.logs.map(l=>l.date)].sort();
- const st=dates[0]&&dates[0]<t?dates[0]:t;const en=upcoming().reduce((a,e)=>e.date>a?e.date:a,addD(t,7));
- const n=Math.max(1,diffD(st,en));const pl=[],dn=[];let cp=0,cd=0;
- const planBy={};for(const d of P?.days||[])planBy[d.date]=studyPages(d.tasks);
- for(let i=0;i<=n;i++){const d=addD(st,i);cp+=planBy[d]||0;pl.push(cp);if(d<=t){cd+=S.logs.logs.filter(l=>l.type==='studio'&&l.date===d).reduce((a,l)=>a+l.pages,0);dn.push(cd)}}
- const mx=Math.max(cp,cd,10),L=W<520?34:46,R=12,T=14,B=28;
- const x=i=>L+i/n*(W-L-R),y=v=>T+(1-v/mx)*(H-T-B);
- const path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');
- const ticks=[0,.25,.5,.75,1].map(f=>Math.round(mx*f));const ti=diffD(st,t);
- const exm=upcoming().map(e=>{const i=diffD(st,e.date);return i>=0&&i<=n?`<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H-B}" stroke="${esc(e.color)}" stroke-width="1.5" opacity=".8"/>`:''}).join('');
+ const box=$('#cum');if(!box)return;const svg=box.querySelector('svg'),W=box.clientWidth,H=box.clientHeight;if(!W)return;
+ if(cumEx&&!upcoming().some(e=>e.id===cumEx))cumEx='';
+ const D=cumData(cumEx),{n,ti,pl,dn,day,exs}=D,ex=cumEx?examById(cumEx):null,col=ex?.color||'var(--hl)';
+ let a=0,b=n;if(cumR==='mese'&&n>30){a=clamp(ti-14,0,n-30);b=a+30}
+ const lo=a?Math.min(pl[a],dn[a]??pl[a]):0,hi=Math.max(lo+10,pl[b],dn[Math.min(b,dn.length-1)]||0),L=W<520?34:46,R=12,T=14,B=28;
+ const x=i=>L+(i-a)/(b-a)*(W-L-R),y=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B),e1=Math.min(b,dn.length-1);
+ const path=(v,to)=>{let o='';for(let i=a;i<=to;i++)o+=(i>a?'L':'M')+x(i).toFixed(1)+' '+y(v[i]).toFixed(1);return o};
+ const ticks=[0,.25,.5,.75,1].map(f=>Math.round(lo+(hi-lo)*f)),dl=i=>esc(fmtD(day[i].d,{day:'numeric',month:'short'})),tx=x(ti),last=dn[e1];
+ cumG={...D,a,b,x,y,col,W,H,T,B};
  svg.innerHTML=`${ticks.map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${v}</text>`).join('')}
- ${exm}
- ${ti>=0&&ti<=n?`<line x1="${x(ti)}" x2="${x(ti)}" y1="${T}" y2="${H-B}" stroke="var(--mut)" stroke-dasharray="2 3"/><text x="${x(ti)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--ink)">oggi</text>`:''}
- ${ti>n*.12?`<text x="${L}" y="${H-8}" font-size="12" fill="var(--mut)">${esc(fmtD(st,{day:'numeric',month:'short'}))}</text>`:''}
- ${ti<n*.85?`<text x="${W-R}" y="${H-8}" text-anchor="end" font-size="12" fill="var(--mut)">${esc(fmtD(en,{day:'numeric',month:'short'}))}</text>`:''}
- <path d="${path(pl)}" fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7"/>
- ${dn.length>1?`<path d="${path(dn)}L${x(dn.length-1).toFixed(1)} ${y(0).toFixed(1)}L${x(0).toFixed(1)} ${y(0).toFixed(1)}Z" fill="rgba(var(--rgb),.14)"/>`:''}
- <path d="${path(dn)}" fill="none" stroke="var(--hl)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
- ${dn.length?`<circle cx="${x(dn.length-1)}" cy="${y(dn[dn.length-1])}" r="4.5" fill="var(--hl)" stroke="var(--card)" stroke-width="2"/><text x="${x(dn.length-1)+8}" y="${y(dn[dn.length-1])-8}" font-size="12" fill="var(--ink)" font-weight="500">${dn[dn.length-1]} pag.</text>`:''}`;
-}
+ ${exs.map(e=>{const i=diffD(D.st,e.date);return i>=a&&i<=b?`<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H-B}" stroke="${esc(e.color)}" stroke-width="1.5" opacity=".8"/>`:''}).join('')}
+ <line x1="${tx}" x2="${tx}" y1="${T}" y2="${H-B}" stroke="var(--mut)" stroke-dasharray="2 3"/><text x="${tx}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--ink)">oggi</text>
+ ${tx-L>90?`<text x="${L}" y="${H-8}" font-size="12" fill="var(--mut)">${dl(a)}</text>`:''}${W-R-tx>90?`<text x="${W-R}" y="${H-8}" text-anchor="end" font-size="12" fill="var(--mut)">${dl(b)}</text>`:''}
+ <path d="${path(pl,b)}" fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7"/>
+ ${e1>a?`<path d="${path(dn,e1)}L${x(e1).toFixed(1)} ${H-B}L${x(a).toFixed(1)} ${H-B}Z" fill="${esc(col)}" opacity=".14"/>`:''}
+ <path d="${path(dn,e1)}" fill="none" stroke="${esc(col)}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+ <circle cx="${x(e1)}" cy="${y(last)}" r="4.5" fill="${esc(col)}" stroke="var(--card)" stroke-width="2"/><text class="cuml" x="${x(e1)+8}" y="${y(last)-8}" font-size="12" fill="var(--ink)" font-weight="500">${last} pag.</text><g class="cumh"></g>`;
+ box.setAttribute('aria-valuemax',b-a);const sw=document.querySelector('.cums');if(sw)sw.style.background=col;cumShow(cumI)}
+/* riga, punti e riquadro del giorno i (null = niente) */
+function cumShow(i){const box=$('#cum'),G=cumG;if(!box||!G)return;const tip=box.querySelector('.cumt'),g=box.querySelector('.cumh'),lab=box.querySelector('.cuml');
+ if(i==null){cumI=null;tip.hidden=true;if(g)g.innerHTML='';lab?.removeAttribute('opacity');return}
+ i=cumI=clamp(i,G.a,G.b);const D=G.day[i],past=i<=G.ti,dl=past?G.delta(i):0,X=G.x(i),ex=G.exs.filter(e=>e.date===D.d);
+ g.innerHTML=`<line x1="${X}" x2="${X}" y1="${G.T}" y2="${G.H-G.B}" stroke="var(--ink)" opacity=".5"/><circle cx="${X}" cy="${G.y(G.pl[i])}" r="4" fill="var(--card)" stroke="var(--mut)" stroke-width="2"/>${past?`<circle cx="${X}" cy="${G.y(G.dn[i])}" r="5" fill="${esc(G.col)}" stroke="var(--card)" stroke-width="2"/>`:''}`;
+ lab?.setAttribute('opacity','0');
+ tip.innerHTML=`<b>${i===G.ti?'Oggi':esc(fmtD(D.d,{weekday:'short',day:'numeric',month:'short'}))}</b>${ex.map(e=>`<span class="cume" style="--c:${esc(e.color)}">Esame di ${esc(e.name)}</span>`).join('')}
+ ${past?`<span>Studiate<em>${G.dn[i]}${D.l?` <small>+${D.l}</small>`:''}</em></span>`:''}<span>${i===G.ti?'Entro stasera':'Previste'}<em>${G.pl[i]}${D.p?` <small>+${D.p}</small>`:''}</em></span>${past?`<span class="cumd ${dl<=-5?'no':dl<0?'part':'ok'}">${dl<0?`indietro di ${-dl}`:dl?`avanti di ${dl}`:'in linea'}</span>`:''}`;
+ tip.hidden=false;const w=tip.offsetWidth;tip.style.left=clamp(X+14+w>G.W?X-w-14:X+14,0,Math.max(0,G.W-w))+'px';
+ box.setAttribute('aria-valuenow',i-G.a);box.setAttribute('aria-valuetext',tip.innerText.replace(/\s+/g,' '))}
+function bindCum(){const box=$('#cum');if(!box)return;cumI=null;
+ const at=e=>{const G=cumG;if(!G)return;const r=box.getBoundingClientRect(),L=G.x(G.a),R=G.x(G.b);cumShow(Math.round(G.a+clamp((e.clientX-r.left-L)/(R-L),0,1)*(G.b-G.a)))};
+ box.onpointermove=at;box.onpointerdown=at;box.onpointerleave=e=>{if(e.pointerType==='mouse')cumShow(null)};box.onblur=()=>cumShow(null);
+ box.onkeydown=e=>{const G=cumG;if(!G)return;const c=cumI??Math.min(G.ti,G.b),k={ArrowLeft:c-1,ArrowRight:c+1,PageUp:c-7,PageDown:c+7,Home:G.a,End:G.b}[e.key];
+  if(e.key==='Escape')cumShow(null);else if(k!=null){e.preventDefault();cumShow(cumI==null&&/^Arrow/.test(e.key)?c:k)}};
+ const pick=(at,set)=>document.querySelectorAll(`[${at}]`).forEach(b=>b.onclick=()=>{set(b.getAttribute(at));document.querySelectorAll(`[${at}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));cumI=null;drawCum();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)box.querySelector('svg').animate?.([{opacity:.2},{opacity:1}],{duration:220,easing:'ease-out'})});
+ pick('data-cume',v=>cumEx=v);pick('data-cumr',v=>cumR=v)}
 const cumRO=new ResizeObserver(()=>drawCum());
 
 function vMet(){
@@ -2562,7 +2592,7 @@ function render(){
  applyTheme();
  if(S.core.city&&cityLoad(S.core.city.id))try{cityCheck()}catch(e){showErr(e?.message||e,e?.stack)}
  try{$('#view').innerHTML=tlBar()+safWarn()+abbBar()+(k!=='citta'?cityDoneBar():'')+(isDemo()?`<div class="demob"><span><b>Stai guardando un esempio</b>: esami e pagine sono finti. Esplora pure, spunta, scrivi al calendario.</span><span class="sp"></span><button type="button" class="hl" data-cleardemo>Cancella l'esempio e inizia</button></div>`:'')+V[k]();
- cumRO.disconnect();if(k==='andamento'){const c=$('#cum');if(c){cumRO.observe(c);drawCum()}}
+ cumRO.disconnect();if(k==='andamento'){const c=$('#cum');if(c){bindCum();cumRO.observe(c);drawCum()}}
  clearInterval(tInt);if(S.core.timer&&$('[data-tmr]')){const up=()=>{if(!S.core.timer)return;const s=Math.floor((Date.now()-S.core.timer.t)/1000);document.querySelectorAll('[data-tmr]').forEach(x=>x.textContent=`${s>=3600?Math.floor(s/3600)+':':''}${pad(Math.floor(s/60)%60)}:${pad(s%60)}`)};up();tInt=setInterval(up,1000)}
  document.querySelectorAll('#view .tag').forEach(x=>{const k=[...x.classList].find(c=>c.startsWith('t-'))?.slice(2);if(GLOSS[k]&&!x.title)x.title=GLOSS[k]});
  bind(k);if(k==='citta')bindCitta()}
