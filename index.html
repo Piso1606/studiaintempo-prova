@@ -276,7 +276,8 @@ body.locked .foot [data-guide],body.locked #nav,body.locked #inst,body.locked #t
 .pill{display:inline-block;font-size:13px;font-weight:600;padding:4px 8px;border-radius:99px;background:var(--soft);white-space:nowrap}
 .pdfm{display:inline-flex;align-items:center;gap:4px;margin-left:2px;font-size:12px;font-weight:500;color:var(--mut);white-space:nowrap;vertical-align:1px}.pdfm.ok{color:var(--ok)}.pdfm.no{color:var(--orange)}
 .lbr{display:grid;grid-template-columns:minmax(0,1fr) 64px 56px auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}h3+.lbr{border-top:0}.lbn{display:flex;gap:10px;align-items:center;min-width:0}.lbn b{font-weight:500;overflow-wrap:anywhere}.lbn small{display:block;color:var(--mut);font-size:13px}.lbc{text-align:right;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}.lbv{text-align:right;font:600 20px/1 Sora,sans-serif;font-variant-numeric:tabular-nums}.lbv small{display:block;font-size:11px;font-weight:500;line-height:1.3;color:var(--mut)}.lbv.id{font-size:14px;font-weight:500}.lbr>button{grid-column:4}
-.lbcfu{margin:4px 0 10px;color:var(--mut)}.lbcfu b{font:600 32px/1 Sora,sans-serif;color:var(--ink)}.lbsim{background:var(--soft);border-radius:12px;padding:10px 12px;display:grid;gap:2px}.lbsim b{font:600 20px/1.2 Sora,sans-serif}.lbsim span{font-size:13px;color:var(--mut)}
+.lbcr{position:relative;max-width:280px;margin:4px auto 0}.lbw{display:block;width:100%;height:auto;--oro:#d8b25a}.lbw path{fill:color-mix(in srgb,var(--ink) 13%,transparent)}.lbw path.on{fill:var(--oro)}.lbw path.s{fill:none;stroke:color-mix(in srgb,var(--ink) 16%,transparent);stroke-width:2.5;stroke-linecap:round}.lbw path.s.on{stroke:#a98536}.lbw .g1{stop-color:var(--oro)}.lbw .g0{stop-color:var(--ink);stop-opacity:.13}
+.lbcfu{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;margin:0;color:var(--mut);font-size:14px}.lbcfu b{font:600 40px/1.1 Sora,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}.lbsim{background:var(--soft);border-radius:12px;padding:10px 12px;display:grid;gap:2px}.lbsim b{font:600 20px/1.2 Sora,sans-serif}.lbsim span{font-size:13px;color:var(--mut)}
 /* barra a scorrimento: disegnata da noi, perché margini e bordi delle caselle di testo fermavano il cursore prima della fine */
 input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;min-height:0;margin:0;padding:0;border:0;background:none;cursor:pointer;--f:calc(12px + var(--p,0)*(100% - 24px))}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(to right,var(--hl) var(--f),color-mix(in srgb,var(--ink) 14%,transparent) var(--f))}
@@ -601,7 +602,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-22.9-prova';
+const APPV='2026-12-22.10-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -2651,6 +2652,14 @@ function lbStats(rows,lode=30){const val=r=>r.v==='L'?lode:r.v,vs=rows.filter(r=
  return{n:rows.filter(r=>r.v!=null).length,cfu:rows.filter(r=>r.v!=null).reduce((a,r)=>a+r.cfu,0),arit:vs.length?vs.reduce((a,r)=>a+val(r),0)/vs.length:null,pond,base:pond==null?null:Math.min(110,pond*110/30),no:rows.filter(r=>r.v!=null&&!r.cfu).length}}
 const lbN=(x,d=2)=>x==null?'—':x.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
 const lbV=v=>v==='L'?'30 e lode':v==='I'?'idoneo':v==null?'':String(v);
+/* corona d'alloro dei CFU: due rami aperti color oro che si riempiono insieme dal basso verso le punte (q da 0 a 1; la foglia a metà si
+ riempie in parte, così si vede ogni esame). Disegno nostro: niente anello chiuso, foglie verdi, fiocco o conteggio degli esami, che sono di Folium. */
+const LW=(()=>{const L=[],R=76,at=g=>{const a=g*Math.PI/180;return[120+R*Math.sin(a)*1.08,88+R*Math.cos(a)]};
+ for(let i=0;i<9;i++){const g=14+i*14.5,[x,y]=at(g),k=1-i*.035,dir=-g;L.push([x,y,dir+38,k],[x,y,dir-38,k*.88])}
+ const[x,y]=at(146);L.push([x,y,-150,.8]);return{L,stem:`M108 171 ${Array.from({length:30},(_,i)=>{const[a,b]=at(4+i*4.9);return`L${a.toFixed(1)} ${b.toFixed(1)}`}).join(' ')}`}})();
+function lbWreath(q){q=clamp(+q||0,0,1);const n=LW.L.length,f=q*n,full=Math.floor(f+1e-9),part=f-full;
+ const br=`<path class="s" d="${LW.stem}"/>${q?`<path class="s on" pathLength="1" stroke-dasharray="${(.06+q*.94).toFixed(3)} 2" d="${LW.stem}"/>`:''}${LW.L.map(([x,y,r,k],i)=>`<path class="${i<full?'on':''}"${i===full&&part>.01?' fill="url(#lbwg)" style="fill:url(#lbwg)"':''} d="M0 0C6-8 20-9 30 0C20 7 7 6 0 0Z" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${k.toFixed(2)})"/>`).join('')}`;
+ return `<svg class="lbw" viewBox="0 0 240 184" aria-hidden="true"><defs><linearGradient id="lbwg"><stop offset="${part.toFixed(3)}" class="g1"/><stop offset="${part.toFixed(3)}" class="g0"/></linearGradient></defs><g>${br}</g><g transform="matrix(-1 0 0 1 240 0)">${br}</g></svg>`}
 /* previsione: k = esame da dare scelto ('' = uno qualsiasi), cfu = scritti da te o presi dall'esame, v = voto (31 = lode) */
 let lbSim={k:'',cfu:6,v:28};
 const lbKey=x=>x.id||x.examId,lbP=()=>((lbSim.v-18)/13).toFixed(4);
@@ -2671,8 +2680,8 @@ function vLib(){const L=LB(),{done,todo}=lbList(),s=lbStats(done,L.lode),t=today
  ${done.length?done.map(row).join(''):'<p class="mut">Ancora nessuno. Aggiungi gli esami già dati, anche quelli di anni fa: bastano nome, CFU e voto.</p>'}</div>
  <div class="pan"><h3>Da dare${todo.length?` <span class="mut sm">${todo.length}</span>`:''}</h3>${todo.length?`${todo.map(row).join('')}<p class="sm mut" style="margin-top:12px">Gli esami di <a href="#piano">Piano</a> compaiono qui da soli: aggiungi i CFU e, dopo l'esame, il voto.</p>`:'<p class="mut">Gli esami che aggiungi in <a href="#piano">Piano</a> compaiono qui da soli.</p>'}</div>
  </section><aside class="c4 stack">
- <div class="pan"><h3>CFU</h3><p class="lbcfu"><b>${s.cfu}</b> su ${L.tot}</p><div class="bar" style="height:8px"><i style="width:${pct}%"></i></div>
- <p class="sm mut" style="margin:8px 0 14px">${s.cfu>=L.tot?'Hai tutti i CFU del corso.':`${lbN(s.cfu/L.tot*100,0)}% del corso · ne mancano ${L.tot-s.cfu}`}</p>
+ <div class="pan"><h3>CFU</h3><div class="lbcr" role="img" aria-label="${s.cfu} CFU su ${L.tot}, ${lbN(pct,0)}% del corso">${lbWreath(pct/100)}<p class="lbcfu"><b>${s.cfu}</b>su ${L.tot}</p></div>
+ <p class="sm mut" style="margin:8px 0 16px;text-align:center">${s.cfu>=L.tot?'Corona completa: hai tutti i CFU del corso':s.cfu?`Mancano ${L.tot-s.cfu} CFU alla corona completa`:'La corona si riempie con i CFU degli esami superati'}</p>
  <label class="f"><span>CFU del tuo corso</span><select data-lbtot>${[...new Set([120,180,300,360,L.tot])].sort((a,b)=>a-b).map(n=>`<option value="${n}" ${n===L.tot?'selected':''}>${n}${{120:' · magistrale',180:' · triennale',300:' · ciclo unico, 5 anni',360:' · ciclo unico, 6 anni'}[n]||''}</option>`).join('')}<option value="x">Un altro numero…</option></select></label></div>
  <div class="pan"><h3>E se prendessi…</h3><div class="lbsk ${sim.length?'':'one'}">${sim.length?`<label class="f"><span>Esame</span><select data-lbsk><option value="">Un esame qualsiasi</option>${sim.map(x=>`<option value="${esc(lbKey(x))}" ${lbKey(x)===lbSim.k?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''}<label class="f"><span>CFU</span><input type="number" min="1" max="60" step="1" inputmode="numeric" value="${lbSim.cfu||''}" data-lbsc placeholder="es. 9"></label></div>
  <label class="f"><span>Voto: <b data-lbsl>${lbV(lbSim.v===31?'L':lbSim.v)}</b></span><input type="range" min="18" max="31" value="${lbSim.v}" style="--p:${lbP()}" data-lbsv aria-label="Voto da provare" aria-valuetext="${lbV(lbSim.v===31?'L':lbSim.v)}"></label><div class="lbsim" data-lbso aria-live="polite">${lbSimOut()}</div></div>
