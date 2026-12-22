@@ -585,7 +585,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-22.2-prova';
+const APPV='2026-12-22.3-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -2287,7 +2287,7 @@ function citySim(M,cs,extra){const n=M.z.length,own=new Array(n).fill(null),fr={
  for(const[e,p]of Object.entries(extra||{})){init(e);const c0=carry[e]||0,tot=c0+p;
   for(let k=0;k*CPP<tot;k++){const c=claim(e);if(c<0)break;tg.push([c,e,k?0:c0/CPP,(k+1)*CPP<=tot])}}
  return{own:base,lit,n,part,tg,cnt:cnt0}}
-const hexRgb=h=>{h=String(h||'#888').replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)||136)};
+const hexRgb=h=>{h=String(h||'#888').replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');return[0,2,4].map(i=>{const n=parseInt(h.slice(i,i+2),16);return isNaN(n)?136:n})};
 const cmix=(c,t,a)=>`rgb(${c.map((v,i)=>Math.round(v*a+t[i]*(1-a))).join(',')})`;
 /* sulla mappa il grigio vuol dire «ancora da sbloccare»: le materie grigie prendono un colore vero */
 const CITYGREY={'#8e8e9a':'#3fbfae','#4d4d57':'#8fd46a'};
