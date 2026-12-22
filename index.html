@@ -284,7 +284,7 @@ body.locked .foot [data-guide],body.locked #nav,body.locked #inst,body.locked #t
 .drop{position:relative}.drop input{position:absolute;opacity:0;width:1px;height:1px}
 .drop.ov{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 7%,transparent)}
 .book{flex:1 1 100%;display:grid;grid-template-columns:minmax(0,1fr) 96px 120px auto;gap:8px}
-.book.isbn{grid-template-columns:minmax(0,1fr) auto}.isbn p{grid-column:1/-1;margin:0}
+.book.isbn{grid-template-columns:minmax(0,1fr) auto}.isbn p,.isbn .scanb{grid-column:1/-1;margin:0}.isbn .scanb{justify-content:center;text-align:center}
 @media(max-width:600px){.book:not(.isbn){grid-template-columns:1fr 1fr}.book input[name=name]{grid-column:1/-1}}
 .ctl{display:flex;gap:8px;align-items:end;flex-wrap:wrap;justify-content:flex-end}.ctl label{display:grid;gap:3px;font-size:12px;font-weight:600;color:var(--mut)}.ctl input{width:92px}
 @media(max-width:700px){.ctl{justify-content:flex-start}}
@@ -586,7 +586,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-22.6-prova';
+const APPV='2026-12-22.7-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -1405,6 +1405,12 @@ async function findBook(form){
   (b.pages?bf.querySelector('button'):bf.elements.pages).focus()}
  catch{st('Il catalogo non risponde: controlla internet e riprova, oppure scrivi titolo e pagine qui sotto.')}
  finally{btn.disabled=false}}
+/* codice a barre con la fotocamera (iPhone e iPad, Scanner.swift): scrive le cifre nel campo e cerca subito */
+async function scanBook(id){
+ const q=k=>document.querySelector(`[${k}="${id}"]`),st=t=>{const e=q('data-isbnst');if(e)e.textContent=t};
+ try{const c=await window.webkit.messageHandlers.libro.postMessage('scan'),f=q('data-isbn');if(!c||!f)return;
+  f.elements.isbn.value=c;await findBook(f)}
+ catch(e){st(/permesso/.test(e?.message||e)?'In Tempo non può usare la fotocamera: attivala in Impostazioni › App › In Tempo, oppure scrivi le cifre qui sopra.':'La fotocamera non parte: riprova, oppure scrivi le cifre qui sopra.')}}
 
 /* ---------- registra sessione ---------- */
 /* fine sessione: una finestra sola. In alto cosa hai fatto, al centro «a che pagina sei arrivato?», il resto in «Altri dettagli».
@@ -2075,7 +2081,7 @@ function vPiano(){
    <button class="ghost sm" data-delf="${esc(f.id)}">Rimuovi</button></div>`:''}${chSection(f,ri)}</div>`}).join('')}</div>
   <details class="addd" data-keep="add-${esc(e.id)}" ${!fs.length||KEEP.has('add-'+e.id)?'open':''}><summary>Aggiungi un materiale (PDF o libro)</summary>
   <div class="addm"><label class="drop" data-drop="${esc(e.id)}"><input type="file" accept="application/pdf,.pdf" multiple data-up="${esc(e.id)}">${MOBILE?'Scegli un PDF':'Carica o trascina PDF'}</label>
-  ${LIBRI_OK()?`<form class="book isbn" data-isbn="${esc(e.id)}"><input name="isbn" required autocomplete="off" inputmode="text" placeholder="Codice ISBN del libro" aria-label="Codice ISBN del libro"><button type="submit">Cerca</button><p class="sm mut" data-isbnst="${esc(e.id)}" role="status">Le 13 cifre sul retro del libro: trovo io titolo e pagine.</p></form>`:''}
+  ${LIBRI_OK()?`<form class="book isbn" data-isbn="${esc(e.id)}"><input name="isbn" required autocomplete="off" inputmode="text" placeholder="Codice ISBN del libro" aria-label="Codice ISBN del libro"><button type="submit">Cerca</button>${window.__scan?`<button type="button" class="scanb" data-scan="${esc(e.id)}">Inquadra il codice a barre</button>`:''}<p class="sm mut" data-isbnst="${esc(e.id)}" role="status">Le 13 cifre sul retro del libro: trovo io titolo e pagine.</p></form>`:''}
   <form class="book" data-book="${esc(e.id)}"><input name="name" placeholder="Oppure libro cartaceo: titolo" required aria-label="Titolo libro"><input name="pages" type="number" min="1" placeholder="Pagine" required aria-label="Pagine totali" inputmode="numeric"><input name="pre" type="number" min="0" placeholder="Già studiate" aria-label="Pagine già studiate" inputmode="numeric"><button type="submit">Aggiungi</button></form></div>
   <p class="sm mut" style="margin:6px 0 0">«Studiate prima»: quante pagine iniziali avevi già fatto prima di usare l'app. Il piano parte dalla pagina successiva.</p></details>
   <p class="sm mut" data-upst="${esc(e.id)}" style="min-height:1.4em;margin:6px 0 0"></p>`:''}
@@ -2549,6 +2555,7 @@ function bind(k){
   v.querySelectorAll('[data-up]').forEach(i=>i.onchange=()=>{addFiles([...i.files],i.dataset.up);i.value=''});
   v.querySelectorAll('[data-drop]').forEach(d=>{d.ondragover=e=>{e.preventDefault();d.classList.add('ov')};d.ondragleave=()=>d.classList.remove('ov');
    d.ondrop=e=>{e.preventDefault();d.classList.remove('ov');addFiles([...e.dataTransfer.files],d.dataset.drop)}});
+  v.querySelectorAll('[data-scan]').forEach(b=>b.onclick=()=>scanBook(b.dataset.scan));
   v.querySelectorAll('[data-isbn]').forEach(f=>f.onsubmit=e=>{e.preventDefault();findBook(f)});
   v.querySelectorAll('[data-book]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const fd=new FormData(f),b0=fitNo();
    S.core.files.push({id:uid(),examId:f.dataset.book,name:String(fd.get('name')).slice(0,120),pages:Math.max(1,+fd.get('pages')||1),pre:Math.max(0,Math.min(+fd.get('pages')||1,+fd.get('pre')||0)),outline:[],diff:2,asset:null,added:today()});changed();toast('Materiale aggiunto. '+fitMsg(f.dataset.book,b0))});
