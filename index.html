@@ -276,7 +276,16 @@ body.locked .foot [data-guide],body.locked #nav,body.locked #inst,body.locked #t
 .pill{display:inline-block;font-size:13px;font-weight:600;padding:4px 8px;border-radius:99px;background:var(--soft);white-space:nowrap}
 .pdfm{display:inline-flex;align-items:center;gap:4px;margin-left:2px;font-size:12px;font-weight:500;color:var(--mut);white-space:nowrap;vertical-align:1px}.pdfm.ok{color:var(--ok)}.pdfm.no{color:var(--orange)}
 .lbr{display:grid;grid-template-columns:minmax(0,1fr) 64px 56px auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}h3+.lbr{border-top:0}.lbn{display:flex;gap:10px;align-items:center;min-width:0}.lbn b{font-weight:500;overflow-wrap:anywhere}.lbn small{display:block;color:var(--mut);font-size:13px}.lbc{text-align:right;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}.lbv{text-align:right;font:600 20px/1 Sora,sans-serif;font-variant-numeric:tabular-nums}.lbv small{display:block;font-size:11px;font-weight:500;line-height:1.3;color:var(--mut)}.lbv.id{font-size:14px;font-weight:500}.lbr>button{grid-column:4}
-.lbcfu{margin:4px 0 10px;color:var(--mut)}.lbcfu b{font:600 32px/1 Sora,sans-serif;color:var(--ink)}.lbsim{background:var(--soft);border-radius:12px;padding:10px 12px;display:grid;gap:2px}.lbsim b{font:600 20px/1.2 Sora,sans-serif}.lbsim span{font-size:13px;color:var(--mut)}input[type=range]{width:100%;accent-color:var(--hl)}
+.lbcfu{margin:4px 0 10px;color:var(--mut)}.lbcfu b{font:600 32px/1 Sora,sans-serif;color:var(--ink)}.lbsim{background:var(--soft);border-radius:12px;padding:10px 12px;display:grid;gap:2px}.lbsim b{font:600 20px/1.2 Sora,sans-serif}.lbsim span{font-size:13px;color:var(--mut)}
+/* barra a scorrimento: disegnata da noi, perché margini e bordi delle caselle di testo fermavano il cursore prima della fine */
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;min-height:0;margin:0;padding:0;border:0;background:none;cursor:pointer;--f:calc(12px + var(--p,0)*(100% - 24px))}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(to right,var(--hl) var(--f),color-mix(in srgb,var(--ink) 14%,transparent) var(--f))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:linear-gradient(to right,var(--hl) var(--f),color-mix(in srgb,var(--ink) 14%,transparent) var(--f))}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+input[type=range]:focus-visible{outline:none}input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--blue);outline-offset:2px}
+.lbsk{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:0 12px}.lbsk.one{grid-template-columns:1fr}
+.lbsk select{-webkit-appearance:none;appearance:none;height:44px;padding-right:32px;text-overflow:ellipsis;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23999' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center}.lbsk input{height:44px}
 @media(max-width:520px){.lbr{grid-template-columns:minmax(0,1fr) auto auto;gap:2px 8px}.lbn{grid-row:1/3}.lbc{grid-column:2;grid-row:2;font-size:13px;color:var(--mut)}.lbv{grid-column:2;grid-row:1}.lbc:not(:has(+.lbv)){grid-row:1/3}.lbr>button{grid-column:3;grid-row:1/3}.lbr.late>button{grid-column:1/-1;grid-row:3;justify-self:start;margin-top:8px}}
 .mats{margin-top:12px}.kv{margin:10px 0 0;display:grid}.kv>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.kv>div:first-child{border-top:0}.kv dt{color:var(--mut)}.kv dd{margin:0;text-align:right;font-weight:500}
 .setsec{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.setsec h4{margin:0 0 8px;font-size:15px}.setsec .fg{margin-bottom:6px}.setsec .fg.sg2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:520px){.setsec .fg.sg2{grid-template-columns:minmax(0,1fr)}}.mh{display:flex;align-items:center;gap:8px;margin:14px 0 2px}.mh .lab{font-size:12.5px;font-weight:600;color:var(--mut)}
@@ -592,7 +601,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-22.8-prova';
+const APPV='2026-12-22.9-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -2642,12 +2651,14 @@ function lbStats(rows,lode=30){const val=r=>r.v==='L'?lode:r.v,vs=rows.filter(r=
  return{n:rows.filter(r=>r.v!=null).length,cfu:rows.filter(r=>r.v!=null).reduce((a,r)=>a+r.cfu,0),arit:vs.length?vs.reduce((a,r)=>a+val(r),0)/vs.length:null,pond,base:pond==null?null:Math.min(110,pond*110/30),no:rows.filter(r=>r.v!=null&&!r.cfu).length}}
 const lbN=(x,d=2)=>x==null?'—':x.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
 const lbV=v=>v==='L'?'30 e lode':v==='I'?'idoneo':v==null?'':String(v);
-let lbSim={k:'6',v:28};
-function lbSimOut(){const L=LB(),{done,todo}=lbList(),a=lbStats(done,L.lode),t=/^\d+$/.test(lbSim.k)?null:todo.find(x=>(x.id||x.examId)===lbSim.k),cfu=t?t.cfu:+lbSim.k||6;
+/* previsione: k = esame da dare scelto ('' = uno qualsiasi), cfu = scritti da te o presi dall'esame, v = voto (31 = lode) */
+let lbSim={k:'',cfu:6,v:28};
+const lbKey=x=>x.id||x.examId,lbP=()=>((lbSim.v-18)/13).toFixed(4);
+function lbSimOut(){const cfu=lbSim.cfu;if(!cfu)return '<b>—</b><span>Scrivi quanti CFU vale l\'esame, da 1 a 60</span>';const L=LB(),{done}=lbList(),a=lbStats(done,L.lode);
  const b=lbStats([...done,{v:lbSim.v===31?'L':lbSim.v,cfu}],L.lode),d=a.pond==null?null:b.pond-a.pond;
  return `<b>${lbN(b.pond)}</b><span>media ponderata${d==null?'':` (${d>=0?'+':'−'}${lbN(Math.abs(d))})`} · base di laurea ${lbN(b.base,1)}</span>`}
 function vLib(){const L=LB(),{done,todo}=lbList(),s=lbStats(done,L.lode),t=today(),pct=Math.min(100,s.cfu/L.tot*100),sim=todo.filter(x=>x.cfu>0);
- if(!/^\d+$/.test(lbSim.k)&&!sim.some(x=>(x.id||x.examId)===lbSim.k))lbSim.k='6';
+ const sx=lbSim.k&&sim.find(x=>lbKey(x)===lbSim.k);if(sx)lbSim.cfu=sx.cfu;else lbSim.k='';
  const day=d=>d?esc(fmtD(d,{day:'numeric',month:'short',year:'numeric'})):'senza data';
  const row=r=>{const late=r.v==null&&r.date&&r.date<=t;return `<div class="lbr ${late?'late':''}"><div class="lbn">${r.color?exDot(r):''}<span><b>${esc(r.name)}</b><small>${late?`${day(r.date)} · com'è andata?`:day(r.date)}</small></span></div>
   <span class="lbc">${r.cfu?`${r.cfu} CFU`:'<span class="mut">CFU?</span>'}</span>${r.v!=null?`<span class="lbv ${r.v==='I'?'id':''}">${r.v==='L'?'30<small>e lode</small>':lbV(r.v)}</span>`:''}
@@ -2663,8 +2674,8 @@ function vLib(){const L=LB(),{done,todo}=lbList(),s=lbStats(done,L.lode),t=today
  <div class="pan"><h3>CFU</h3><p class="lbcfu"><b>${s.cfu}</b> su ${L.tot}</p><div class="bar" style="height:8px"><i style="width:${pct}%"></i></div>
  <p class="sm mut" style="margin:8px 0 14px">${s.cfu>=L.tot?'Hai tutti i CFU del corso.':`${lbN(s.cfu/L.tot*100,0)}% del corso · ne mancano ${L.tot-s.cfu}`}</p>
  <label class="f"><span>CFU del tuo corso</span><select data-lbtot>${[...new Set([120,180,300,360,L.tot])].sort((a,b)=>a-b).map(n=>`<option value="${n}" ${n===L.tot?'selected':''}>${n}${{120:' · magistrale',180:' · triennale',300:' · ciclo unico, 5 anni',360:' · ciclo unico, 6 anni'}[n]||''}</option>`).join('')}<option value="x">Un altro numero…</option></select></label></div>
- <div class="pan"><h3>E se prendessi…</h3><label class="f"><span>Esame</span><select data-lbsk>${sim.map(x=>`<option value="${esc(x.id||x.examId)}" ${(x.id||x.examId)===lbSim.k?'selected':''}>${esc(x.name)} · ${x.cfu} CFU</option>`).join('')}${[3,6,9,12].map(n=>`<option value="${n}" ${String(n)===lbSim.k?'selected':''}>Un esame da ${n} CFU</option>`).join('')}</select></label>
- <label class="f"><span>Voto: <b data-lbsl>${lbV(lbSim.v===31?'L':lbSim.v)}</b></span><input type="range" min="18" max="31" value="${lbSim.v}" data-lbsv aria-label="Voto da provare"></label><div class="lbsim" data-lbso aria-live="polite">${lbSimOut()}</div></div>
+ <div class="pan"><h3>E se prendessi…</h3><div class="lbsk ${sim.length?'':'one'}">${sim.length?`<label class="f"><span>Esame</span><select data-lbsk><option value="">Un esame qualsiasi</option>${sim.map(x=>`<option value="${esc(lbKey(x))}" ${lbKey(x)===lbSim.k?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''}<label class="f"><span>CFU</span><input type="number" min="1" max="60" step="1" inputmode="numeric" value="${lbSim.cfu||''}" data-lbsc placeholder="es. 9"></label></div>
+ <label class="f"><span>Voto: <b data-lbsl>${lbV(lbSim.v===31?'L':lbSim.v)}</b></span><input type="range" min="18" max="31" value="${lbSim.v}" style="--p:${lbP()}" data-lbsv aria-label="Voto da provare" aria-valuetext="${lbV(lbSim.v===31?'L':lbSim.v)}"></label><div class="lbsim" data-lbso aria-live="polite">${lbSimOut()}</div></div>
  <div class="pan"><h3>Come calcolo</h3><p class="sm mut">Nella ponderata ogni voto pesa quanto i suoi CFU. La base di laurea è la ponderata × 110 ÷ 30. Le idoneità danno CFU ma non entrano nelle medie. Ogni ateneo ha regole sue (punti in più, esami esclusi): fa fede il libretto ufficiale.</p>
  <label class="f" style="margin-top:12px"><span>Il 30 e lode vale</span><select data-lblode>${[30,31,32,33].map(n=>`<option value="${n}" ${n===L.lode?'selected':''}>${n}</option>`).join('')}</select></label></div>
  </aside></div>`}
@@ -2692,7 +2703,11 @@ function bindLib(v){const set=(k,x)=>{S.core.libretto={...lbFix(S.core.libretto)
   const l=e.target.closest('label');l.innerHTML='<span>CFU del tuo corso</span><input type="number" min="1" max="600" inputmode="numeric" placeholder="es. 240" aria-label="CFU del tuo corso">';const i=l.querySelector('input');i.focus();i.onchange=()=>set('tot',clamp(Math.round(+i.value)||180,1,600))};
  v.querySelector('[data-lblode]').onchange=e=>set('lode',+e.target.value);
  const out=()=>{v.querySelector('[data-lbsl]').textContent=lbV(lbSim.v===31?'L':lbSim.v);v.querySelector('[data-lbso]').innerHTML=lbSimOut()};
- v.querySelector('[data-lbsk]').onchange=e=>{lbSim.k=e.target.value;out()};v.querySelector('[data-lbsv]').oninput=e=>{lbSim.v=+e.target.value;out()}}
+ const sk=v.querySelector('[data-lbsk]'),sc=v.querySelector('[data-lbsc]'),sv=v.querySelector('[data-lbsv]');
+ if(sk)sk.onchange=()=>{lbSim.k=sk.value;const x=lbList().todo.find(y=>lbKey(y)===sk.value);if(x&&sk.value)sc.value=lbSim.cfu=x.cfu;out()};
+ /* CFU scritti a mano: valgono per un esame qualsiasi */
+ sc.oninput=()=>{const n=+sc.value;lbSim.cfu=Number.isInteger(n)&&n>=1&&n<=60?n:0;lbSim.k='';if(sk)sk.value='';out()};
+ sv.oninput=()=>{lbSim.v=+sv.value;sv.style.setProperty('--p',lbP());sv.setAttribute('aria-valuetext',lbV(lbSim.v===31?'L':lbSim.v));out()}}
 
 /* ---------- guida al primo avvio ---------- */
 const GK='prova-quaderno-guida-vista';
