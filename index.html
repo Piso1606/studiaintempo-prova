@@ -574,7 +574,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
 <span id="sync">Caricamento…</span>
 </div></header>
 <main id="view"><p class="mut">Caricamento…</p></main>
-<footer class="foot">© 2026 In Tempo · Tutti i diritti riservati · <a href="#" data-guide>Guida</a> · <a href="privacy.html">Privacy e termini</a> · I tuoi dati restano su questo dispositivo · <span id="appv"></span></footer>
+<footer class="foot">© 2026 In Tempo · Tutti i diritti riservati · <a href="#" data-guide>Guida</a> · <a href="privacy.html">Privacy e termini</a> · I tuoi dati restano su questo dispositivo · <span id="abbf" hidden></span><span id="appv"></span></footer>
 <div id="ov"><div id="dlg" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"></div>
 <div id="pdfv"><div class="bar2"><b id="pdft"></b><button type="button" id="pdfc">Chiudi</button></div><iframe id="pdff" title="PDF"></iframe><div id="pdfpg" hidden></div></div>
@@ -585,7 +585,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-22.3-prova';
+const APPV='2026-12-22.4-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -608,7 +608,7 @@ function accMsg(p){return !p?'Codice non valido: controlla di averlo copiato tut
  :p.other?`Questo codice è stato creato per un altro dispositivo. Ogni dispositivo ha il suo: chiedine uno per questo (${devId()}) con «Richiedi l'accesso».`
  :p.old?`Questo codice è di un tipo vecchio, non legato al dispositivo. Chiedine uno nuovo con «Richiedi l'accesso».`:''}
 let errN=0;
-function showErr(msg,stack){if(errN>2)return;errN++;const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function showErr(msg,stack){if(String(msg).includes('abbonamento-non-attivo'))return;if(errN>2)return;errN++;const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const det=[`In Tempo, versione ${APPV}`,navigator.userAgent,`Pagina: ${location.hash||'#oggi'} · ${new Date().toLocaleString('it-IT')}`,String(msg||'Errore'),String(stack||'').split('\n').slice(0,6).join('\n')].join('\n');
  try{const L=JSON.parse(localStorage.getItem('prova-quaderno-errori')||'[]');L.push({at:new Date().toISOString(),v:APPV,m:String(msg).slice(0,300)});localStorage.setItem('prova-quaderno-errori',JSON.stringify(L.slice(-20)))}catch{}
  const ov=document.getElementById('ov'),dl=document.getElementById('dlg');if(!ov||!dl){console.error(det);return}
@@ -666,7 +666,50 @@ const LS='prova-quaderno-studio-v1';
 function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S))}catch{setSync('Spazio pieno: fai un backup')}}
 function lsLoad(){try{const v=JSON.parse(localStorage.getItem(LS));if(v)for(const k of ['core','plan','logs'])if(v[k])S[k]=Object.assign(structuredClone(DEF[k]),v[k])}catch{}}
 let undoLive=false;
-function save(k){lsSave();/* dopo un'altra modifica «Annulla» non è più sicuro: lo tolgo */if(undoLive){undoLive=false;const t=$('#toast');if(t.classList.contains('act')){clearTimeout(toast.t);t.classList.remove('on','act')}}}
+function save(k){abbGuard();lsSave();/* dopo un'altra modifica «Annulla» non è più sicuro: lo tolgo */if(undoLive){undoLive=false;const t=$('#toast');if(t.classList.contains('act')){clearTimeout(toast.t);t.classList.remove('on','act')}}}
+/* ---------- abbonamento: solo nell'app dell'App Store (window.__abb lo mette l'app nativa; nel browser e nelle copie
+ da Xcode non c'è e tutto questo non fa niente). Senza abbonamento si può guardare tutto, provare l'esempio, importare ed
+ esportare il backup; una modifica ai propri dati non si salva e apre la schermata dell'abbonamento.
+ Il controllo sta in save(): confronta i dati con l'ultima versione salvata (ABBS) e, se sono cambiati, li rimette com'erano. ---------- */
+let ABB=window.__abb||null,ABBS=null,ABBFREE=0,ABBG=false;
+const ABB_STOP='abbonamento-non-attivo';
+const abbDemo=()=>S.core.exams.length>0&&S.core.exams.every(e=>String(e.id).startsWith('demo_'));
+const abbL=()=>!!(ABB&&ABB.on&&ABB.ready&&!ABB.active&&!abbDemo());
+const abbWall=()=>{try{window.webkit.messageHandlers.abb.postMessage('apri')}catch(e){}};
+const abbAsk=()=>abbL()&&!ABBG?(abbWall(),true):false;
+/* quello che si protegge: niente tema, città, risposte alle flashcard e testi calcolati */
+const abbFp=d=>{const c=d.core,{theme,...st}=c.settings||{};return JSON.stringify([c.exams,c.files,st,c.profile,c.memory,c.rules,c.srs,(c.questions||[]).map(q=>[q.id,q.q,q.a]),d.logs.logs,(d.plan.plan?.days||[]).flatMap(x=>x.tasks).filter(t=>t.done).map(t=>t.id)])};
+const abbKeep=()=>{if(ABB)ABBS=JSON.stringify(S)};
+function abbFree(fn){ABBFREE++;try{return fn()}finally{ABBFREE--;abbKeep()}}
+function abbGuard(){if(!ABB)return;if(ABBFREE||ABBG||!ABBS||!abbL()){if(!abbDemo())abbKeep();return}
+ const old=JSON.parse(ABBS);if(abbFp(S)===abbFp(old)&&!(S.core.timer&&!old.core.timer)){abbKeep();return}
+ for(const k of ['core','plan','logs'])S[k]=old[k];
+ abbWall();if(!$('#nex [name=name]')?.value)render();
+ throw new Error(ABB_STOP)}
+const abbEnd=()=>ABB.end?fmtD(dk(new Date(ABB.end)),{weekday:'long',day:'numeric',month:'long'}):'';
+const ABK='prova-quaderno-avviso-prova';
+function abbBar(){if(!ABB||!ABB.on||!ABB.ready)return'';
+ const box=(t,b,x='')=>`<div class="demob"><span>${t}</span><span class="sp"></span>${b}${x}</div>`;
+ if(!ABB.active){if(abbDemo())return'';
+  return box(ABB.was?'<b>L\'abbonamento non è attivo.</b> Esami, sessioni e backup restano qui, ma il piano è fermo e non si aggiungono sessioni.'
+   :`<b>${ABB.intro?'Inizia con la prova gratuita.':'Per creare il tuo piano serve l\'abbonamento.'}</b> Intanto puoi guardarti intorno e provare l'esempio.`,
+   `<button type="button" class="hl" data-abb="apri">${ABB.intro?'Prova gratis':'Abbonati'}</button>`)}
+ const n=ABB.end?diffD(today(),dk(new Date(ABB.end))):99;let x=null;try{x=localStorage.getItem(ABK)}catch{}
+ if(!ABB.trial||n>3||x===today())return'';
+ return box(ABB.renew?`<b>La prova gratuita finisce ${abbEnd()}.</b> Poi l'abbonamento si rinnova${ABB.price?' a '+esc(ABB.price):''}. Per non pagare, disdici almeno 24 ore prima.`
+  :`<b>La prova gratuita finisce ${abbEnd()}.</b> Hai già disdetto: non paghi niente.`,
+  ABB.renew?'<button type="button" class="ghost" data-abb="gestisci">Gestisci o disdici</button>':'<button type="button" class="ghost" data-abb="apri">Continua con l\'abbonamento</button>',
+  '<button type="button" class="ghost" data-abbok>Ho capito</button>')}
+function abbFoot(){const f=$('#abbf');if(!f)return;f.hidden=!(ABB&&ABB.on);if(!f.hidden)f.innerHTML=`<a href="#" data-abb="${ABB.active?'gestisci':'apri'}">Abbonamento</a> · `}
+/* l'app nativa la chiama a ogni cambiamento (acquisto, rinnovo, disdetta, scadenza) */
+window.__abbSet=n=>{const was=abbL(),same=JSON.stringify(n)===JSON.stringify(ABB);ABB=n;abbFoot();if(LOCKED||same)return;
+ if(!ABBS)abbKeep();
+ if(was&&!abbL()){if($('#nex [name=name]')?.value){toast('Abbonamento attivo: ora puoi aggiungere l\'esame');return}
+  const P=S.plan.plan;if(!P||P.v!==9||P.genOn!==today())regen();toast('Abbonamento attivo: il tuo piano è aggiornato')}
+ if(!$('#ov').classList.contains('on')&&!$('#nex [name=name]')?.value)render()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-abb],[data-abbok]');if(!b)return;e.preventDefault();
+ if(b.dataset.abbok!=null){try{localStorage.setItem(ABK,today())}catch{}render()}
+ else try{window.webkit.messageHandlers.abb.postMessage(b.dataset.abb)}catch(x){}});
 const setSync=t=>{$('#sync').textContent=t;/* sotto i 1400px la scritta è nascosta: gli avvisi importanti diventano un messaggio */if(/pieno/i.test(t)&&getComputedStyle($('#sync')).display==='none')toast(t)};
 
 /* versione precedente: un solo esame nelle impostazioni -> lo trasformo in esame */
@@ -861,6 +904,7 @@ function buildPlan(from,boost=1,skipT=new Set(),plus={}){
  return{days,warns,short:warns.length>0||ex.some(x=>x.items.length),lvl};
 }
 function regen(from=today()){
+ if(abbL()&&!ABBG&&!ABBFREE&&S.plan.plan?.v===9)return;/* senza abbonamento il piano resta com'era */
  const t=today(),old=S.plan.plan;const keep=old?.v>=2?old.days.filter(d=>d.date<from):[];
  /* i compiti di oggi già spuntati restano; le loro materie oggi non ricevono altro */
  const doneT=from===t&&old?.days?(old.days.find(d=>d.date===t)?.tasks||[]).filter(k=>k.done):[];
@@ -1204,7 +1248,7 @@ function iaApply(){const p=iaProp;if(!p)return;iaProp=null;
 function iaNo(){iaProp=null;if(!S.core.aiLast?.changes?.length)S.core.aiLast={q:'',reply:'Va bene, non ho cambiato niente. Prova a scriverlo in un altro modo, per esempio con materia e data.',changes:[],at:today(),ok:true};save('core');render()}
 const iaBox=()=>iaBusy?`<div class="aireply" role="status"><p class="mut">Chiedo all'IA di Apple cosa intendi: ci vuole qualche secondo…</p></div>`:
  iaProp?`<div class="aireply" role="status"><p><b>Ho capito così:</b> <span class="aitag">IA</span></p><div class="chips">${iaProp.ch.map(c=>`<span class="tag2">${esc(c)}</span>`).join('')}</div><p class="sm mut" style="margin:8px 0">L'IA può sbagliare: controlla soprattutto le date. Il piano cambia solo se premi «Applica».</p><div class="row" style="gap:8px"><button type="button" class="pri" id="iaok">Applica</button><button type="button" class="ghost" id="iano">No, lascia com'è</button></div></div>`:'';
-function askAI(q){
+function askAI(q){if(abbAsk())return;
  q=String(q||'').trim().slice(0,500);if(!q)return;iaProp=null;iaBusy=false;iaN++;
  const before=coreSnap();
  const{actions,miss}=parseLocal(q);const ch=applyActions(actions);
@@ -1333,6 +1377,7 @@ async function addFiles(list,examId){
 /* fine sessione: una finestra sola. In alto cosa hai fatto, al centro «a che pagina sei arrivato?», il resto in «Altri dettagli».
  pre: date, taskId, type, fileId, min, hour, warn, full (compito spuntato: pagine fino alla fine), choices (compiti tra cui scegliere col cronometro libero) */
 function openLog(pre={}){
+ if(abbAsk())return;
  if(!S.core.files.length){toast('Aggiungi prima un materiale in Piano');return}
  const h=new Date().getHours(),tk=pre.taskId?findTask(pre.taskId)[0]||null:null,ch=pre.choices||null;
  const type0=tk?tk.type:pre.type||'studio',file0=tk?tk.fileId||filesOf(tk.examId)[0]?.id:pre.fileId||S.logs.logs.slice(-1)[0]?.fileId;
@@ -1395,7 +1440,7 @@ function openLog(pre={}){
   const f=fileById(l.fileId),bm=ty==='simulazione'?0:bookmark(l.fileId,ty),r=mine&&!fin?taskReach(tk):null;
   toast(all?'Giornata completata: tutte le pagine di oggi sono fatte':r?`Salvato: la prossima volta riprendi da pag. ${r.next} (mancano ${r.need-r.got} pagine del compito)`:ty==='studio'&&f&&bm<f.pages?`Salvato: sei arrivato a pag. ${bm-1} di ${f.pages}`:'Sessione salvata: i prossimi giorni si adattano');render();celebrate(all)};
 }
-const closeDlg=()=>$('#ov').classList.remove('on');
+const closeDlg=()=>{ABBG=false;$('#ov').classList.remove('on')};
 /* pagine di una sessione: «23» oppure un intervallo «210-232», «210 – 232», «da 210 a 232», «210/232» */
 function parsePages(v){v=String(v||'').trim().toLowerCase().replace(/^(da|dalla|pag\.?|pagine|pp\.?)\s*/,'');
  let m=/^(\d{1,5})\s*(?:-|–|—|\/|a|alla|fino a)\s*(\d{1,5})$/.exec(v);if(m){const a=+m[1],b=+m[2];return b>=a?{pages:b-a+1,from:a,to:b}:null}
@@ -1406,7 +1451,7 @@ function toastAct(m,label,fn){undoLive=true;const t=$('#toast');t.innerHTML=`<sp
  t.querySelector('button').onclick=()=>{clearTimeout(toast.t);t.classList.remove('on','act');fn()};toast.t=setTimeout(()=>t.classList.remove('on','act'),8000)}
 /* elimina subito, ma con «Annulla»: rimette tutti i dati com'erano un attimo prima */
 function withUndo(msg,fn){const snap=JSON.stringify({core:S.core,plan:S.plan,logs:S.logs});undoLive=false;fn();
- toastAct(msg,'Annulla',()=>{undoLive=false;const d=JSON.parse(snap);S.core=d.core;S.plan=d.plan;S.logs=d.logs;lsSave();render();toast('Ripristinato')})}
+ toastAct(msg,'Annulla',()=>{undoLive=false;const d=JSON.parse(snap);S.core=d.core;S.plan=d.plan;S.logs=d.logs;lsSave();if(!abbDemo())abbKeep();render();toast('Ripristinato')})}
 /* ---------- tema: cinque colori, salvato nelle impostazioni (e quindi nel backup) e sul dispositivo ---------- */
 const THEMES=[['rosso','Rosso','#ff2d44'],['blu','Blu','#3d7bff'],['verde','Verde','#19b864'],['viola','Viola','#9b5cff'],['arancio','Arancio','#ff7a1a']];
 function applyTheme(){const t=S.core.settings.theme;const v=THEMES.some(x=>x[0]===t)&&t!=='rosso'?t:'';if((document.documentElement.dataset.theme||'')!==v){if(v)document.documentElement.dataset.theme=v;else delete document.documentElement.dataset.theme}
@@ -1443,7 +1488,7 @@ function cpDaily(){if(cpDone)return;cpDone=true;if(!S.core.exams.some(e=>!String
  const json=JSON.stringify({core:S.core,plan:S.plan,logs:S.logs}),k='g-'+today();
  cpDo('readonly',st=>st.getKey(k)).then(x=>x?null:cpSave(k,'copia del giorno',json)).catch(()=>{})}
 function cpApply(json){const d=JSON.parse(json);for(const k of ['core','plan','logs'])S[k]=Object.assign(structuredClone(DEF[k]),d[k]||structuredClone(DEF[k]));
- migrate();lsSave();const P=S.plan.plan;if(!P||P.v!==9||P.genOn!==today())regen();render()}
+ migrate();lsSave();abbKeep();const P=S.plan.plan;if(!P||P.v!==9||P.genOn!==today())regen();render()}
 async function cpView(){const el=$('#cpl');if(!el)return;let L=[];try{L=await cpList()}catch{el.innerHTML='<p class="sm mut">Le copie automatiche non sono disponibili in questo browser.</p>';return}
  if(!L.length){el.innerHTML='<p class="sm mut">Ancora nessuna copia: la prima si crea la prossima volta che apri l\'app.</p>';return}
  el.innerHTML=L.map(x=>{const d=x.at.slice(0,10),loc=new Date(x.at);const when=d===today()?'oggi':d===addD(today(),-1)?'ieri':fmtD(dk(loc),{weekday:'short',day:'numeric',month:'short'});
@@ -1456,7 +1501,7 @@ async function cpView(){const el=$('#cpl');if(!el)return;let L=[];try{L=await cp
 /* ---------- backup: esporta / importa tutti i dati ---------- */
 const bkData=()=>JSON.stringify({app:'quaderno-di-studio',v:1,appv:APPV,at:new Date().toISOString(),data:{core:S.core,plan:S.plan,logs:S.logs}});
 function bkApply(d){for(const k of ['core','plan','logs'])S[k]=Object.assign(structuredClone(DEF[k]),structuredClone(d[k]||DEF[k]));
- migrate();['core','plan','logs'].forEach(k=>save(k));const P=S.plan.plan;if(!P||P.v!==9)regen()}
+ migrate();abbFree(()=>{['core','plan','logs'].forEach(k=>save(k));const P=S.plan.plan;if(!P||P.v!==9)regen()})}
 function bkImport(txt){
  let o;try{o=JSON.parse(txt)}catch{toast('Questo non sembra un backup valido');return}
  const d=o?.data;if(o?.app!=='quaderno-di-studio'||!d?.core||!Array.isArray(d.core.exams)){toast('Questo non sembra un backup di In Tempo');return}
@@ -1601,7 +1646,7 @@ const studyPages=ts=>ts.filter(k=>k.type==='studio').reduce((a,k)=>a+k.to-k.from
 const FLAME=`<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-4 1-7 1-9.5z" fill="#ff8a00"/><path d="M12 12c.6 2 2.5 2.6 2.5 4.6a2.5 2.5 0 0 1-5 0c0-1.3.8-2 1.5-2.6 0 .9.5 1.4 1 1.5-.3-1.4-.2-2.4 0-3.5z" fill="#ffd23f"/></svg>`;
 function ring(p,size=132){const r=size/2-10,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="12"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--hl)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.min(1,p))}" transform="rotate(-90 ${size/2} ${size/2})" style="transition:stroke-dashoffset .8s"/><text x="50%" y="50%" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#fff" font-family="Sora,sans-serif">${Math.round(Math.min(1,p)*100)}%</text></svg>`}
 /* ferma il cronometro e registra il compito su cui stavi lavorando */
-function stopTimer(){const tm=S.core.timer;if(!tm)return;const m=Math.max(1,Math.round((Date.now()-tm.t)/60000)),h=new Date(tm.t).getHours(),day=dk(new Date(tm.t));S.core.timer=null;save('core');
+function stopTimer(){const tm=S.core.timer;if(!tm)return;if(abbL())ABBG=true;/* la sessione già iniziata si può registrare */const m=Math.max(1,Math.round((Date.now()-tm.t)/60000)),h=new Date(tm.t).getHours(),day=dk(new Date(tm.t));S.core.timer=null;save('core');
  /* il compito si cerca nel giorno in cui hai premuto «Inizia» (anche se nel frattempo è passata la mezzanotte) */
  const[t0,d0]=tm.taskId?findTask(tm.taskId):[];const ts=S.plan.plan?.days.find(d=>d.date===today())?.tasks||[];
  const tk=tm.taskId&&t0&&!t0.done?t0:null;
@@ -1878,7 +1923,7 @@ function iaChunks(txt,n,max=3500){const parts=[];let buf='';
  if(buf)parts.push(buf);const tot=parts.reduce((x,q)=>x+q.length,0)||1;
  return parts.map(q=>({text:q,n:clamp(Math.round(n*q.length/tot),2,8)}))}
 let iaRun=null;
-async function openMakeAI(fid,k){const f=fileById(fid),c=f?chapters(f).find(x=>x.k===k):null;if(!c||!IA_OK())return;
+async function openMakeAI(fid,k){if(abbAsk())return;const f=fileById(fid),c=f?chapters(f).find(x=>x.k===k):null;if(!c||!IA_OK())return;
  const head=`<h2 id="iahd">Crea flashcard con l'IA</h2><p class="sm mut">${esc(f.name)} · ${esc(c.t)} · pagine ${c.a}–${c.b}</p>`,open=()=>$('#ov').classList.contains('on')&&!!$('#iahd');
  const show=h=>{$('#dlg').innerHTML=head+h;$('#ov').classList.add('on')};
  const run={stop:false};iaRun=run;show('<p class="mut" style="padding:16px 0">Leggo il capitolo…</p>');
@@ -2401,7 +2446,7 @@ const V={oggi:vOggi,piano:vPiano,flashcard:vFlash,calendario:vCal,andamento:vAnd
 let tInt=null;
 /* numero sull'icona (Dock, Home del telefono): pagine ancora da fare oggi. Solo nell'app installata; scelta del dispositivo, non va nel backup */
 const BADGE_OK=()=>STANDALONE&&'setAppBadge' in navigator,badgeOn=()=>{try{return localStorage.getItem('prova-quaderno-numero-icona')==='1'}catch(e){return false}};
-function badgeUpd(){if(!BADGE_OK())return;try{let n=0;if(badgeOn()&&!LOCKED&&!isDemo()){const t=today(),day=S.plan?.plan?.days?.find(d=>d.date===t),tasks=mainT(day?.tasks||[]),dp=dayProg(tasks,t);n=dp.tot?dp.left:tasks.filter(k=>!k.done).length}
+function badgeUpd(){if(!BADGE_OK())return;try{let n=0;if(badgeOn()&&!LOCKED&&!isDemo()&&!abbL()){const t=today(),day=S.plan?.plan?.days?.find(d=>d.date===t),tasks=mainT(day?.tasks||[]),dp=dayProg(tasks,t);n=dp.tot?dp.left:tasks.filter(k=>!k.done).length}
  (n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}catch(e){}}
 function badgeBox(){if(!BADGE_OK())return'';const on=badgeOn(),den=(SAFARI||IOS)&&'Notification' in window&&Notification.permission==='denied';
  return `<h4>Numero sull'icona</h4><p class="sm mut">${on?(den?`Il permesso per le notifiche è negato, quindi il numero non compare: riattivalo da ${IOS?'Impostazioni › Notifiche › In Tempo':'Impostazioni di Sistema › Notifiche › In Tempo'}.`:`Attivo: l'icona dell'app mostra le pagine ancora da fare oggi.`):`Mostra sull'icona dell'app le pagine ancora da fare oggi, come le mail non lette.${SAFARI||IOS?` ${IOS?'iPhone e iPad':'Il Mac'} ti ${IOS?'chiedono':'chiede'} il permesso per le notifiche: serve solo al numero, l'app non manda notifiche.`:''}`}</p>
@@ -2417,7 +2462,7 @@ function render(){
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+k));navShow();
  applyTheme();
  if(S.core.city&&cityLoad(S.core.city.id))try{cityCheck()}catch(e){showErr(e?.message||e,e?.stack)}
- try{$('#view').innerHTML=tlBar()+safWarn()+(k!=='citta'?cityDoneBar():'')+(isDemo()?`<div class="demob"><span><b>Stai guardando un esempio</b>: esami e pagine sono finti. Esplora pure, spunta, scrivi al calendario.</span><span class="sp"></span><button type="button" class="hl" data-cleardemo>Cancella l'esempio e inizia</button></div>`:'')+V[k]();
+ try{$('#view').innerHTML=tlBar()+safWarn()+abbBar()+(k!=='citta'?cityDoneBar():'')+(isDemo()?`<div class="demob"><span><b>Stai guardando un esempio</b>: esami e pagine sono finti. Esplora pure, spunta, scrivi al calendario.</span><span class="sp"></span><button type="button" class="hl" data-cleardemo>Cancella l'esempio e inizia</button></div>`:'')+V[k]();
  cumRO.disconnect();if(k==='andamento'){const c=$('#cum');if(c){cumRO.observe(c);drawCum()}}
  clearInterval(tInt);if(S.core.timer&&$('[data-tmr]')){const up=()=>{if(!S.core.timer)return;const s=Math.floor((Date.now()-S.core.timer.t)/1000);document.querySelectorAll('[data-tmr]').forEach(x=>x.textContent=`${s>=3600?Math.floor(s/3600)+':':''}${pad(Math.floor(s/60)%60)}:${pad(s%60)}`)};up();tInt=setInterval(up,1000)}
  document.querySelectorAll('#view .tag').forEach(x=>{const k=[...x.classList].find(c=>c.startsWith('t-'))?.slice(2);if(GLOSS[k]&&!x.title)x.title=GLOSS[k]});
@@ -2571,7 +2616,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-guide],[da
  if(g.dataset.guide!=null)openGuide(0);else if(g.dataset.gp!=null)openGuide(+g.dataset.gp);else if(g.dataset.gx!=null)closeDlg();
  else if(g.dataset.gend!=null){closeDlg();if(!S.core.exams.length)location.hash='#piano'}
  else if(g.dataset.demo!=null)loadDemo();
- else if(g.dataset.cleardemo!=null)withUndo('Esempio cancellato',clearDemo);
+ else if(g.dataset.cleardemo!=null)withUndo('Esempio cancellato',()=>abbFree(clearDemo));
  else if(g.dataset.gloss!=null)openGloss();
  else if(g.dataset.lim!=null){S.core.settings.hoursOverride=S.core.settings.hoursOverride||{};const d=g.dataset.lim;withUndo(`${fmtD(d,{weekday:'long',day:'numeric'})}: massimo 5 ore, il resto passa agli altri giorni`,()=>{S.core.settings.hoursOverride[d]=5;changed()})}
  else if(g.dataset.unpause!=null){const d=g.dataset.unpause;withUndo(`Tolta la pausa di ${fmtD(d,{weekday:'long',day:'numeric'})}`,()=>{S.core.settings.pause=(S.core.settings.pause||[]).filter(x=>x!==d);changed()})}});
@@ -2581,7 +2626,7 @@ document.addEventListener('keydown',e=>{if(!$('#ov').classList.contains('on')||!
 /* l'app può restare aperta per giorni (nel Dock): a ogni cambio di data rifà quello che farebbe all'apertura */
 let curDay=today();
 function dayCheck(){if(today()===curDay)return;const ae=document.activeElement,busy=$('#ov').classList.contains('on')||(/^(INPUT|TEXTAREA|SELECT)$/.test(ae?.tagName||'')&&!ae.closest('#ov'));if(busy)return;
- curDay=today();cpDone=false;cpDaily();const P=S.plan.plan;if(!P||P.v!==9||P.genOn!==today())regen();bkCheck();render();toast('È un nuovo giorno: il piano è aggiornato')}
+ curDay=today();cpDone=false;cpDaily();const P=S.plan.plan;if(!P||P.v!==9||P.genOn!==today())regen();bkCheck();render();if(!abbL())toast('È un nuovo giorno: il piano è aggiornato')}
 setInterval(dayCheck,60000);addEventListener('focus',dayCheck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayCheck()});
 /* ---------- pagina d'installazione: l'app aperta nel browser, senza codice, spiega come salvarla.
  Il codice si chiede solo dall'app installata (memoria separata). «Usala nel browser» (IBK) porta alla schermata del codice. ---------- */
@@ -2662,7 +2707,7 @@ async function accStart(){const h=location.hash.startsWith('#codice=')?decodeURI
  if(h){history.replaceState(null,'',location.pathname+location.search+'#oggi');const p=await accVerify(h);ACC_READY=true;if(p&&!p.revoked&&!p.other&&!p.old)return accOpen(h,p);ACC_ERR=accMsg(p);if(p?.other)ACC_LINK=h}
  let c=null;try{c=localStorage.getItem(ACC_K)}catch{}const p=c&&await accVerify(c);ACC_READY=true;
  if(p&&!p.revoked&&!p.other){ACC=p;LOCKED=false;document.body.classList.remove('locked');boot()}else{LOCKED=true;render()}}
-function boot(){if(LOCKED){render();return}migrate();cpDaily();const P=S.plan.plan;if(!P||P.v!==9||P.genOn!==today())regen();render();
+function boot(){if(LOCKED){render();return}migrate();if(!abbDemo())abbKeep();abbFoot();cpDaily();const P=S.plan.plan;if(!P||P.v!==9||P.genOn!==today())regen();render();
  /* primo avvio: guida, una volta sola */
  let seen=null;try{seen=localStorage.getItem(GK)}catch{}if(!S.core.exams.length&&!seen)setTimeout(()=>openGuide(0),450)}
 lsLoad();accStart();
