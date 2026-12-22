@@ -293,6 +293,13 @@ input[type=range]:focus-visible{outline:none}input[type=range]:focus-visible::-w
 #cum{position:relative;margin-top:12px;cursor:crosshair;touch-action:pan-y;border-radius:8px;user-select:none;-webkit-user-select:none}#cum:focus{outline:none}#cum:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
 .cumt{position:absolute;top:8px;z-index:1;pointer-events:none;display:grid;gap:4px;min-width:148px;padding:12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:13px;color:var(--mut)}.cumt[hidden]{display:none}.cumt b{font-weight:500;color:var(--ink);font-size:14px}.cumt b::first-letter{text-transform:uppercase}.cumt>span{display:flex;justify-content:space-between;gap:16px;white-space:nowrap}.cumt em{font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums}.cumt small{color:var(--mut);font-size:12px}.cumt .no{color:var(--red)}.cumt .part{color:var(--orange)}.cumt .ok{color:var(--ok)}.cumt .cume{color:color-mix(in srgb,var(--c) 70%,var(--ink))}
 .hrow.wkr{grid-template-columns:132px 1fr 92px}.hrow.wkr{margin:14px 0}.wkr:not(.wkcur)>span:first-child{color:var(--mut)}.wkr:not(.wkcur) .bar i{opacity:.55}.wkcur>span{font-weight:500}@media(max-width:480px){.hrow.wkr{grid-template-columns:max-content 1fr 80px}.hrow.wkr>span:first-child{min-width:122px;white-space:nowrap}}
+@media(min-width:901px){.pan:has(>.wkr){display:flex;flex-direction:column}.pan:has(>.wkr)>.wkr{flex:0 1 64px;margin:0;min-height:36px}}.wkr .bar{height:16px}
+.slsay{margin:4px 0 16px;font-size:16px;color:var(--ink)}.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.slot{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:12px;background:var(--soft)}.slot.off{color:var(--mut)}.slot small{font-size:12px;color:var(--mut);margin-top:auto}
+.sln{display:flex;align-items:center;gap:8px}.sln svg{flex:none;color:var(--mut)}.sln b{font-weight:500;font-size:14px}
+.slv b{display:block;font:500 32px/1 Sora,sans-serif;font-variant-numeric:normal}.slv span{display:block;margin-top:6px;font-size:12px;color:var(--mut)}.slv.on b{color:var(--hl)}
+.slms{display:grid;gap:10px}.slm span{display:block;font-size:12px;color:var(--mut);margin-bottom:6px}.slm>div{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.slm i{height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}.slm u{display:block;height:100%;background:color-mix(in srgb,var(--ink) 55%,transparent)}.slm.on u{background:var(--hl)}.slm.on span{color:var(--ink)}
+@media(max-width:560px){.slots{grid-template-columns:1fr}.slot:not(.off){display:grid;grid-template-columns:1fr 1.2fr;gap:12px 16px}.slot small{margin:0}.slms{grid-column:2;grid-row:1/4;align-content:center}}
 .chg{margin-top:12px;font-size:13px;color:var(--mut)}.chgr{margin-top:12px}.chgr b{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--ink2)}.chgr .dot{width:8px;height:8px;margin:0}.chg .why{background:none;padding:0;margin:4px 0 0 16px;font-size:13px;color:var(--mut)}
 button.prg{position:relative;display:grid;gap:8px;width:calc(100% + 24px);min-height:0;margin:0 -12px;padding:12px;border:0;border-radius:12px;background:transparent;color:inherit;font-weight:400;text-align:left;justify-items:stretch;white-space:normal}
 /* la riga divisoria sfuma accanto all'esame sotto il cursore, così lo sfondo arrotondato resta pulito */
@@ -627,7 +634,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-22.20-prova';
+const APPV='2026-12-22.21-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -2264,6 +2271,21 @@ function vCal(){
  </section>${detail}`;
 }
 
+/* chi vince tra mattina, pomeriggio e sera: contano solo i momenti con almeno 3 sessioni, e un pareggio non ha vincitore */
+const SLOTL={Mattina:'la mattina',Pomeriggio:'il pomeriggio',Sera:'la sera'};
+function slotSay(ss){const ok=ss.filter(x=>x.n>=3),win=f=>{const a=ok.filter(x=>x[f]).map(x=>[x.k,r1(x[f])]).sort((a,b)=>b[1]-a[1]);return a.length>1&&a[0][1]>a[1][1]?a[0][0]:null};
+ const v=win('pph'),c=win('comp'),f=win('focus'),up=t=>t[0].toUpperCase()+t.slice(1);
+ const text=ok.length<2?'Con almeno 3 sessioni in due momenti diversi della giornata ti dico quando rendi di più.'
+  :v&&v===c?`${up(SLOTL[v])} rendi di più: vai più veloce e capisci meglio.`:v&&c?`${up(SLOTL[v])} vai più veloce, ${SLOTL[c]} capisci meglio.`
+  :c?`${up(SLOTL[c])} capisci meglio.`:v?`${up(SLOTL[v])} vai più veloce.`:f?`${up(SLOTL[f])} ti concentri meglio.`:'Per ora rendi allo stesso modo in ogni momento della giornata.';
+ return{v,c,f,text}}
+function slotBox(s){if(!s.sessions)return '<p class="mut">Registra qualche sessione per vedere in che momento della giornata studi meglio.</p>';
+ const w=slotSay(s.slotStats),sun='<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>';
+ const ic={Mattina:'<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v5M9 7l3-3 3 3M4.5 11.5 6 13M19.5 11.5 18 13"/>',Pomeriggio:sun,Sera:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
+ const mt=(l,x,on)=>`<div class="slm ${on?'on':''}" title="${l}: ${x?`${String(r1(x)).replace('.',',')} su 5, media dei tuoi voti`:'nessun voto'}"><span>${l}</span><div role="img" aria-label="${x?`${String(r1(x)).replace('.',',')} su 5`:'nessun voto'}">${[0,1,2,3,4].map(i=>`<i><u style="width:${Math.round(clamp((x||0)-i,0,1)*100)}%"></u></i>`).join('')}</div></div>`;
+ return `<p class="slsay">${esc(w.text)}</p><div class="slots">${s.slotStats.map(x=>`<div class="slot ${x.n?'':'off'}"><div class="sln"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[x.k]}</svg><b>${x.k}</b></div>
+ ${x.n?`<div class="slv ${w.v===x.k?'on':''}"><b>${x.pph?Math.round(x.pph):'—'}</b><span>pagine all'ora</span></div><div class="slms">${mt('Concentrazione',x.focus,w.f===x.k)}${mt('Comprensione',x.comp,w.c===x.k)}</div><small>${x.n} ${x.n===1?'sessione':'sessioni'}</small>`:'<small>Ancora nessuna sessione</small>'}</div>`).join('')}</div>`}
+
 function vAnd(){
  const s=stats(),t=today(),up=upcoming().filter(e=>filesOf(e.id).length);
  if(!up.length&&!s.sessions)return `<div class="pan empty"><h2>Ancora nessun dato</h2><p class="mut">Aggiungi esami e materiali in Piano e registra le sessioni: qui vedrai l'andamento.</p></div>`;
@@ -2288,7 +2310,7 @@ function vAnd(){
   <div class="bar" style="margin:6px 0"><i style="width:${es.tot?es.done/es.tot*100:0}%;background:${esc(e.color)}"></i></div>
   <p class="sm mut">${es.done}/${es.tot} pag. · servono ${es.need??'—'} pag./giorno · tuo ritmo ${r1(es.pace)} · <span class="${ok?'up':'dn'}">${ok?'+':''}${es.delta}</span></p></div>`}).join('')}</section>
  <section class="pan c6"><h3>Ore studiate ogni settimana</h3>${wk.length?wk.map(w=>`<div class="hrow wkr ${w.now?'wkcur':''}"><span>${esc(wkL(w))}</span><div class="bar"><i style="width:${w.h/mx*100}%"></i></div><span class="v">${w.h?fmtMin(w.h):'niente'}</span></div>`).join(''):'<p class="mut">Registra una sessione per vedere quanto studi ogni settimana.</p>'}</section>
- <section class="pan c6"><h3>Quando rendi di più</h3>${s.sessions?`<div class="scroll"><table class="t"><thead><tr><th>Fascia</th><th>Sessioni</th><th>Pag./ora</th><th>Concentr.</th><th>Compr.</th></tr></thead><tbody>${s.slotStats.map(x=>`<tr><td>${x.k}</td><td>${x.n}</td><td>${x.pph?r1(x.pph):'—'}</td><td>${x.focus?r1(x.focus):'—'}</td><td>${x.comp?r1(x.comp):'—'}</td></tr>`).join('')}</tbody></table></div><p class="sm mut" style="margin-top:10px">Concentrazione e comprensione sono medie dei voti 1–5 di ogni sessione.</p>`:'<p class="mut">Registra qualche sessione per vedere in che fascia oraria studi meglio.</p>'}</section>
+ <section class="pan c6"><h3>Quando rendi di più</h3>${slotBox(s)}</section>
  <section class="pan c12"><div class="row"><h3 style="margin:0">Traguardi</h3><span class="sp"></span><span class="sm mut">${BADGES(s).filter(b=>b.ok).length} di ${BADGES(s).length} sbloccati</span></div>
  <div class="badges" style="margin-top:12px">${BADGES(s).map(b=>`<div class="bdg ${b.ok?'':'off'}"><span class="md2">${b.ok?'✓':Math.round(Math.min(99,b.v/b.g*100))+'%'}</span>${esc(b.n)}<small>${b.ok?'sbloccato':`${Math.floor(b.v)} / ${b.g}`}</small></div>`).join('')}</div></section>
  </div>`;
