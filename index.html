@@ -286,6 +286,9 @@ input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:lin
 input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
 input[type=range]:focus-visible{outline:none}input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--blue);outline-offset:2px}
 /* Flashcard: un esame alla volta, una tessera per capitolo; i pulsanti del capitolo scelto stanno in una barra fissa sopra le tessere, che resta in vista scorrendo */
+.tdl>.task{grid-template-columns:44px minmax(0,1fr) auto;padding:12px 0;border-top:1px solid var(--line)}.tdl>.task:first-child{border-top:0}.tdl .tt{display:flex;align-items:center;gap:8px;font-size:16px}.tdl .tt .dot{width:10px;height:10px;margin:0;flex:none}.tmin{font-size:14px;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}.task.done .tmin{color:var(--mut)}
+.chg{margin-top:12px;font-size:13px;color:var(--mut)}.chgr{margin-top:12px}.chgr b{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--ink2)}.chgr .dot{width:8px;height:8px;margin:0}.chg .why{background:none;padding:0;margin:4px 0 0 16px;font-size:13px;color:var(--mut)}
+button.prg{display:grid;gap:8px;width:100%;min-height:0;padding:12px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:inherit;font-weight:400;text-align:left;justify-items:stretch;white-space:normal}button.prg:first-of-type{border-top:0}.prt{display:flex;align-items:center;gap:8px;justify-content:space-between}.prt b{font-weight:500;font-size:15px;margin-right:auto}.prt .dot{width:10px;height:10px;margin:0;flex:none}button.prg .pbar{display:block;margin:0}button.prg:hover b{text-decoration:underline;text-underline-offset:3px}.prs{font-size:13px;color:var(--mut)}.prs.no{color:var(--red)}.prs.part{color:var(--orange)}
 .hero.fch{padding:20px clamp(20px,3vw,32px)}.fctop{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.fcex{display:flex;gap:8px;flex-wrap:wrap}.fcex button{gap:8px;border:1px solid var(--line)}.fcex i{width:10px;height:10px;border-radius:50%;flex:none}.fcex button[aria-pressed=true]{background:var(--soft);border-color:color-mix(in srgb,var(--ink) 40%,transparent)}
 .fcf{margin-top:16px}.fcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px;margin-top:12px}.fcg.pg{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
 button.fct2{display:grid;gap:2px;justify-items:start;align-content:center;text-align:left;min-width:0;min-height:56px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:400;white-space:normal}.fct2 b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}.fct2 span{font-size:12px;color:var(--mut)}.fct2 em{font-style:normal;color:var(--ink);font-weight:500}.fct2.has{background:var(--soft)}button.fct2:hover{border-color:color-mix(in srgb,var(--ink) 30%,transparent)}button.fct2[aria-pressed=true]{border-color:var(--hl)}
@@ -604,7 +607,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
 <span id="sync">Caricamento…</span>
 </div></header>
 <main id="view"><p class="mut">Caricamento…</p></main>
-<footer class="foot">© 2026 In Tempo · Tutti i diritti riservati · <a href="#" data-guide>Guida</a> · <a href="privacy.html">Privacy e termini</a> · I tuoi dati restano su questo dispositivo · <span id="abbf" hidden></span><span id="appv"></span></footer>
+<footer class="foot">© 2026 In Tempo · Tutti i diritti riservati · <a href="#" data-guide>Guida</a> · <a href="#" data-gloss>Le parole dell'app</a> · <a href="privacy.html">Privacy e termini</a> · I tuoi dati restano su questo dispositivo · <span id="abbf" hidden></span><span id="appv"></span></footer>
 <div id="ov"><div id="dlg" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"></div>
 <div id="pdfv"><div class="bar2"><b id="pdft"></b><button type="button" id="pdfc">Chiudi</button></div><iframe id="pdff" title="PDF"></iframe><div id="pdfpg" hidden></div></div>
@@ -615,7 +618,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-22.15-prova';
+const APPV='2026-12-22.16-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -957,7 +960,7 @@ function planWhy(old,t){if(old?.why?.date===t)return old.why;if(!old?.days||!old
 function whyLine(eid,now){const W=S.plan.plan?.why,t=today();if(!W||W.date!==t||!W.had)return'';const was=W.was[eid]||0,d=now-was;if(Math.abs(d)<2)return'';
  const pl=W.pl[eid]||0,dn=W.dn[eid]||0,one=diffD(W.since,t)===1,when=one?'ieri':`dal ${fmtD(W.since,{day:'numeric',month:'short'})} a ieri`;
  const why=d>0&&dn<pl?`perché ${when} ne hai fatte ${dn} su ${pl}`:d<0&&dn>pl?`perché ${when} ne hai fatte ${dn}, più delle ${pl} previste`:'perché il piano ha ridistribuito le pagine che restano fino all\'esame';
- return `<p class="why">↕ ${one?'Rispetto a ieri':'Rispetto all\'ultima volta'}: ${now?`${d>0?'+':'−'}${Math.abs(d)} ${Math.abs(d)===1?'pagina':'pagine'} di prima lettura`:`oggi niente prima lettura (ne erano previste ${was})`}, ${why}.</p>`}
+ return `<p class="why">${one?'Rispetto a ieri':'Rispetto all\'ultima volta'}: ${now?`${d>0?'+':'−'}${Math.abs(d)} ${Math.abs(d)===1?'pagina':'pagine'} di prima lettura`:`oggi niente prima lettura (ne erano previste ${was})`}, ${why}.</p>`}
 /* dopo aver registrato o tolto una sessione: se riguarda un giorno passato va rifatto anche oggi */
 const replanAfter=date=>regen(date<today()?today():addD(today(),1));
 
@@ -1699,7 +1702,7 @@ const taskLine=(t,withTick,date=today())=>{const f=fileById(t.fileId);const n=t.
  if(t.type==='richiamo'){const s=srsOf(t.ck),nq=qsOf(t.ck).length;const lab=pg.st==='full'?'Fatto: segna da fare':'Fai il ripasso breve';
   return `<div class="task ${pg.st==='full'?'done':pg.st}">${withTick?`<button class="tick" data-tick="${esc(t.id)}" aria-label="${lab}" title="${lab}">${pg.st==='full'?'✓':''}</button>`:'<span></span>'}
   <div><div class="tt" title="${esc(GLOSS.richiamo)}">${esc(t.note||'Capitolo')}</div>
-  <div class="sm mut">${esc(f?.name||'Materiale rimosso')} · pagine ${t.from}–${t.to} · ${fmtMin(t.min)}${nq?` · ${nq} ${nq>1?'carte':'carta'}`:''}${s?.n?` · ${s.n+(t.done?0:1)}° ripasso`:' · 1° ripasso'}${s?.unclear?' · <span class="unc">non chiaro</span>':''}</div></div></div>`}
+  <div class="sm mut">${f&&filesOf(f.examId).length<2?'':esc(f?.name||'Materiale rimosso')+' · '}${/^Pagine /.test(t.note||'')?'':`pagine ${t.from}–${t.to} · `}${fmtMin(t.min)}${nq?` · ${nq} ${nq>1?'carte':'carta'}`:''}${s?.unclear?' · <span class="unc">non chiaro</span>':''}</div></div></div>`}
  const face=pg.st==='full'?'✓':pg.st==='part'||pg.st==='zero'||pg.st==='go'?pg.pct+'%':'';
  const lab=pg.st==='full'?'Fatto: segna da fare':pg.st==='part'?`Fatto in parte (${pg.got} di ${pg.need} pagine): segna da fare`:pg.st==='go'?`Fatto fino a pag. ${pg.at} (${pg.got} di ${pg.need} pagine): registra il resto`:pg.st==='zero'?'Non fatto: segna fatto':'Segna fatto';
  return `<div class="task ${pg.st==='full'?'done':pg.st}">${withTick?`<button class="tick" data-tick="${esc(t.id)}" aria-label="${lab}" title="${lab}" style="--p:${pg.pct||0}%">${face}</button>`:'<span></span>'}
@@ -1707,8 +1710,7 @@ const taskLine=(t,withTick,date=today())=>{const f=fileById(t.fileId);const n=t.
  <div class="sm mut">${t.type==='simulazione'?'':t.type==='ripasso'&&t.from===1&&t.to===f?.pages?'tutto il materiale · ':pg.st==='go'?`pagine ${t.from}–${t.to} · <b class="resume">riprendi da pag. ${pg.next}</b> · mancano ${pg.need-pg.got} pag. · `:`pagine ${t.from}–${t.to} · ${n} pag. · `}${fmtMin(t.min)}${t.note?' · '+esc(t.note):''}</div></div></div>`};
 /* ripassi brevi: colonna a parte, facoltativi */
 const optBox=(rv,date=today(),withTick=true)=>{if(!rv.length)return'';const n=rv.filter(k=>k.done).length;
- return `<div class="optb"><div class="row" style="gap:8px"><h3 style="margin:0">Ripassi brevi</h3><span class="pill">facoltativi</span><span class="sp"></span><span class="sm mut">${n?`${n} di ${rv.length} · `:''}${fmtMin(rv.reduce((a,k)=>a+k.min,0))}</span></div>
- <p class="sm mut" style="margin:4px 0 2px">Se hai tempo: 10–15 minuti per capitolo. Non contano per la giornata e, se li salti, tornano nei giorni dopo.</p>
+ return `<div class="optb"><div class="row" style="gap:8px"><h3 style="margin:0">Ripassi brevi</h3><span class="pill" title="Se hai tempo: 10–15 minuti per capitolo. Non contano per la giornata e, se li salti, tornano nei giorni dopo.">facoltativi</span><span class="sp"></span><span class="sm mut">${n?`${n} di ${rv.length} · `:''}${fmtMin(rv.reduce((a,k)=>a+k.min,0))}</span></div>
  ${groupByExam(rv).map(([eid,ts])=>{const e=examById(eid);return `<div class="sm" style="margin-top:10px;font-weight:700;display:flex;align-items:center;gap:6px">${exDot(e)}${esc(e?.name||'')}</div>${ts.map(k=>taskLine(k,withTick,date)).join('')}`}).join('')}</div>`};
 const groupByExam=tasks=>{const g=new Map();for(const t of tasks){if(!g.has(t.examId))g.set(t.examId,[]);g.get(t.examId).push(t)}return[...g.entries()]};
 const isOpt=k=>k.type==='richiamo',mainT=ts=>ts.filter(k=>!isOpt(k)),optT=ts=>ts.filter(isOpt);
@@ -1763,7 +1765,7 @@ function heavyBox(){const P=S.plan.plan,t=today(),end=addD(t,14),st=S.core.setti
 /* a che punto è la prima lettura di ogni esame, rispetto al piano */
 function examProg(e){const P=S.plan.plan,es=examStats(e,{dbf:doneByFile()}),tot=es.tot,done=es.done,dl=es.delta;
  const risk=(P?.warns||[]).some(w=>w.startsWith(e.name+':'));
- const st=!tot?['','nessun materiale']:done>=tot?['ok','prima lettura finita']:risk?['no','a rischio: guarda in Piano']:dl<=-5?['no',`indietro di ${-dl} pagine`]:dl>=5?['ok',`avanti di ${dl} pagine`]:[dl<0?'part':'ok',dl?`in linea · ${dl>0?'+':'−'}${Math.abs(dl)} ${Math.abs(dl)===1?'pagina':'pagine'}`:'in linea'];
+ const st=!tot?['','nessun materiale']:done>=tot?['ok','prima lettura finita','lettura finita']:risk?['no','a rischio: guarda in Piano','a rischio']:dl<=-5?['no',`indietro di ${-dl} pagine`,`indietro di ${-dl}`]:dl>=5?['ok',`avanti di ${dl} pagine`,`avanti di ${dl}`]:[dl<0?'part':'ok',dl?`in linea · ${dl>0?'+':'−'}${Math.abs(dl)} ${Math.abs(dl)===1?'pagina':'pagine'}`:'in linea','in linea'];
  return{tot,done,st}}
 /* ---------- quanto sei pronto ----------
    ogni capitolo letto vale il 35%; i ripassi brevi andati bene lo portano fino al 100% (livello del ripasso a intervalli),
@@ -1783,12 +1785,11 @@ function readiness(e,t=today()){const ri=readInfo();let tot=0,got=0,unread=0;con
 const readyHint=r=>!r.tot?'':r.unread>=r.tot?'ancora niente da ripassare: prima la lettura':r.weak.length?`da rafforzare: ${r.weak.slice(0,2).map(x=>x.c.t).join(', ')}${r.weak.length>2?` e altri ${r.weak.length-2}`:''}`:r.unread?`mancano ${r.unread} pagine da leggere`:r.pct>=90?'ben preparato: tieni il ritmo dei ripassi':'ripassi brevi e flashcard lo fanno salire';
 function progBox(){const ex=upcoming().filter(e=>e.date>today());if(!ex.length)return'';
  return `<div class="pan"><h3>A che punto sei</h3>${ex.map(e=>{const p=examProg(e),pc=p.tot?Math.round(p.done/p.tot*100):0,n=diffD(today(),e.date),r=readiness(e);
-  return `<div class="prg"><div class="row" style="gap:6px">${exDot(e)}<b>${esc(e.name)}</b><span class="sp"></span><span class="pill ${p.st[0]}">${esc(p.st[1])}</span></div>
-  <div class="pbar"><i style="width:${pc}%;background:${esc(e.color||'var(--brand)')}"></i></div><p class="sm mut">${p.done} di ${p.tot} pagine lette · ${n} ${n===1?'giorno':'giorni'} all'esame</p>
-  ${r.tot?`<button type="button" class="rdy" data-ready="${esc(e.id)}" title="Quanto sei pronto: perché"><span class="rdyn">Pronto al ${r.pct}%</span><span class="rdyh">${esc(readyHint(r))}</span></button>`:''}</div>`}).join('')}</div>`}
+  return `<button type="button" class="prg" data-ready="${esc(e.id)}" title="${p.done} di ${p.tot} pagine lette · ${esc(p.st[1])}"><span class="prt">${exDot(e)}<b>${esc(e.name)}</b><span class="prs ${p.st[0]}">${esc(p.st[2]||p.st[1])}</span></span>
+  <span class="pbar"><i style="width:${pc}%;background:${esc(e.color||'var(--brand)')}"></i></span><span class="prt sm mut"><span>${n===1?'manca 1 giorno':`mancano ${n} giorni`}</span><span class="prr">${r.pct?`pronto al ${r.pct}%`:''}</span></span></button>`}).join('')}</div>`}
 const RDYST=m=>m==null?['','da leggere']:m<.36?['part','letto, da ripassare']:m<.5?['no','debole']:m<.8?['part','medio']:['ok','solido'];
 function openReady(eid){const e=examById(eid);if(!e)return;const r=readiness(e);
- $('#dlg').innerHTML=`<h2>Quanto sei pronto</h2><p class="sm mut">${esc(e.name)} · esame ${esc(fmtD(e.date))}</p>
+ $('#dlg').innerHTML=`<h2>Quanto sei pronto</h2><p class="sm mut">${esc(e.name)} · esame ${esc(fmtD(e.date))} · ${examProg(e).done} di ${examProg(e).tot} pagine lette · ${esc(examProg(e).st[1])}</p>
  <div class="row" style="align-items:baseline;gap:10px;margin:8px 0"><span class="fcbig">${r.pct}%</span><span class="mut">${esc(readyHint(r))}</span></div>
  <p class="sm mut">Ogni capitolo letto vale il 35%. I <b>ripassi brevi</b> andati bene lo fanno salire fino al 100%; «poco», «non chiaro» o un ripasso saltato da tanto lo fanno scendere. Se hai provato almeno 3 <b>flashcard</b> del capitolo, quelle sapute contano per il 40%. Il totale pesa ogni capitolo per le sue pagine.</p>
  ${filesOf(e.id).map(f=>`<h3 style="margin:14px 0 4px">${esc(f.name)}</h3>${r.all.filter(x=>x.f===f).map(x=>{const st=RDYST(x.m),pc=x.m==null?0:Math.round(x.m*100);
@@ -1818,11 +1819,19 @@ function vOggi(){
  </div>
  </section>${oggiBody(tasks,rv,t,P,tips,s,week,tm)}`}
 /* sotto il riquadro rosso: compiti, ripassi brevi e la fila di riquadri */
+/* compito in Oggi: solo materia, pagine e tempo; il tipo si scrive se non è la prima lettura, il materiale se l'esame ne ha più d'uno */
+function todayLine(t){const f=fileById(t.fileId),e=examById(t.examId||f?.examId),pg=taskProg(t,today()),full=pg.st==='full';
+ const lab=full?'Fatto: segna da fare':pg.st==='go'?`Fatto fino a pag. ${pg.at}: registra il resto`:'Segna fatto';
+ const w=[t.type==='studio'?'':LBL[t.type]||t.type,t.type!=='simulazione'&&e&&filesOf(e.id).length>1?f?.name||'Materiale rimosso':'',t.type==='simulazione'?'':t.type==='ripasso'&&t.from===1&&t.to===f?.pages?'tutto il materiale':pg.st==='go'?`riprendi da pag. ${pg.next}, fino a ${t.to}`:`pagine ${t.from}–${t.to}`,t.note||''].filter(Boolean).join(' · ');
+ return `<div class="task ${full?'done':pg.st}"><button class="tick" data-tick="${esc(t.id)}" aria-label="${esc(e?.name||'')}: ${lab}" title="${lab}" style="--p:${pg.pct||0}%">${full?'✓':pg.st==='part'||pg.st==='go'?pg.pct+'%':''}</button>
+ <div><div class="tt">${exDot(e)}<span>${esc(e?.name||'Esame')}</span></div><div class="sm mut" title="${esc(GLOSS[t.type]||'')}">${esc(w)}</div></div><span class="tmin">${fmtMin(t.min)}</span></div>`}
 function oggiBody(tasks,rv,t,P,tips,s,week,tm){
+ /* spiegazioni del piano, chiuse: cosa è cambiato da ieri e i consigli */
+ const chg=[...new Set([...tasks.map(k=>k.examId||fileById(k.fileId)?.examId),...Object.keys(P?.why?.date===t?P.why.was:{})])].filter(id=>examById(id)).map(id=>{const e=examById(id),ts=tasks.filter(k=>(k.examId||fileById(k.fileId)?.examId)===id),tip=tips.find(x=>x.examId===id)?.tip,w=whyLine(id,studyPages(ts));
+  return w||tip?`<div class="chgr"><b>${exDot(e)}${esc(e.name)}</b>${w}${tip?`<p class="why">Consiglio: ${esc(words(tip,18))}</p>`:''}</div>`:''}).join('');
  return `<div class="grid eq" style="margin-top:18px">
- <section class="pan c7">${tasks.length?`<div class="row" style="margin-bottom:6px"><h2>I compiti di oggi</h2><span class="sp"></span><button type="button" class="ghost sm" data-gloss>Cosa vogliono dire le parole?</button><button type="button" class="sm" id="logb" title="Registra pagine e minuti studiati">Registra a mano</button></div>
- ${groupByExam(tasks).map(([eid,ts])=>{const e=examById(eid);const tip=tips.find(x=>x.examId===eid)?.tip;return `<div class="subj" style="--c:${esc(e?.color||'#888')}">${exDot(e)}${esc(e?.name||'Esame')}<span class="sp"></span>${ts.length>1?`<span class="sm" style="font-weight:600">${studyPages(ts)?studyPages(ts)+' pag. · ':''}${fmtMin(ts.reduce((a,k)=>a+k.min,0))}</span>`:''}</div>${whyLine(eid,studyPages(ts))}${tip?`<p class="sm mut">Consiglio: ${esc(words(tip,18))}</p>`:''}${ts.map(k=>taskLine(k,true)).join('')}`}).join('')}
- ${Object.keys(P?.why?.date===t?P.why.was:{}).filter(eid=>examById(eid)&&!tasks.some(k=>k.examId===eid)).map(eid=>`<div class="subj" style="--c:${esc(examById(eid).color||'#888')}">${exDot(examById(eid))}${esc(examById(eid).name)}</div>${whyLine(eid,0)}`).join('')}`
+ <section class="pan c7">${tasks.length?`<div class="row" style="margin-bottom:4px"><h2>I compiti di oggi</h2><span class="sp"></span><button type="button" class="ghost sm" id="logb" title="Registra pagine e minuti studiati">Registra a mano</button></div>
+ <div class="tdl">${groupByExam(tasks).flatMap(([,ts])=>ts).map(todayLine).join('')}</div>${chg?`<details class="chg" data-keep="oggi-why" ${KEEP.has('oggi-why')?'open':''}><summary>Perché il piano è cambiato</summary>${chg}</details>`:''}`
  :`<h2>Niente da spuntare oggi</h2><p class="mut">Guarda il <a href="#calendario">Calendario</a> per i prossimi giorni. Se studi lo stesso, registralo: il piano ne tiene conto.</p><div class="row" style="margin-top:12px">${tm?'':'<button type="button" class="pri" data-freego>Avvia cronometro</button>'}<button type="button" id="logb">Registra a mano</button></div>`}
  </section>
  <aside class="c5 stack grow">
