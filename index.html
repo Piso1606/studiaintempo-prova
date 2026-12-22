@@ -62,7 +62,7 @@ nav a:hover{background:rgba(var(--rgb),.16)}nav a.on{background:var(--hl);color:
 #sync{font-size:13px;color:rgba(255,255,255,.75);white-space:nowrap}@media(max-width:1400px){#sync{display:none}}@media(max-width:900px){.hd{gap:8px}}
 /* iPad e finestre medie: il menu deve stare tutto su una riga */
 @media(min-width:701px) and (max-width:1180px){.hd{gap:8px}.logo{font-size:21px}nav{gap:2px}nav a{padding:8px 8px;font-size:14px}}
-@media(min-width:701px) and (max-width:1010px){.hd{row-gap:8px}.logo{flex:1}nav{order:9;flex:1 0 100%;justify-content:space-between;overflow:visible}nav a{padding:8px 16px;font-size:15px}}
+@media(min-width:701px) and (max-width:1180px){.hd{row-gap:8px}.logo{flex:1}nav{order:9;flex:1 0 100%;justify-content:space-between;overflow:visible}nav a{padding:8px 16px;font-size:15px}}
 main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 80px}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
 .c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}
@@ -274,6 +274,10 @@ body.locked .foot [data-guide],body.locked #nav,body.locked #inst,body.locked #t
 .mem{list-style:none;padding:0;margin:0;display:grid;gap:8px}.mem li{display:flex;gap:8px;align-items:center;background:var(--soft);border-radius:10px;padding:8px 8px 8px 8px;font-size:14px}
 .mem .mt{flex:1}.msrc{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--hl);color:#1a1a1a}.msrc.ai{background:var(--brand);color:#fff}
 .pill{display:inline-block;font-size:13px;font-weight:600;padding:4px 8px;border-radius:99px;background:var(--soft);white-space:nowrap}
+.pdfm{display:inline-flex;align-items:center;gap:4px;margin-left:2px;font-size:12px;font-weight:500;color:var(--mut);white-space:nowrap;vertical-align:1px}.pdfm.ok{color:var(--ok)}.pdfm.no{color:var(--orange)}
+.lbr{display:grid;grid-template-columns:minmax(0,1fr) 64px 56px auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}h3+.lbr{border-top:0}.lbn{display:flex;gap:10px;align-items:center;min-width:0}.lbn b{font-weight:500;overflow-wrap:anywhere}.lbn small{display:block;color:var(--mut);font-size:13px}.lbc{text-align:right;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}.lbv{text-align:right;font:600 20px/1 Sora,sans-serif;font-variant-numeric:tabular-nums}.lbv small{display:block;font-size:11px;font-weight:500;line-height:1.3;color:var(--mut)}.lbv.id{font-size:14px;font-weight:500}.lbr>button{grid-column:4}
+.lbcfu{margin:4px 0 10px;color:var(--mut)}.lbcfu b{font:600 32px/1 Sora,sans-serif;color:var(--ink)}.lbsim{background:var(--soft);border-radius:12px;padding:10px 12px;display:grid;gap:2px}.lbsim b{font:600 20px/1.2 Sora,sans-serif}.lbsim span{font-size:13px;color:var(--mut)}input[type=range]{width:100%;accent-color:var(--hl)}
+@media(max-width:520px){.lbr{grid-template-columns:minmax(0,1fr) auto auto;gap:2px 8px}.lbn{grid-row:1/3}.lbc{grid-column:2;grid-row:2;font-size:13px;color:var(--mut)}.lbv{grid-column:2;grid-row:1}.lbc:not(:has(+.lbv)){grid-row:1/3}.lbr>button{grid-column:3;grid-row:1/3}.lbr.late>button{grid-column:1/-1;grid-row:3;justify-self:start;margin-top:8px}}
 .mats{margin-top:12px}.kv{margin:10px 0 0;display:grid}.kv>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.kv>div:first-child{border-top:0}.kv dt{color:var(--mut)}.kv dd{margin:0;text-align:right;font-weight:500}
 .setsec{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.setsec h4{margin:0 0 8px;font-size:15px}.setsec .fg{margin-bottom:6px}.setsec .fg.sg2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:520px){.setsec .fg.sg2{grid-template-columns:minmax(0,1fr)}}.mh{display:flex;align-items:center;gap:8px;margin:14px 0 2px}.mh .lab{font-size:12.5px;font-weight:600;color:var(--mut)}
 .exst{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 8px}.loadbox.exst .bar{display:block;padding:0;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent)}.loadbox.exst .bar i{display:block;height:100%;border-radius:99px}.exst b small{font-size:14px;font-weight:500;color:var(--mut)}.exst .fitn{font-size:16px;line-height:1.4;padding-top:4px}.fitn.ok{color:var(--ok)}.fitn.part{color:var(--orange)}.fitn.no{color:var(--red)}
@@ -527,7 +531,9 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
 }
 @media(max-width:480px){.logo{font-size:15.5px}.hd{gap:4px;padding-left:12px;padding-right:12px}}
 @media(min-width:701px) and (max-width:1180px){.logo{font-size:20px}nav a{padding:8px 10px;font-size:14px}}
-@media(min-width:701px) and (max-width:1010px){nav a{padding:8px 16px}}
+@media(min-width:701px) and (max-width:1180px){nav a{padding:8px 16px}}
+@media(min-width:701px) and (max-width:800px){nav a{padding:8px 9px}}
+@media(min-width:1181px) and (max-width:1360px){nav{gap:2px}nav a{padding:8px 7px}}
 /* Città */
 .cdone{margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
 
@@ -566,7 +572,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
 <header><div class="hd">
 <div class="logo">In <b>Tempo</b></div>
 <nav id="nav">
-<a href="#oggi">Oggi</a><a href="#piano">Piano</a><a href="#flashcard">Flashcard</a><a href="#calendario">Calendario</a><a href="#andamento">Andamento</a><a href="#metodo">Metodo</a><a href="#citta">Città</a>
+<a href="#oggi">Oggi</a><a href="#piano">Piano</a><a href="#flashcard">Flashcard</a><a href="#calendario">Calendario</a><a href="#andamento">Andamento</a><a href="#libretto">Libretto</a><a href="#metodo">Metodo</a><a href="#citta">Città</a>
 </nav>
 <button id="inst" hidden>Aggiungi al Dock</button>
 <button id="th" type="button" title="Colore del tema" aria-label="Colore del tema" aria-haspopup="true" aria-expanded="false"><i></i></button>
@@ -586,7 +592,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-22.7-prova';
+const APPV='2026-12-22.8-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -679,7 +685,7 @@ const abbL=()=>!!(ABB&&ABB.on&&ABB.ready&&!ABB.active&&!abbDemo());
 const abbWall=()=>{try{window.webkit.messageHandlers.abb.postMessage('apri')}catch(e){}};
 const abbAsk=()=>abbL()&&!ABBG?(abbWall(),true):false;
 /* quello che si protegge: niente tema, città, risposte alle flashcard e testi calcolati */
-const abbFp=d=>{const c=d.core,{theme,...st}=c.settings||{};return JSON.stringify([c.exams,c.files,st,c.profile,c.memory,c.rules,c.srs,(c.questions||[]).map(q=>[q.id,q.q,q.a]),d.logs.logs,(d.plan.plan?.days||[]).flatMap(x=>x.tasks).filter(t=>t.done).map(t=>t.id)])};
+const abbFp=d=>{const c=d.core,{theme,...st}=c.settings||{};return JSON.stringify([c.exams,c.files,c.libretto,st,c.profile,c.memory,c.rules,c.srs,(c.questions||[]).map(q=>[q.id,q.q,q.a]),d.logs.logs,(d.plan.plan?.days||[]).flatMap(x=>x.tasks).filter(t=>t.done).map(t=>t.id)])};
 const abbKeep=()=>{if(ABB)ABBS=JSON.stringify(S)};
 function abbFree(fn){ABBFREE++;try{return fn()}finally{ABBFREE--;abbKeep()}}
 function abbGuard(){if(!ABB)return;if(ABBFREE||ABBG||!ABBS||!abbL()){if(!abbDemo())abbKeep();return}
@@ -724,6 +730,7 @@ function migrate(){
  if(oldCv!==2){[...c.exams].sort((a,b)=>a.date<b.date?-1:1).forEach((e,i)=>e.color=COLS[i%COLS.length]);if(c.exams.length)setTimeout(()=>save("core"),0)}
  if(oldHv!==2){c.settings.hours=[null,null,null,null,null,null,null];c.settings.hv=2}
  c.memory=Array.isArray(c.memory)?c.memory:[];c.questions=(Array.isArray(c.questions)?c.questions:[]).filter(q=>c.files.some(f=>f.id===q.fileId));c.srs=c.srs&&typeof c.srs==='object'?c.srs:{};c.questions=Array.isArray(c.questions)?c.questions:[];c.rules=(Array.isArray(c.rules)?c.rules:[]).filter(r=>examById(r.examId)&&(r.kind!=='deadline'||r.by>=today())&&(r.kind!=='hold'||r.to>=today()));
+ c.libretto=lbFix(c.libretto);
  delete c.settings.exam;delete c.settings.examDate;delete c.settings.fileIds;delete c.settings.finalDays;
 }
 
@@ -1327,9 +1334,17 @@ async function readPdf(file){
 let idbP=null;
 const idb=()=>idbP||(idbP=new Promise((ok,ko)=>{const r=indexedDB.open('prova-quaderno-pdf',1);r.onupgradeneeded=()=>r.result.createObjectStore('pdf');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)}));
 const idbDo=(mode,fn)=>idb().then(db=>new Promise((ok,ko)=>{const tx=db.transaction('pdf',mode),st=tx.objectStore('pdf');const r=fn(st);tx.oncomplete=()=>ok(r?.result);tx.onerror=()=>ko(tx.error)}));
-const pdfPut=(id,blob)=>idbDo('readwrite',st=>st.put(blob,id));
+/* PDFK: gli id dei PDF che ci sono davvero su questo dispositivo (null = non ancora letto: vale l'annotazione f.local) */
+let PDFK=null;
+const hasPdf=f=>PDFK?PDFK.has(f.id):!!f.local;
+async function pdfScan(){let k;try{k=await idbDo('readonly',st=>st.getAllKeys())}catch{return}const old=S.core.files.map(hasPdf).join();PDFK=new Set(k||[]);
+ if(!LOCKED&&location.hash==='#piano'&&S.core.files.map(hasPdf).join()!==old&&!$('#ov').classList.contains('on')&&!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||''))render()}
+/* segno accanto a ogni materiale: PDF nell'app, PDF che manca su questo dispositivo, oppure nessun PDF (libro) */
+const pdfMark=f=>hasPdf(f)?`<span class="pdfm ok" title="Il file è salvato in In Tempo su questo ${DEVN}: si apre anche senza internet"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>PDF nell'app</span>`
+ :`<span class="pdfm ${f.local||f.asset?'no':''}">${f.local||f.asset?`PDF non su questo ${DEVN}`:'Senza PDF'} · <label class="lnk">allega<input type="file" accept=".pdf,application/pdf" data-attpdf="${esc(f.id)}" aria-label="Allega il PDF di ${esc(f.name)}" hidden></label></span>`;
+const pdfPut=(id,blob)=>idbDo('readwrite',st=>st.put(blob,id)).then(r=>{PDFK?.add(id);return r});
 const pdfGet=id=>idbDo('readonly',st=>st.get(id));
-const pdfDel=id=>idbDo('readwrite',st=>st.delete(id));
+const pdfDel=id=>idbDo('readwrite',st=>st.delete(id)).then(r=>{PDFK?.delete(id);return r});
 async function pdfClean(){try{const keys=await idbDo('readonly',st=>st.getAllKeys());const ids=new Set(S.core.files.map(f=>f.id));
  /* i PDF dei materiali che sono ancora in una copia automatica restano, così ripristinandola tornano anche loro */
  let L=null;try{L=await cpList()}catch{}if(!L)return;for(const x of L)try{for(const f of JSON.parse(x.json).core?.files||[])ids.add(f.id)}catch{}for(const k of keys||[])if(!ids.has(k))await pdfDel(k)}catch{}}
@@ -2068,12 +2083,12 @@ function vPiano(){
    <div class="row"><button class="pri" type="submit">Salva</button><button type="button" class="ghost" data-delex="${esc(e.id)}">Elimina esame</button></div></form>`:''}
   ${open&&fs.length?`<div class="loadbox exst"><div><b>${es.done}<small> / ${es.tot}</small></b><span>pagine studiate</span><div class="bar" style="height:5px;margin-top:6px"><i style="width:${es.tot?es.done/es.tot*100:0}%;background:${esc(e.color)}"></i></div></div>
    <div><b>${es.left>0&&es.need!=null?es.need:'—'}</b><span>${es.left>0?'pagine al giorno':'tutto letto: ora ripassi'}</span></div>
-   ${fit?`<div><b class="fitn ${fit.cls}">${fit.short[0].toUpperCase()+fit.short.slice(1)}</b><span>con gli altri esami</span></div>`:`<div><b>${fs.length}</b><span>${fs.length>1?'materiali':'materiale'}</span></div>`}</div>`:`<p class="sm mut" style="margin-top:8px">${!open&&fit?`<span class="pill ${fit.cls} fitp" title="${esc(fit.txt)}">${fit.short}</span>`:''}${fs.length?`${fs.length} ${fs.length>1?'materiali':'materiale'} · ${es.tot} pagine · ${es.done} studiate${es.need!=null&&es.left>0?` · servono circa <b>${es.need} pag./giorno</b>`:es.left<=0&&es.tot?' · tutto studiato, ora ripassi':''}`:'Nessun materiale: aggiungine uno qui sotto.'}</p>`}
+   ${fit?`<div><b class="fitn ${fit.cls}">${fit.short[0].toUpperCase()+fit.short.slice(1)}</b><span>con gli altri esami</span></div>`:`<div><b>${fs.length}</b><span>${fs.length>1?'materiali':'materiale'}</span></div>`}</div>`:`<p class="sm mut" style="margin-top:8px">${!open&&fit?`<span class="pill ${fit.cls} fitp" title="${esc(fit.txt)}">${fit.short}</span>`:''}${fs.length?`${fs.length} ${fs.length>1?'materiali':'materiale'}${fs.some(hasPdf)?` (${fs.filter(hasPdf).length} PDF nell'app)`:''} · ${es.tot} pagine · ${es.done} studiate${es.need!=null&&es.left>0?` · servono circa <b>${es.need} pag./giorno</b>`:es.left<=0&&es.tot?' · tutto studiato, ora ripassi':''}`:'Nessun materiale: aggiungine uno qui sotto.'}</p>`}
   ${open&&fit&&fit.cls!=='ok'?`<p class="sm fitl ${fit.cls}">${esc(fit.txt)}</p>`:''}
   ${es.tot&&!open?`<div class="bar" style="height:8px;margin-top:6px"><i style="width:${es.done/es.tot*100}%;background:${esc(e.color)}"></i></div>`:''}
   ${open?`${tip?`<p class="sm" style="margin-top:8px"><b>Consiglio:</b> ${esc(words(tip,18))}</p>`:''}
-  <div class="mats">${fs.length?`<div class="mh"><span class="lab">Materiali</span><span class="sp"></span>${qsOfExam(e.id).length?`<button class="ghost sm" data-quiz="${esc(e.id)}">Allenati con le domande (${qsOfExam(e.id).length})</button>`:''}</div>`:''}${fs.map(f=>{const mo=KEEP.has('mf-'+f.id);return `<div class="fl"><div><div class="tt">${esc(f.name)}</div>
-   <div class="sm mut">${(()=>{const d=s.dbf[f.id]||0;return d>=f.pages?`${f.pages} pagine · prima lettura finita`:d?`<b class="resume">sei a pag. ${d} di ${f.pages}</b>`:`${f.pages} pagine · da iniziare`})()}${f.outline?.length?` · ${f.outline.length} capitoli`:''}${f.local?` · <a href="#" class="lnk" data-openpdf="${esc(f.id)}"${(s.dbf[f.id]||0)&&(s.dbf[f.id]||0)<f.pages?` data-pdfpage="${(s.dbf[f.id]||0)+1}">apri PDF a pag. ${(s.dbf[f.id]||0)+1}`:'>apri PDF'}</a>`:f.asset?` · <label class="lnk">allega il PDF<input type="file" accept=".pdf,application/pdf" data-attpdf="${esc(f.id)}" hidden></label>`:''}${(f.diff||2)!==2?` · ${f.diff==1?'facile':'difficile'}`:''}${+f.pre?` · ${f.pre} studiate prima`:''}</div></div>
+  <div class="mats">${fs.length?`<div class="mh"><span class="lab">Materiali</span><span class="sp"></span>${qsOfExam(e.id).length?`<button class="ghost sm" data-quiz="${esc(e.id)}">Allenati con le domande (${qsOfExam(e.id).length})</button>`:''}</div>`:''}${fs.map(f=>{const mo=KEEP.has('mf-'+f.id);return `<div class="fl"><div><div class="tt">${esc(f.name)} ${pdfMark(f)}</div>
+   <div class="sm mut">${(()=>{const d=s.dbf[f.id]||0;return d>=f.pages?`${f.pages} pagine · prima lettura finita`:d?`<b class="resume">sei a pag. ${d} di ${f.pages}</b>`:`${f.pages} pagine · da iniziare`})()}${f.outline?.length?` · ${f.outline.length} capitoli`:''}${hasPdf(f)?` · <a href="#" class="lnk" data-openpdf="${esc(f.id)}"${(s.dbf[f.id]||0)&&(s.dbf[f.id]||0)<f.pages?` data-pdfpage="${(s.dbf[f.id]||0)+1}">apri PDF a pag. ${(s.dbf[f.id]||0)+1}`:'>apri PDF'}</a>`:''}${(f.diff||2)!==2?` · ${f.diff==1?'facile':'difficile'}`:''}${+f.pre?` · ${f.pre} studiate prima`:''}</div></div>
    <button type="button" class="ghost sm" data-fset="${esc(f.id)}" aria-expanded="${mo}">${mo?'Chiudi':'Modifica'}</button>
    ${mo?`<div class="ctl fctl"><label>Difficoltà<select data-diff="${esc(f.id)}" style="width:auto">${['facile','media','difficile'].map((d,i)=>`<option value="${i+1}" ${(f.diff||2)==i+1?'selected':''}>${d}</option>`).join('')}</select></label>
    <label>Pagine totali<input type="number" min="1" data-pg="${esc(f.id)}" value="${f.pages}"></label>
@@ -2097,7 +2112,7 @@ function vPiano(){
  <div><button class="pri" type="submit">Aggiungi esame</button></div><p class="sm fitpv" id="fitpv" style="grid-column:1/-1;margin:2px 0 0"></p></form>
  <p class="sm mut">Poi aggiungi i materiali nel riquadro dell'esame: il calendario si aggiorna da solo.</p>`:''}</div>
  ${fut.map(card).join('')}
- ${past.length?`<details class="pan"><summary><b>Esami passati (${past.length})</b></summary>${past.map(e=>`<p class="row" style="margin-top:10px">${exDot(e)}${esc(e.name)} <span class="mut sm">${esc(fmtD(e.date,{day:'numeric',month:'long',year:'numeric'}))}</span><span class="sp"></span><button class="ghost sm" data-delex="${esc(e.id)}">Elimina</button></p>`).join('')}</details>`:''}
+ ${past.length?`<details class="pan"><summary><b>Esami passati (${past.length})</b></summary>${past.map(e=>`<p class="row" style="margin-top:10px">${exDot(e)}${esc(e.name)} <span class="mut sm">${esc(fmtD(e.date,{day:'numeric',month:'long',year:'numeric'}))}</span><span class="sp"></span>${(r=>r?.v!=null?`<span class="pill">${lbV(r.v)}</span>`:`<button type="button" class="sm" data-lb="${esc(r?r.id:'e:'+e.id)}">Registra il voto</button>`)(LB().rows.find(r=>r.examId===e.id))}<button class="ghost sm" data-delex="${esc(e.id)}">Elimina</button></p>`).join('')}</details>`:''}
  </section>
  <aside class="c4 stack">
  <div class="pan"><h3>Come costruisco il calendario</h3>
@@ -2482,7 +2497,7 @@ function bindCitta(){const s=$('#citys');if(s)s.onchange=()=>{if(s.value)citySta
  const sim=citySim(M,cs);
  const show=ev=>{const i=ev.target.dataset?.ci;if(i==null){T.textContent='Tocca o passa sopra un isolato per vedere di chi è';return}
   const o=sim.own[+i],m=M.lm.filter(x=>x[3]===+i).map(x=>x[0]);T.textContent=(o?`Isolato di ${cityExInfo(o,cs).n}`:'Isolato ancora grigio')+(m.length?` · ${m.join(', ')}`:'')};svg.addEventListener('mousemove',show);svg.addEventListener('click',show)}
-const V={oggi:vOggi,piano:vPiano,flashcard:vFlash,calendario:vCal,andamento:vAnd,metodo:vMet,citta:vCitta};
+const V={oggi:vOggi,piano:vPiano,flashcard:vFlash,calendario:vCal,andamento:vAnd,libretto:vLib,metodo:vMet,citta:vCitta};
 let tInt=null;
 /* numero sull'icona (Dock, Home del telefono): pagine ancora da fare oggi. Solo nell'app installata; scelta del dispositivo, non va nel backup */
 const BADGE_OK=()=>STANDALONE&&'setAppBadge' in navigator,badgeOn=()=>{try{return localStorage.getItem('prova-quaderno-numero-icona')==='1'}catch(e){return false}};
@@ -2521,6 +2536,7 @@ function togglePause(d){const p=S.core.settings.pause=S.core.settings.pause||[];
 const pauseRanges=()=>{const p=[...(S.core.settings.pause||[])].filter(d=>d>=today()).sort();const r=[];for(const d of p){const l=r[r.length-1];if(l&&addD(l[1],1)===d)l[1]=d;else r.push([d,d])}return r};
 function bind(k){
  const v=$('#view');
+ v.querySelectorAll('[data-lb]').forEach(b=>b.onclick=()=>openLb(b.dataset.lb));if(k==='libretto')bindLib(v);
  v.querySelectorAll('[data-ready]').forEach(b=>b.onclick=()=>openReady(b.dataset.ready));
  v.querySelectorAll('[data-tick]').forEach(b=>b.onclick=()=>{const[t,d]=findTask(b.dataset.tick);if(!t)return;
   if(d.date>today()&&!t.done){toast('Si spunta solo oggi o un giorno passato. Se l\'hai già studiato, registralo oggi: il piano si aggiorna.');return}
@@ -2608,6 +2624,76 @@ function bind(k){
   $('#memf').onsubmit=e=>{e.preventDefault();if(remember($('#memq').value,'tu')){save('core');render();toast('Nota salvata')}}}
 }
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+/* ---------- libretto: esami superati, CFU, voti e medie ----------
+ S.core.libretto = {tot (CFU del corso), lode (quanto vale il 30 e lode nella media), rows:[{id,name,cfu,v,date,examId}]}
+ v: 18-30, 'L' = 30 e lode, 'I' = idoneità senza voto, null = da dare. Gli esami di Piano compaiono da soli tra quelli da dare. */
+const LB=()=>S.core.libretto||{tot:180,lode:30,rows:[]};
+function lbFix(l){const o=l&&typeof l==='object'?l:{};return{tot:clamp(Math.round(+o.tot)||180,1,600),lode:clamp(Math.round(+o.lode)||30,30,33),
+ rows:(Array.isArray(o.rows)?o.rows:[]).filter(r=>r&&r.id&&r.name).map(r=>({id:String(r.id),name:String(r.name).slice(0,80),cfu:clamp(Math.round(+r.cfu)||0,0,60),
+  v:r.v==='L'||r.v==='I'?r.v:+r.v>=18&&+r.v<=30?Math.round(+r.v):null,date:/^\d{4}-\d\d-\d\d$/.test(r.date)?r.date:null,examId:r.examId||null}))}}
+/* superati (dal più recente) e da dare: righe del libretto senza voto + esami di Piano che non ci sono ancora */
+function lbList(){const rows=LB().rows,done=rows.filter(r=>r.v!=null).sort((a,b)=>(b.date||'').localeCompare(a.date||'')),has=new Set(rows.map(r=>r.examId).filter(Boolean));
+ const todo=[...rows.filter(r=>r.v==null).map(r=>{const e=r.examId&&examById(r.examId);return e?{...r,name:e.name,date:e.date,color:e.color}:r}),
+  ...S.core.exams.filter(e=>!has.has(e.id)).map(e=>({id:null,name:e.name,cfu:0,v:null,date:e.date,examId:e.id,color:e.color}))].sort((a,b)=>(a.date||'9').localeCompare(b.date||'9'));
+ return{done,todo}}
+/* medie: contano solo gli esami con un voto; la ponderata solo quelli con i CFU scritti */
+function lbStats(rows,lode=30){const val=r=>r.v==='L'?lode:r.v,vs=rows.filter(r=>r.v!=null&&r.v!=='I'),w=vs.filter(r=>r.cfu>0),sw=w.reduce((a,r)=>a+r.cfu,0);
+ const pond=sw?w.reduce((a,r)=>a+val(r)*r.cfu,0)/sw:null;
+ return{n:rows.filter(r=>r.v!=null).length,cfu:rows.filter(r=>r.v!=null).reduce((a,r)=>a+r.cfu,0),arit:vs.length?vs.reduce((a,r)=>a+val(r),0)/vs.length:null,pond,base:pond==null?null:Math.min(110,pond*110/30),no:rows.filter(r=>r.v!=null&&!r.cfu).length}}
+const lbN=(x,d=2)=>x==null?'—':x.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
+const lbV=v=>v==='L'?'30 e lode':v==='I'?'idoneo':v==null?'':String(v);
+let lbSim={k:'6',v:28};
+function lbSimOut(){const L=LB(),{done,todo}=lbList(),a=lbStats(done,L.lode),t=/^\d+$/.test(lbSim.k)?null:todo.find(x=>(x.id||x.examId)===lbSim.k),cfu=t?t.cfu:+lbSim.k||6;
+ const b=lbStats([...done,{v:lbSim.v===31?'L':lbSim.v,cfu}],L.lode),d=a.pond==null?null:b.pond-a.pond;
+ return `<b>${lbN(b.pond)}</b><span>media ponderata${d==null?'':` (${d>=0?'+':'−'}${lbN(Math.abs(d))})`} · base di laurea ${lbN(b.base,1)}</span>`}
+function vLib(){const L=LB(),{done,todo}=lbList(),s=lbStats(done,L.lode),t=today(),pct=Math.min(100,s.cfu/L.tot*100),sim=todo.filter(x=>x.cfu>0);
+ if(!/^\d+$/.test(lbSim.k)&&!sim.some(x=>(x.id||x.examId)===lbSim.k))lbSim.k='6';
+ const day=d=>d?esc(fmtD(d,{day:'numeric',month:'short',year:'numeric'})):'senza data';
+ const row=r=>{const late=r.v==null&&r.date&&r.date<=t;return `<div class="lbr ${late?'late':''}"><div class="lbn">${r.color?exDot(r):''}<span><b>${esc(r.name)}</b><small>${late?`${day(r.date)} · com'è andata?`:day(r.date)}</small></span></div>
+  <span class="lbc">${r.cfu?`${r.cfu} CFU`:'<span class="mut">CFU?</span>'}</span>${r.v!=null?`<span class="lbv ${r.v==='I'?'id':''}">${r.v==='L'?'30<small>e lode</small>':lbV(r.v)}</span>`:''}
+  <button type="button" class="${late?'':'ghost '}sm" data-lb="${esc(r.id||'e:'+r.examId)}" aria-label="${r.v!=null?'Modifica':late?'Registra il voto di':'Modifica'} ${esc(r.name)}">${late?'Registra il voto':'Modifica'}</button></div>`};
+ return `<section class="hero"><div class="hl1"><p class="hdate">Libretto</p>
+ <div class="row" style="align-items:flex-end;gap:14px;margin:8px 0 6px"><span class="fcbig">${lbN(s.pond)}</span><div><h2>media ponderata</h2><p class="hsub">${s.arit==null?'Registra il primo voto: calcolo io medie e CFU':`media aritmetica ${lbN(s.arit)} · base di laurea ${lbN(s.base,1)} su 110`}</p></div></div>
+ <div class="row" style="margin-top:14px;gap:8px"><button type="button" class="hl" data-lb="">Aggiungi un esame</button></div></div></section>
+ <div class="grid" style="margin-top:16px"><section class="c8 stack">
+ <div class="pan"><h3>Esami superati${done.length?` <span class="mut sm">${done.length}</span>`:''}</h3>${s.no?`<p class="sm mut">${s.no===1?'A un esame mancano':`A ${s.no} esami mancano`} i CFU: finché non li scrivi non ${s.no===1?'conta':'contano'} nella media ponderata.</p>`:''}
+ ${done.length?done.map(row).join(''):'<p class="mut">Ancora nessuno. Aggiungi gli esami già dati, anche quelli di anni fa: bastano nome, CFU e voto.</p>'}</div>
+ <div class="pan"><h3>Da dare${todo.length?` <span class="mut sm">${todo.length}</span>`:''}</h3>${todo.length?`${todo.map(row).join('')}<p class="sm mut" style="margin-top:12px">Gli esami di <a href="#piano">Piano</a> compaiono qui da soli: aggiungi i CFU e, dopo l'esame, il voto.</p>`:'<p class="mut">Gli esami che aggiungi in <a href="#piano">Piano</a> compaiono qui da soli.</p>'}</div>
+ </section><aside class="c4 stack">
+ <div class="pan"><h3>CFU</h3><p class="lbcfu"><b>${s.cfu}</b> su ${L.tot}</p><div class="bar" style="height:8px"><i style="width:${pct}%"></i></div>
+ <p class="sm mut" style="margin:8px 0 14px">${s.cfu>=L.tot?'Hai tutti i CFU del corso.':`${lbN(s.cfu/L.tot*100,0)}% del corso · ne mancano ${L.tot-s.cfu}`}</p>
+ <label class="f"><span>CFU del tuo corso</span><select data-lbtot>${[...new Set([120,180,300,360,L.tot])].sort((a,b)=>a-b).map(n=>`<option value="${n}" ${n===L.tot?'selected':''}>${n}${{120:' · magistrale',180:' · triennale',300:' · ciclo unico, 5 anni',360:' · ciclo unico, 6 anni'}[n]||''}</option>`).join('')}<option value="x">Un altro numero…</option></select></label></div>
+ <div class="pan"><h3>E se prendessi…</h3><label class="f"><span>Esame</span><select data-lbsk>${sim.map(x=>`<option value="${esc(x.id||x.examId)}" ${(x.id||x.examId)===lbSim.k?'selected':''}>${esc(x.name)} · ${x.cfu} CFU</option>`).join('')}${[3,6,9,12].map(n=>`<option value="${n}" ${String(n)===lbSim.k?'selected':''}>Un esame da ${n} CFU</option>`).join('')}</select></label>
+ <label class="f"><span>Voto: <b data-lbsl>${lbV(lbSim.v===31?'L':lbSim.v)}</b></span><input type="range" min="18" max="31" value="${lbSim.v}" data-lbsv aria-label="Voto da provare"></label><div class="lbsim" data-lbso aria-live="polite">${lbSimOut()}</div></div>
+ <div class="pan"><h3>Come calcolo</h3><p class="sm mut">Nella ponderata ogni voto pesa quanto i suoi CFU. La base di laurea è la ponderata × 110 ÷ 30. Le idoneità danno CFU ma non entrano nelle medie. Ogni ateneo ha regole sue (punti in più, esami esclusi): fa fede il libretto ufficiale.</p>
+ <label class="f" style="margin-top:12px"><span>Il 30 e lode vale</span><select data-lblode>${[30,31,32,33].map(n=>`<option value="${n}" ${n===L.lode?'selected':''}>${n}</option>`).join('')}</select></label></div>
+ </aside></div>`}
+/* finestra di un esame: key = '' nuovo, 'e:<id>' esame di Piano non ancora nel libretto, altrimenti id della riga */
+function openLb(key){if(abbAsk())return;
+ const L=LB(),r=key.startsWith('e:')?null:L.rows.find(x=>x.id===key),e=examById(key.startsWith('e:')?key.slice(2):r?.examId);if(key&&!r&&!e)return;
+ const t=today(),d0=r?.v!=null?r.date:e?(e.date>t?t:e.date):r?.date||'',link=e&&r?.v==null;
+ $('#dlg').innerHTML=`<h2>${key?esc(r?.v!=null?r.name:e?.name||r.name):'Aggiungi un esame'}</h2><form id="lbf">${link?'':`<label class="f"><span>Materia</span><input name="name" required maxlength="80" value="${esc(r?.name||'')}" placeholder="es. Istologia"></label>`}
+ <div class="fg"><label class="f"><span>CFU</span><input name="cfu" type="number" min="1" max="60" step="1" inputmode="numeric" required value="${r?.cfu||''}" placeholder="es. 9"></label>
+ <label class="f"><span>Voto</span><select name="v"><option value="">Non ancora dato</option>${['L',...Array.from({length:13},(_,i)=>30-i),'I'].map(x=>`<option value="${x}" ${r?.v===x?'selected':''}>${x==='I'?'Idoneità (senza voto)':lbV(x)}</option>`).join('')}</select></label></div>
+ <label class="f"><span>Data dell'esame <small class="mut">(facoltativa)</small></span><input name="date" type="date" value="${esc(d0||'')}"></label>
+ ${link?`<p class="sm mut">Finché non metti il voto vale la data di Piano: ${esc(fmtD(e.date,{day:'numeric',month:'long',year:'numeric'}))}.</p>`:''}
+ <div class="row" style="margin-top:14px"><button type="submit" class="pri">Salva</button><button type="button" class="ghost" data-lbx>Annulla</button>${r?`<span class="sp"></span><button type="button" class="ghost" data-lbdel>${e&&r.v!=null?'Togli il voto':'Togli dal libretto'}</button>`:''}</div></form>`;
+ $('#ov').classList.add('on');const f=$('#lbf');(f.elements.name&&!key?f.elements.name:f.elements[r?.cfu?'v':'cfu']).focus();
+ $('#dlg [data-lbx]').onclick=closeDlg;
+ const put=fn=>{const l=S.core.libretto=lbFix(S.core.libretto);fn(l);save('core');render()};
+ const del=$('#dlg [data-lbdel]');if(del)del.onclick=()=>{closeDlg();withUndo(e&&r.v!=null?`${r.name}: voto tolto`:`${r.name} tolto dal libretto`,()=>put(l=>{if(e&&r.v!=null){const x=l.rows.find(y=>y.id===r.id);x.v=null;x.date=null}else l.rows=l.rows.filter(y=>y.id!==r.id)}))};
+ f.onsubmit=ev=>{ev.preventDefault();const g=f.elements,v0=g.v.value,v=v0===''?null:v0==='L'||v0==='I'?v0:+v0,date=g.date.value||null;
+  if(v!=null&&date&&date>t){toast('Un esame con il voto non può avere una data futura');g.date.focus();return}
+  const n={name:(g.name?.value.trim()||e?.name||r?.name||'').slice(0,80),cfu:+g.cfu.value,v,date};if(!n.name)return;closeDlg();
+  put(l=>{const x=r&&l.rows.find(y=>y.id===r.id);if(x)Object.assign(x,n);else l.rows.push({id:uid(),examId:e?.id||null,...n})});
+  toast(v==null?`${n.name}: ${n.cfu} CFU`:`${n.name} nel libretto. Media ponderata ${lbN(lbStats(LB().rows,LB().lode).pond)}`)}}
+function bindLib(v){const set=(k,x)=>{S.core.libretto={...lbFix(S.core.libretto),[k]:x};save('core');render()};
+ v.querySelector('[data-lbtot]').onchange=e=>{if(e.target.value!=='x')return set('tot',+e.target.value);
+  const l=e.target.closest('label');l.innerHTML='<span>CFU del tuo corso</span><input type="number" min="1" max="600" inputmode="numeric" placeholder="es. 240" aria-label="CFU del tuo corso">';const i=l.querySelector('input');i.focus();i.onchange=()=>set('tot',clamp(Math.round(+i.value)||180,1,600))};
+ v.querySelector('[data-lblode]').onchange=e=>set('lode',+e.target.value);
+ const out=()=>{v.querySelector('[data-lbsl]').textContent=lbV(lbSim.v===31?'L':lbSim.v);v.querySelector('[data-lbso]').innerHTML=lbSimOut()};
+ v.querySelector('[data-lbsk]').onchange=e=>{lbSim.k=e.target.value;out()};v.querySelector('[data-lbsv]').oninput=e=>{lbSim.v=+e.target.value;out()}}
+
 /* ---------- guida al primo avvio ---------- */
 const GK='prova-quaderno-guida-vista';
 const GUIDE=[
@@ -2625,6 +2711,8 @@ const GUIDE=[
   m:`<div><span class="chipx">Voglio finire Fisiologia entro il 23 dicembre</span></div><div><span class="chipx">Dal 24 al 26 non studio</span></div><div><span class="chipx">Niente Genetica per una settimana</span></div>`},
  {t:'Sblocca una città',b:`<p>In <b>Città</b> scegli una città vera (Torino, Roma, Firenze, Milano, Venezia): all'inizio è tutta grigia. Ogni ${CPP} pagine dei compiti di ogni giorno si accende un isolato, e ogni materia diventa un quartiere.</p><p class="sm mut">Accendendo gli isolati sblocchi i monumenti più importanti. Quando la finisci, o cambi città, resta nella tua collezione.</p>`,
   m:`<div class="row"><span class="dot" style="background:#ff2d44"></span><b>Roma</b><span class="sp"></span><span class="chipx">51% sbloccata</span><span class="chipx">Pantheon · Fontana di Trevi</span></div>`},
+ {t:'Tieni il tuo libretto',b:`<p>In <b>Libretto</b> scrivi CFU e voti: l'app calcola media ponderata, media aritmetica e base di laurea, e ti dice quanti CFU mancano.</p><p class="sm mut">Gli esami di Piano ci sono già: dopo la data ti chiede com'è andata.</p>`,
+  m:`<div class="row"><b>Istologia</b><span class="sp"></span><span class="chipx">8 CFU</span><span class="chipx">28</span></div>`},
  {t:'I tuoi dati sono tuoi',b:`<ul><li>Niente account: tutto resta <b>solo su questo ${DEVN}</b>.</li><li>Ogni settimana premi <b>Backup</b> (quando è ora compare un pallino colorato) e salva il file in un posto sicuro.</li><li>Con <b>Installa</b>, in alto, la aggiungi come app: funziona anche senza internet.</li></ul>`,
   m:`<div class="row"><span class="chipx">Backup <span style="color:var(--hl)">●</span></span><span class="chipx">Installa</span><span class="sm mut">Salvato su questo ${DEVN}</span></div>`}];
 function openGuide(i=0){i=clamp(i,0,GUIDE.length-1);try{localStorage.setItem(GK,today())}catch{}
@@ -2647,9 +2735,11 @@ function loadDemo(){if(S.core.exams.length&&!isDemo()){toast('Hai già i tuoi es
   {id:'demo_q2',fileId:'demo_fa',ck:'demo_fa:1',q:'Differenza tra trasporto attivo e passivo',a:'',added:t,res:null,ok:0,ko:0},{id:'demo_q3',fileId:'demo_fa',ck:'demo_fa:105',q:'Legge di Frank-Starling',a:'',added:t,res:null,ok:0,ko:0}];
  S.logs.logs=[{id:'demo_l1',date:addD(t,-2),type:'studio',fileId:'demo_fa',pages:10,from:61,to:70,min:85,focus:4,comp:4,note:'',hour:10,taskId:null},
   {id:'demo_l2',date:addD(t,-1),type:'studio',fileId:'demo_fa',pages:12,from:71,to:82,min:95,focus:3,comp:4,note:'',hour:16,taskId:null}];
+ if(!LB().rows.length)S.core.libretto={...LB(),rows:[['Istologia',8,28,-300],['Biochimica',12,26,-190],['Genetica',6,'L',-150],['Inglese',3,'I',-120]].map(([n,cfu,v,d],i)=>({id:'demo_v'+i,name:n+' (esempio)',cfu,v,date:addD(t,d),examId:null})).concat({id:'demo_v9',name:'Fisiologia (esempio)',cfu:12,v:null,date:null,examId:'demo_a'})};
  S.core.aiLast=null;closeDlg();save('logs');changed();location.hash='#oggi';toast('Esempio pronto: esplora pure, poi cancellalo dal riquadro arancio')}
 function clearDemo(){const ex=new Set(S.core.exams.filter(e=>String(e.id).startsWith('demo_')).map(e=>e.id));const fs=new Set(S.core.files.filter(f=>ex.has(f.examId)).map(f=>f.id));
  S.core.exams=S.core.exams.filter(e=>!ex.has(e.id));S.core.files=S.core.files.filter(f=>!fs.has(f.id));S.core.rules=(S.core.rules||[]).filter(r=>!ex.has(r.examId));
+ S.core.libretto={...LB(),rows:LB().rows.filter(r=>!r.id.startsWith('demo_')&&!String(r.examId||'').startsWith('demo_'))};
  S.logs.logs=S.logs.logs.filter(l=>!fs.has(l.fileId));S.core.aiLast=null;S.core.strategy=null;S.core.insights=null;
  S.core.questions=(S.core.questions||[]).filter(q=>!fs.has(q.fileId));for(const k of Object.keys(S.core.srs||{}))if(fs.has(k.split(':')[0]))delete S.core.srs[k];
  if(!S.core.exams.length){S.core.settings.pause=[];S.core.settings.hoursOverride={};S.core.settings.hours=[null,null,null,null,null,null,null]}
@@ -2762,7 +2852,7 @@ function bkMark(){try{localStorage.setItem(BKK,today())}catch{}bkCheck()}
 function bkCheck(){let l=null;try{l=localStorage.getItem(BKK)}catch{}
  const due=S.core.exams.some(e=>!String(e.id).startsWith('demo_'))&&(!l||diffD(l,today())>=7);const b=$('#bk');b.classList.toggle('due',due);
  b.title=due?(l?`Ultimo backup ${fmtD(l,{day:'numeric',month:'long'})}: è il momento di farne uno nuovo`:'Non hai ancora fatto un backup'):'Esporta o importa tutti i tuoi dati'}
-setTimeout(()=>{bkCheck();pdfClean()},1500);
+setTimeout(()=>{bkCheck();pdfClean()},1500);pdfScan();
 $('#appv').textContent='versione '+APPV;
 
 /* ---------- installa come app (Dock, schermata Home, Windows, Android) ---------- */
