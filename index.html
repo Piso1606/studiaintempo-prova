@@ -285,6 +285,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:linear-gradient(to right,var(--hl) var(--f),color-mix(in srgb,var(--ink) 14%,transparent) var(--f))}
 input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
 input[type=range]:focus-visible{outline:none}input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--blue);outline-offset:2px}
+/* Flashcard: un esame alla volta, una tessera per capitolo; i pulsanti compaiono solo sotto la fila del capitolo scelto (dense riempie i posti accanto) */
+.hero.fch{padding:20px clamp(20px,3vw,32px)}.fctop{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.fcex{display:flex;gap:8px;flex-wrap:wrap}.fcex button{gap:8px;border:1px solid var(--line)}.fcex i{width:10px;height:10px;border-radius:50%;flex:none}.fcex button[aria-pressed=true]{background:var(--soft);border-color:color-mix(in srgb,var(--ink) 40%,transparent)}
+.fcf{margin-top:16px}.fcg{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px;margin-top:12px}.fcg.pg{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+button.fct2{display:grid;gap:2px;justify-items:start;align-content:center;text-align:left;min-width:0;min-height:56px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:400;white-space:normal}.fct2 b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}.fct2 span{font-size:12px;color:var(--mut)}.fct2 em{font-style:normal;color:var(--ink);font-weight:500}.fct2.has{background:var(--soft)}button.fct2:hover{border-color:color-mix(in srgb,var(--ink) 30%,transparent)}button.fct2[aria-expanded=true]{border-color:var(--hl)}
+.fcbar{grid-column:1/-1;display:flex;gap:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 16px;border-radius:10px;background:var(--soft)}.fcbt{display:grid;gap:2px;min-width:0}.fcbt b{font-weight:500;overflow-wrap:anywhere}.fcinfo{margin:16px 2px 0}.fcinfo p{margin:8px 0 0;max-width:80ch}
 /* Libretto: tre riquadri pari in alto, sotto gli esami a tutta larghezza su due colonne; sul telefono prima gli esami */
 .lbt{display:flex;flex-direction:column}.lbt>.lbsim{flex:1;align-content:center}.lbt>label.f:last-child{margin-top:auto!important;margin-bottom:0}
 @media(min-width:901px){.lbrs.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}.lbrs.two>.lbr:nth-child(2){border-top:0}.lbt .lbsim{padding:12px 16px}.lbt .lbsim b{font-size:32px}}
@@ -607,7 +612,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-22.11-prova';
+const APPV='2026-12-22.12-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -1932,22 +1937,28 @@ function openQuestions(fid,k){const f=fileById(fid),c=f?chapters(f).find(x=>x.k=
    sono le domande per capitolo (S.core.questions, con risposta): tornano nei ripassi brevi del piano.
    Si scrivono a mano o si fanno con l'assistente dello studente (ChatGPT, Claude, Gemini…): «Copia per l'assistente» prepara la richiesta
    col testo del capitolo, l'app non manda niente a nessuno; «Importa carte» legge la risposta (D: … / R: …). */
-const fcOpen=new Set(),fcShut=new Set();
+const fcOpen=new Set(),fcShut=new Set(),fcSel=new Map();let fcEx=null; /* esame mostrato e capitolo scelto di ogni esame ('' = nessuno) */
 const fcExams=()=>examsSorted().filter(e=>e.date>=today()&&filesOf(e.id).length);
+const nCarte=n=>`${n} ${n===1?'carta':'carte'}`;
 function vFlash(){const ex=fcExams();
  if(!ex.length)return `<div class="pan empty"><h2>Flashcard</h2><p class="mut">Aggiungi un esame con i suoi materiali in <a href="#piano">Piano</a>: qui potrai creare le flashcard di ogni capitolo e ripassarle.</p></div>`;
- const ri=readInfo(),live=(S.core.questions||[]).filter(q=>ex.some(e=>e.id===fileById(q.fileId)?.examId)),due=live.filter(cardDue);
- return `<section class="hero"><div class="hl1"><p class="hdate">Flashcard</p>
- <div class="row" style="align-items:flex-end;gap:14px;margin:8px 0 6px"><span class="fcbig">${due.length}</span><div><h2>${due.length===1?'carta da ripassare oggi':'carte da ripassare oggi'}</h2><p class="hsub">${live.length} ${live.length===1?'carta':'carte'} in tutto${live.length?' · prima le nuove e quelle sbagliate':''}</p></div></div>
- <div class="row" style="margin-top:14px;gap:8px">${due.length?`<button type="button" class="hl" data-fst="">Esercitati ora</button>`:''}<button type="button" class="${due.length?'ghost':'hl'}" data-fimp="">Importa carte</button>${live.length&&!due.length?'<span class="hsub">Per oggi hai finito: le carte tornano quando serve.</span>':''}</div></div></section>
- <p class="sm mut" style="margin:14px 2px">Ogni capitolo ha le sue flashcard: tornano anche nei <b>ripassi brevi</b> del piano. Scrivile con <b>+ Carta</b> oppure ${IA_OK()?`crea quelle di un capitolo con <b>Crea con l'IA</b>: le prepara l'IA di Apple su questo ${DEVN}, senza internet, e tu scegli quali tenere. Da «Carte» puoi anche usare il tuo assistente (ChatGPT, Claude, Gemini…).`:`fatti aiutare dal tuo assistente (ChatGPT, Claude, Gemini…): <b>Copia per l'assistente</b> prepara la richiesta con il testo del capitolo, tu la incolli e poi importi qui le carte. In Tempo non manda niente a nessuno.`}</p>
- <div class="stack">${ex.map(e=>{const fs=filesOf(e.id),eq=live.filter(q=>fileById(q.fileId)?.examId===e.id),ed=eq.filter(cardDue).length;
-  return `<article class="pan"><div class="exhead">${exDot(e)}<h3 style="margin:0">${esc(e.name)}</h3><span class="sp"></span><span class="sm mut">${ed?`${ed} da ripassare · `:''}${eq.length} ${eq.length===1?'carta':'carte'}</span>${eq.length?`<button type="button" class="sm" data-fst="${esc(e.id)}">Esercitati</button>`:''}</div>
-  ${fs.map(f=>{const cs=chapters(f),fq=eq.filter(q=>q.fileId===f.id),op=fcOpen.has(f.id)||(fs.length===1&&!fcShut.has(f.id));
-   return `<details data-fco="${esc(f.id)}" ${op?'open':''} style="margin-top:10px"><summary><b>${esc(f.name)}</b> <span class="sm mut">· ${fq.length} ${fq.length===1?'carta':'carte'} · ${cs.length} ${cs.length===1?'capitolo':'capitoli'}</span></summary>
-   ${cs.map(c=>{const cq=fq.filter(q=>q.ck===c.k),cd=cq.filter(cardDue).length,r=readOn(ri[f.id],c.b);
-    return `<div class="fcr"><span class="fct" title="${esc(c.t)}">${esc(c.t)}</span><span class="sm mut">p. ${c.a}–${c.b}</span>
-    <div class="chb"><span class="sm mut">${cq.length?`${cq.length} ${cq.length===1?'carta':'carte'}${cd?` · ${cd} da ripassare`:''}`:r===null?'da leggere':'nessuna carta'}</span><span class="sp"></span>${IA_OK()?`<button type="button" class="ghost sm" data-fia="${esc(f.id)}|${esc(c.k)}">Crea con l'IA</button>`:`<button type="button" class="ghost sm" data-fai="${esc(f.id)}|${esc(c.k)}">Copia per l'assistente</button>`}<button type="button" class="ghost sm" data-qs="${esc(f.id)}|${esc(c.k)}">${cq.length?'Carte':'+ Carta'}</button>${cq.length?`<button type="button" class="sm" data-fstc="${esc(c.k)}">Esercitati</button>`:''}</div></div>`}).join('')}</details>`}).join('')}</article>`}).join('')}</div>`}
+ const ri=readInfo(),live=(S.core.questions||[]).filter(q=>ex.some(e=>e.id===fileById(q.fileId)?.examId)),due=live.filter(cardDue),exOf=q=>fileById(q.fileId)?.examId;
+ const e=ex.find(x=>x.id===fcEx)||ex.find(x=>due.some(q=>exOf(q)===x.id))||ex[0];fcEx=e.id;
+ const fs=filesOf(e.id),eq=live.filter(q=>exOf(q)===e.id),ed=eq.filter(cardDue).length,all=fs.flatMap(f=>chapters(f).map(c=>({f,c,q:eq.filter(q=>q.ck===c.k)})));
+ /* capitolo proposto: con carte da ripassare, poi il primo già letto senza carte, poi il primo senza carte */
+ let sel=fcSel.get(e.id);if(sel==null||sel&&!all.some(x=>x.c.k===sel)){sel=(all.find(x=>x.q.some(cardDue))||all.find(x=>!x.q.length&&readOn(ri[x.f.id],x.c.b)!==null)||all.find(x=>!x.q.length)||all[0])?.c.k||'';fcSel.set(e.id,sel)}
+ const bar=({f,c,q})=>{const cd=q.filter(cardDue).length,id=`${esc(f.id)}|${esc(c.k)}`,nu=q.length?'ghost ':'';
+  return `<div class="fcbar"><div class="fcbt"><b>${esc(c.t)}</b><span class="sm mut">${/^Pagine /.test(c.t)?'':`pagine ${c.a}–${c.b} · `}${q.length?nCarte(q.length)+(cd?` · ${cd} da ripassare`:''):'nessuna carta'}${readOn(ri[f.id],c.b)===null?' · non ancora letto':''}</span></div>
+  <div class="row" style="gap:8px">${q.length?`<button type="button" class="hl sm" data-fstc="${esc(c.k)}">Esercitati</button>`:''}${IA_OK()?`<button type="button" class="${nu}sm" data-fia="${id}">Crea con l'IA</button>`:`<button type="button" class="${nu}sm" data-fai="${id}">Copia per l'assistente</button>`}<button type="button" class="ghost sm" data-qs="${id}">${q.length?'Vedi le carte':'Scrivi una carta'}</button></div></div>`};
+ return `<section class="hero fch"><div class="row" style="gap:16px;flex-wrap:nowrap">${live.length?`<span class="fcbig">${due.length}</span>`:''}<div><h2>${live.length?(due.length===1?'carta da ripassare oggi':'carte da ripassare oggi'):'Crea le tue prime flashcard'}</h2><p class="hsub">${live.length?`${nCarte(live.length)} in tutto · ${due.length?'prima le nuove e quelle sbagliate':'per oggi hai finito'}`:'Scegli un capitolo qui sotto: le carte tornano anche nei ripassi brevi'}</p></div></div>
+ <div class="row" style="gap:8px">${due.length?`<button type="button" class="hl" data-fst="">Esercitati ora</button>`:''}<button type="button" class="${due.length?'ghost':'hl'}" data-fimp="">Importa carte</button></div></section>
+ <article class="pan" style="margin-top:16px"><div class="fctop">${ex.length>1?`<div class="fcex" role="group" aria-label="Esame">${ex.map(x=>{const n=due.filter(q=>exOf(q)===x.id).length;return `<button type="button" class="ghost sm" data-fcex="${esc(x.id)}" aria-pressed="${x===e}"><i style="background:${esc(x.color)}"></i>${esc(x.name)}${n?` <span class="mut" title="da ripassare">${n}</span>`:''}</button>`}).join('')}</div>`:`<h3 style="margin:0">${esc(e.name)}</h3>`}
+ <div class="row" style="gap:12px;margin-left:auto"><span class="sm mut">${nCarte(eq.length)}${ed?` · ${ed} da ripassare`:''}</span>${eq.length?`<button type="button" class="ghost sm" data-fst="${esc(e.id)}">Esercitati su tutto</button>`:''}</div></div>
+ ${fs.map(f=>{const cs=all.filter(x=>x.f===f),pg=cs.every(x=>/^Pagine /.test(x.c.t)),op=!fcShut.has(f.id)&&(fcOpen.has(f.id)||all.length<=40||cs.some(x=>x.c.k===sel)),n=cs.reduce((a,x)=>a+x.q.length,0);
+  return `<details class="fcf" data-fco="${esc(f.id)}" ${op?'open':''}><summary><b>${esc(f.name)}</b> <span class="sm mut">· ${cs.length} ${pg?(cs.length===1?'gruppo di pagine':'gruppi di pagine'):(cs.length===1?'capitolo':'capitoli')}${n?` · ${nCarte(n)}`:''}</span></summary>
+  <div class="fcg ${pg?'pg':''}">${cs.map(x=>{const{c,q}=x,cd=q.filter(cardDue).length,on=c.k===sel;
+   return `<button type="button" class="fct2${q.length?' has':''}" data-fcs="${esc(c.k)}" aria-expanded="${on}" title="${esc(c.t)}"><b>${pg?`${c.a}–${c.b}`:esc(c.t)}</b><span>${pg?'':`p. ${c.a}–${c.b} · `}${cd?`<em>${cd} oggi</em>`:q.length?nCarte(q.length):'vuoto'}</span></button>${on?bar(x):''}`}).join('')}</div></details>`}).join('')}</article>
+ <details class="fcinfo sm mut"><summary>Come funzionano le flashcard</summary><p>Ogni capitolo ha le sue carte, che tornano anche nei <b>ripassi brevi</b> del piano. Puoi scriverle tu oppure ${IA_OK()?`premere <b>Crea con l'IA</b>: le prepara l'IA di Apple su questo ${DEVN}, senza internet, e tu scegli quali tenere. Da «Vedi le carte» o «Scrivi una carta» puoi anche usare il tuo assistente (ChatGPT, Claude, Gemini…).`:`farti aiutare dal tuo assistente (ChatGPT, Claude, Gemini…): <b>Copia per l'assistente</b> prepara la richiesta con il testo del capitolo, tu la incolli e poi importi qui le carte. In Tempo non manda niente a nessuno.`}</p></details>`}
 
 /* testo delle pagine di un capitolo, dal PDF salvato sul dispositivo ('' se non c'è o è una scansione) */
 async function chText(f,c){try{if(!f?.local)return'';const b=await pdfGet(f.id);if(!b)return'';const lib=await loadPdf();
@@ -2607,6 +2618,8 @@ function bind(k){
   v.querySelectorAll('[data-qs]').forEach(b=>b.onclick=()=>{const[fid,k]=b.dataset.qs.split('|');openQuestions(fid,k)});
   v.querySelectorAll('[data-fai]').forEach(b=>b.onclick=()=>{const[fid,k]=b.dataset.fai.split('|');openCopyAI(fid,k)});
   v.querySelectorAll('[data-fia]').forEach(b=>b.onclick=()=>{const[fid,k]=b.dataset.fia.split('|');openMakeAI(fid,k)});
+  v.querySelectorAll('[data-fcex]').forEach(b=>b.onclick=()=>{fcEx=b.dataset.fcex;render();[...document.querySelectorAll('[data-fcex]')].find(x=>x.dataset.fcex===fcEx)?.focus({preventScroll:true})});
+  v.querySelectorAll('[data-fcs]').forEach(b=>b.onclick=()=>{const k=b.dataset.fcs,y=scrollY;fcSel.set(fcEx,fcSel.get(fcEx)===k?'':k);render();scrollTo(0,y);[...document.querySelectorAll('[data-fcs]')].find(x=>x.dataset.fcs===k)?.focus({preventScroll:true})});
   v.querySelectorAll('[data-fimp]').forEach(b=>b.onclick=()=>openImport());
   v.querySelectorAll('[data-fco]').forEach(d=>d.ontoggle=()=>{const id=d.dataset.fco;if(d.open){fcOpen.add(id);fcShut.delete(id)}else{fcOpen.delete(id);fcShut.add(id)}});
   v.querySelectorAll('[data-fst]').forEach(b=>b.onclick=()=>{const eid=b.dataset.fst,ex=fcExams().map(e=>e.id);
