@@ -292,6 +292,7 @@ input[type=range]:focus-visible{outline:none}input[type=range]:focus-visible::-w
 @media(max-width:900px){.ogc{display:contents}.ogc>*{grid-column:1/-1}.ogc>.streak{order:9}}
 #cum{position:relative;margin-top:12px;cursor:crosshair;touch-action:pan-y;border-radius:8px;user-select:none;-webkit-user-select:none}#cum:focus{outline:none}#cum:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
 .cumt{position:absolute;top:8px;z-index:1;pointer-events:none;display:grid;gap:4px;min-width:148px;padding:12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:13px;color:var(--mut)}.cumt[hidden]{display:none}.cumt b{font-weight:500;color:var(--ink);font-size:14px}.cumt b::first-letter{text-transform:uppercase}.cumt>span{display:flex;justify-content:space-between;gap:16px;white-space:nowrap}.cumt em{font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums}.cumt small{color:var(--mut);font-size:12px}.cumt .no{color:var(--red)}.cumt .part{color:var(--orange)}.cumt .ok{color:var(--ok)}.cumt .cume{color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.hrow.wkr{grid-template-columns:132px 1fr 92px}.hrow.wkr{margin:14px 0}.wkr:not(.wkcur)>span:first-child{color:var(--mut)}.wkr:not(.wkcur) .bar i{opacity:.55}.wkcur>span{font-weight:500}@media(max-width:480px){.hrow.wkr{grid-template-columns:max-content 1fr 80px}.hrow.wkr>span:first-child{min-width:122px;white-space:nowrap}}
 .chg{margin-top:12px;font-size:13px;color:var(--mut)}.chgr{margin-top:12px}.chgr b{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--ink2)}.chgr .dot{width:8px;height:8px;margin:0}.chg .why{background:none;padding:0;margin:4px 0 0 16px;font-size:13px;color:var(--mut)}
 button.prg{position:relative;display:grid;gap:8px;width:calc(100% + 24px);min-height:0;margin:0 -12px;padding:12px;border:0;border-radius:12px;background:transparent;color:inherit;font-weight:400;text-align:left;justify-items:stretch;white-space:normal}
 /* la riga divisoria sfuma accanto all'esame sotto il cursore, così lo sfondo arrotondato resta pulito */
@@ -626,7 +627,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-22.19-prova';
+const APPV='2026-12-22.20-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -2267,8 +2268,10 @@ function vAnd(){
  const s=stats(),t=today(),up=upcoming().filter(e=>filesOf(e.id).length);
  if(!up.length&&!s.sessions)return `<div class="pan empty"><h2>Ancora nessun dato</h2><p class="mut">Aggiungi esami e materiali in Piano e registra le sessioni: qui vedrai l'andamento.</p></div>`;
  const pct=s.total?Math.round(s.done/s.total*100):0;
- const wk=[];for(let i=7;i>=0;i--){const ws=addD(t,-wdi(t)-7*i);let h=0,a=0;for(let j=0;j<7;j++){const d=addD(ws,j);h+=(s.byDay[d]?.min||0);if(d<=t)a+=availMin(d)}wk.push({ws,h,a})}
- const mx=Math.max(60,...wk.map(w=>Math.max(w.h,w.a)));
+ /* solo le ore studiate, dalla prima settimana con una sessione (al massimo 8): le ore disponibili non hanno un limite e schiacciavano le barre */
+ let wk=[];for(let i=7;i>=0;i--){const ws=addD(t,-wdi(t)-7*i);let h=0;for(let j=0;j<7;j++)h+=(s.byDay[addD(ws,j)]?.min||0);wk.push({ws,h,now:!i})}
+ const w0=wk.findIndex(w=>w.h);wk=w0<0?[]:wk.slice(w0);const mx=Math.max(1,...wk.map(w=>w.h));
+ const wkL=w=>{const e=addD(w.ws,6),m={day:'numeric',month:'short'};return w.now?'Questa settimana':w.ws.slice(0,7)===e.slice(0,7)?`${+w.ws.slice(8)}–${fmtD(e,m)}`:`${fmtD(w.ws,m)} – ${fmtD(e,m)}`};
  return `<h1 style="margin-bottom:8px"><span class="mark">${pct}%</span> del programma</h1><p class="mut" style="margin-bottom:18px">${s.done} pagine su ${s.total} per gli esami in arrivo · ${s.delta>=0?`in anticipo di ${s.delta}`:`indietro di ${-s.delta}`} pagine sul calendario</p>
  <div class="kpis" style="margin-bottom:18px">
  <div class="kpi"><span>Ore studiate</span><b>${r1(s.totMin/60)}</b><span>${s.sessions} sessioni</span></div>
@@ -2284,7 +2287,7 @@ function vAnd(){
  <section class="pan c4"><h3>Per esame</h3>${up.map(e=>{const es=examStats(e,s);const ok=es.delta>=0;return `<div style="margin:14px 0"><div class="row sm">${exDot(e)}<b>${esc(e.name)}</b><span class="sp"></span><span class="mut">${tra(es.days)}</span></div>
   <div class="bar" style="margin:6px 0"><i style="width:${es.tot?es.done/es.tot*100:0}%;background:${esc(e.color)}"></i></div>
   <p class="sm mut">${es.done}/${es.tot} pag. · servono ${es.need??'—'} pag./giorno · tuo ritmo ${r1(es.pace)} · <span class="${ok?'up':'dn'}">${ok?'+':''}${es.delta}</span></p></div>`}).join('')}</section>
- <section class="pan c6"><h3>Ore per settimana</h3><p class="sm mut">Barra: ore studiate · tacca: ore che avevi disponibili</p>${wk.map(w=>`<div class="hrow"><span>${esc(fmtD(w.ws,{day:'numeric',month:'short'}))}</span><div class="bar"><i style="width:${w.h/mx*100}%"></i><i class="pl" style="width:${w.a/mx*100}%"></i></div><span class="v">${r1(w.h/60)} h</span></div>`).join('')}</section>
+ <section class="pan c6"><h3>Ore studiate ogni settimana</h3>${wk.length?wk.map(w=>`<div class="hrow wkr ${w.now?'wkcur':''}"><span>${esc(wkL(w))}</span><div class="bar"><i style="width:${w.h/mx*100}%"></i></div><span class="v">${w.h?fmtMin(w.h):'niente'}</span></div>`).join(''):'<p class="mut">Registra una sessione per vedere quanto studi ogni settimana.</p>'}</section>
  <section class="pan c6"><h3>Quando rendi di più</h3>${s.sessions?`<div class="scroll"><table class="t"><thead><tr><th>Fascia</th><th>Sessioni</th><th>Pag./ora</th><th>Concentr.</th><th>Compr.</th></tr></thead><tbody>${s.slotStats.map(x=>`<tr><td>${x.k}</td><td>${x.n}</td><td>${x.pph?r1(x.pph):'—'}</td><td>${x.focus?r1(x.focus):'—'}</td><td>${x.comp?r1(x.comp):'—'}</td></tr>`).join('')}</tbody></table></div><p class="sm mut" style="margin-top:10px">Concentrazione e comprensione sono medie dei voti 1–5 di ogni sessione.</p>`:'<p class="mut">Registra qualche sessione per vedere in che fascia oraria studi meglio.</p>'}</section>
  <section class="pan c12"><div class="row"><h3 style="margin:0">Traguardi</h3><span class="sp"></span><span class="sm mut">${BADGES(s).filter(b=>b.ok).length} di ${BADGES(s).length} sbloccati</span></div>
  <div class="badges" style="margin-top:12px">${BADGES(s).map(b=>`<div class="bdg ${b.ok?'':'off'}"><span class="md2">${b.ok?'✓':Math.round(Math.min(99,b.v/b.g*100))+'%'}</span>${esc(b.n)}<small>${b.ok?'sbloccato':`${Math.floor(b.v)} / ${b.g}`}</small></div>`).join('')}</div></section>
