@@ -317,7 +317,7 @@ button.fct2{display:grid;gap:2px;justify-items:start;align-content:center;text-a
 .lbrs>.lbr:first-child{border-top:0}.lbhow{display:grid;gap:12px;margin:0 0 16px;font-size:14px;line-height:1.45}.lbhow dt{font-weight:500}.lbhow dd{margin:0;color:var(--mut)}
 @media(max-width:900px){.lbl{order:-1}}
 .lbsk{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:0 12px}.lbsk.one{grid-template-columns:1fr}
-.lbsk select,#lbf select,.lbt select,.lbset select{-webkit-appearance:none;appearance:none;height:44px;padding-right:32px;text-overflow:ellipsis;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23999' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center}.lbsk input{height:44px}#lbf .fg{align-items:end}#lbf input,#lbf select{width:100%;height:46px;box-sizing:border-box}
+.lbsk select,#lbf select,.lbt select,.lbset select{-webkit-appearance:none;appearance:none;height:44px;padding-right:32px;text-overflow:ellipsis;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23999' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center}.lbsk input{height:44px}#lbf .fg{align-items:end}#lbf .lbns{font-weight:500;font-size:13px;color:var(--ink2);margin-bottom:4px}#lbf div.f{margin-bottom:12px}.lbns{display:flex;justify-content:space-between;align-items:center;gap:8px}.lbns label{display:flex;align-items:center;gap:6px;margin:0;cursor:pointer}#lbf .lbns input{width:16px;height:16px;min-height:0;margin:0;accent-color:var(--brand)}#lbf input:disabled{opacity:.5}#lbf input,#lbf select{width:100%;height:46px;box-sizing:border-box}
 @media(max-width:520px){.lbr{grid-template-columns:minmax(0,1fr) auto auto;gap:2px 8px}.lbn{grid-row:1/3}.lbc{grid-column:2;grid-row:2;font-size:13px;color:var(--mut)}.lbv{grid-column:2;grid-row:1}.lbc:not(:has(+.lbv)){grid-row:1/3}.lbr>button{grid-column:3;grid-row:1/3}.lbr.late>button{grid-column:1/-1;grid-row:3;justify-self:start;margin-top:8px}}
 .mats{margin-top:12px}.kv{margin:10px 0 0;display:grid}.kv>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.kv>div:first-child{border-top:0}.kv dt{color:var(--mut)}.kv dd{margin:0;text-align:right;font-weight:500}
 .setsec{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.setsec h4{margin:0 0 8px;font-size:15px}.setsec .fg{margin-bottom:6px}.setsec .fg.sg2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:520px){.setsec .fg.sg2{grid-template-columns:minmax(0,1fr)}}.mh{display:flex;align-items:center;gap:8px;margin:14px 0 2px}.mh .lab{font-size:12.5px;font-weight:600;color:var(--mut)}
@@ -631,7 +631,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-23.2-prova';
+const APPV='2026-12-23.3-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -2810,21 +2810,24 @@ function openLb(key){if(abbAsk())return;
  const L=LB(),r=key.startsWith('e:')?null:L.rows.find(x=>x.id===key),e=examById(key.startsWith('e:')?key.slice(2):r?.examId);if(key&&!r&&!e)return;
  const t=today(),d0=r?.v!=null?r.date:e?(e.date>t?t:e.date):r?.date||'',link=e&&r?.v==null,y0=r?r.y:[...L.rows].reverse().find(x=>x.y)?.y; /* un esame nuovo parte dall'anno dell'ultimo aggiunto */
  $('#dlg').innerHTML=`<h2>${key?esc(r?.v!=null?r.name:e?.name||r.name):'Aggiungi un esame'}</h2><form id="lbf">${link?'':`<label class="f"><span>Materia</span><input name="name" required maxlength="80" value="${esc(r?.name||'')}" placeholder="es. Istologia"></label>`}
- <div class="fg"><label class="f"><span>CFU</span><input name="cfu" type="number" min="1" max="60" step="1" inputmode="numeric" required value="${r?.cfu||''}" placeholder="es. 9"></label>
+ <div class="fg"><div class="f"><span class="lbns"><label for="lbcfu">CFU</label><label><input type="checkbox" name="nocfu" ${r&&!r.cfu?'checked':''}>Non so</label></span><input id="lbcfu" name="cfu" type="number" min="1" max="60" step="1" inputmode="numeric" required value="${r?.cfu||''}" placeholder="es. 9"></div>
  <label class="f"><span>Voto</span><select name="v"><option value="">Non ancora dato</option>${['L',...Array.from({length:13},(_,i)=>30-i),'I'].map(x=>`<option value="${x}" ${r?.v===x?'selected':''}>${x==='I'?'Idoneità (senza voto)':lbV(x)}</option>`).join('')}</select></label></div>
  <div class="fg"><label class="f"><span>Anno di corso</span><select name="y"><option value="">Non indicato</option>${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${n===y0?'selected':''}>${lbY(n)}</option>`).join('')}</select></label>
  <label class="f"><span>Data dell'esame <small class="mut">(facoltativa)</small></span><input name="date" type="date" value="${esc(d0||'')}"></label></div>
  ${link?`<p class="sm mut">Finché non metti il voto vale la data di Piano: ${esc(fmtD(e.date,{day:'numeric',month:'long',year:'numeric'}))}.</p>`:''}
  <div class="row" style="margin-top:14px"><button type="submit" class="pri">Salva</button><button type="button" class="ghost" data-lbx>Annulla</button>${r?`<span class="sp"></span><button type="button" class="ghost" data-lbdel>${e&&r.v!=null?'Togli il voto':'Togli dal libretto'}</button>`:''}</div></form>`;
- $('#ov').classList.add('on');const f=$('#lbf');(f.elements.name&&!key?f.elements.name:f.elements[r?.cfu?'v':'cfu']).focus();
+ $('#ov').classList.add('on');const f=$('#lbf');
+ /* CFU «Non so»: si salva 0, che ovunque vuol dire «da scrivere» (vale per il conteggio degli esami, non per CFU e media ponderata) */
+ const nc=f.elements.nocfu,cf=f.elements.cfu,ncUpd=()=>{cf.disabled=nc.checked;cf.placeholder=nc.checked?'da scrivere':'es. 9'};nc.onchange=()=>{ncUpd();if(!nc.checked)cf.focus()};ncUpd();
+ (f.elements.name&&!key?f.elements.name:r?f.elements.v:cf).focus();
  $('#dlg [data-lbx]').onclick=closeDlg;
  const put=fn=>{const l=S.core.libretto=lbFix(S.core.libretto);fn(l);save('core');render()};
  const del=$('#dlg [data-lbdel]');if(del)del.onclick=()=>{closeDlg();withUndo(e&&r.v!=null?`${r.name}: voto tolto`:`${r.name} tolto dal libretto`,()=>put(l=>{if(e&&r.v!=null){const x=l.rows.find(y=>y.id===r.id);x.v=null;x.date=null}else l.rows=l.rows.filter(y=>y.id!==r.id)}))};
  f.onsubmit=ev=>{ev.preventDefault();const g=f.elements,v0=g.v.value,v=v0===''?null:v0==='L'||v0==='I'?v0:+v0,date=g.date.value||null;
   if(v!=null&&date&&date>t){toast('Un esame con il voto non può avere una data futura');g.date.focus();return}
-  const n={name:(g.name?.value.trim()||e?.name||r?.name||'').slice(0,80),cfu:+g.cfu.value,v,date,y:+g.y.value||null};if(!n.name)return;closeDlg();if(v!=null)lbOpen[n.y||0]=true;
+  const n={name:(g.name?.value.trim()||e?.name||r?.name||'').slice(0,80),cfu:g.nocfu.checked?0:+g.cfu.value,v,date,y:+g.y.value||null};if(!n.name)return;closeDlg();if(v!=null)lbOpen[n.y||0]=true;
   put(l=>{const x=r&&l.rows.find(y=>y.id===r.id);if(x)Object.assign(x,n);else l.rows.push({id:uid(),examId:e?.id||null,...n})});
-  toast(v==null?`${n.name}: ${n.cfu} CFU`:`${n.name} nel libretto. Media ponderata ${lbN(lbStats(LB().rows,LB().lode).pond)}`)}}
+  toast(!n.cfu?`${n.name} nel libretto: scrivi i CFU quando li sai`:v==null?`${n.name}: ${n.cfu} CFU`:`${n.name} nel libretto. Media ponderata ${lbN(lbStats(LB().rows,LB().lode).pond)}`)}}
 function bindLib(v){const set=(k,x)=>{S.core.libretto={...lbFix(S.core.libretto),[k]:x};save('core');render()};
  v.querySelector('[data-lbtot]').onchange=e=>{if(e.target.value!=='x')return set('tot',+e.target.value);
   const l=e.target.closest('label');l.innerHTML='<span>CFU del tuo corso</span><input type="number" min="1" max="600" inputmode="numeric" placeholder="es. 240" aria-label="CFU del tuo corso">';const i=l.querySelector('input');i.focus();i.onchange=()=>set('tot',clamp(Math.round(+i.value)||180,1,600))};
