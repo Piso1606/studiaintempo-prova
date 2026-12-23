@@ -293,6 +293,7 @@ input[type=range]:focus-visible{outline:none}input[type=range]:focus-visible::-w
 #st{position:relative;display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;color:var(--ink2);transition:background .15s var(--ease),color .15s var(--ease)}#st:hover,#st.on{background:var(--soft);color:var(--ink)}#st.on{box-shadow:inset 0 0 0 1px var(--line)}#st.due::after{content:'';position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--hl);box-shadow:0 0 0 2px var(--bg)}
 .imp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.imp .stack{min-width:0}.imp .pan h3{margin:0 0 4px}.imph{display:flex;align-items:center;gap:12px;margin-bottom:18px}.imph h1{margin:0}@media(max-width:900px){.imp{grid-template-columns:minmax(0,1fr)}}
 .thms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 4px}.thms button{flex-direction:column;gap:8px;min-height:0;padding:12px 4px;border-radius:12px;background:transparent;border:1px solid transparent;color:var(--mut);font-size:13px;font-weight:400}.thms button:hover{background:var(--soft)}.thms button i{width:28px;height:28px;border-radius:50%}.thms button.on{background:var(--soft);border-color:var(--line);color:var(--ink);font-weight:500}
+.wck{display:flex;align-items:center;gap:10px;margin-top:16px;cursor:pointer}.wck input{width:18px;height:18px;min-height:0;margin:0;flex:none;accent-color:#d0342c}button.danger{background:#d0342c;border-color:#d0342c;color:#fff}button.danger:disabled{opacity:.4;cursor:default}
 .setl{display:flex;align-items:center;gap:12px;width:calc(100% + 24px);min-height:52px;margin:0 -12px;padding:10px 12px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:400;text-align:left;text-decoration:none}.setl:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}.setl>span{flex:1;min-width:0}.setl small{display:block;margin-top:2px;font-size:13px;color:var(--mut)}.setl svg{flex:none;color:var(--mut)}
 #hf .fg{align-items:end}#hf input,#hf select{width:100%;height:46px;box-sizing:border-box}#hf select{appearance:none;-webkit-appearance:none;padding-right:34px;text-overflow:ellipsis;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b8b91' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/16px}@media(max-width:520px){#hf .fg{grid-template-columns:minmax(0,1fr)}}
 .bkst{margin:4px 0 14px;color:var(--mut);font-size:14px}.bkst.due{color:var(--orange)}
@@ -631,7 +632,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-23.3-prova';
+const APPV='2026-12-23.4-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -709,7 +710,8 @@ const DEF={
 };
 const S={core:structuredClone(DEF.core),plan:structuredClone(DEF.plan),logs:structuredClone(DEF.logs)};
 const LS='prova-quaderno-studio-v1';
-function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S))}catch{setSync('Spazio pieno: fai un backup')}}
+let WIPED=false; /* dopo «Azzera l'app» non si salva più niente fino alla riapertura */
+function lsSave(){if(WIPED)return;try{localStorage.setItem(LS,JSON.stringify(S))}catch{setSync('Spazio pieno: fai un backup')}}
 function lsLoad(){try{const v=JSON.parse(localStorage.getItem(LS));if(v)for(const k of ['core','plan','logs'])if(v[k])S[k]=Object.assign(structuredClone(DEF[k]),v[k])}catch{}}
 let undoLive=false;
 function save(k){abbGuard();lsSave();/* dopo un'altra modifica «Annulla» non è più sicuro: lo tolgo */if(undoLive){undoLive=false;const t=$('#toast');if(t.classList.contains('act')){clearTimeout(toast.t);t.classList.remove('on','act')}}}
@@ -1611,6 +1613,25 @@ function bkImpDlg(){
  $('#bkcp').onclick=async()=>{const txt=bkData();try{await navigator.clipboard.writeText(txt);toast('Backup copiato: incollalo dove vuoi')}catch{const t=$('#bkt');t.value=txt;t.select();toast(MOBILE?'Tieni premuto sul testo e scegli Copia':DEV==='mac'?'Copia il testo selezionato con ⌘C':'Copia il testo selezionato con Ctrl+C')}};
  $('#bkf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f&&!await tlImport(f))bkImport(await f.text())};
  $('#bki').onclick=()=>{const v=$('#bkt').value.trim();if(v)bkImport(v);else toast('Incolla prima il testo del backup')}}
+/* «Azzera l'app» (Impostazioni › I tuoi dati): cancella esami, sessioni, PDF, copie automatiche e impostazioni e riparte come al primo avvio.
+ Restano solo il codice del dispositivo e quello di accesso (senza, l'app resterebbe chiusa) e le scelte su dove si usa l'app. */
+const WKEEP=['prova-quaderno-dispositivo','prova-quaderno-accesso','prova-quaderno-usa-browser','prova-quaderno-avviso-trasloco'];
+async function wipeAll(){
+ if(globalThis.indexedDB){await idbDo('readwrite',st=>st.clear());await cpDo('readwrite',st=>st.clear())}
+ WIPED=true;Object.keys(localStorage).filter(k=>k.startsWith('prova-quaderno-')&&!WKEEP.includes(k)).forEach(k=>localStorage.removeItem(k));
+ try{await navigator.clearAppBadge?.()}catch{}
+ history.replaceState(null,'',location.pathname);location.reload()}
+function wipeDlg(){
+ $('#dlg').innerHTML=`<h2>Azzera l'app</h2><p>Cancello <b>tutto</b> da questo ${DEVN}: esami, piano, sessioni, flashcard, libretto, città, PDF, copie automatiche e impostazioni. L'app riparte come al primo avvio.</p>
+ <p><b>Non si può annullare.</b> Se pensi di poterne avere bisogno, scarica prima il backup (i PDF non ci sono dentro).</p>${ABB?.on?'<p class="sm mut">L\'abbonamento non cambia: per disdirlo usa Impostazioni › Abbonamento.</p>':''}
+ <button type="button" data-wbk>Scarica prima il backup</button>
+ <label class="wck"><input type="checkbox" data-wok><span>Ho capito: voglio cancellare tutto</span></label>
+ <div class="row" style="margin-top:14px"><button type="button" class="danger" data-wgo disabled>Azzera l'app</button><button type="button" class="ghost" data-wx>Annulla</button></div>`;
+ $('#ov').classList.add('on');const go=$('#dlg [data-wgo]'),ck=$('#dlg [data-wok]');
+ $('#dlg [data-wx]').onclick=closeDlg;$('#dlg [data-wbk]').onclick=bkDown;ck.onchange=()=>{go.disabled=!ck.checked};
+ go.onclick=async()=>{go.disabled=true;go.textContent='Cancello…';
+  try{await wipeAll()}catch(e){console.error(e);go.textContent='Azzera l\'app';go.disabled=false;toast('Non sono riuscito a cancellare tutto: chiudi l\'app, riaprila e riprova')}};
+ $('#dlg [data-wx]').focus()}
 function cpDlg(){
  $('#dlg').innerHTML=`<h2>Copie automatiche</h2>
  <p class="sm mut">Ogni giorno l'app salva da sola una copia dei tuoi dati su questo ${DEVN} (le ultime 7), più una prima di importare un backup. Non sostituiscono il backup: se perdi il ${DEVN}, si perdono anche loro.</p>
@@ -2114,7 +2135,7 @@ function vImp(){
  <section class="pan" id="imp-dati"><h3>I tuoi dati</h3><p class="bkst ${b.due?'due':''}">${b.t}${b.due?': è il momento di farne uno':''}</p>
  <button type="button" class="hl" data-bkdl>Scarica il backup</button>
  <p class="sm mut" style="margin:12px 0 8px">I dati stanno solo su questo ${DEVN}: il backup serve a non perderli. Contiene tutto tranne i PDF, che si ricaricano a parte.</p>
- ${row('data-bkimp','Importa un backup','Da un file o da un testo copiato')}${row('data-bkcp','Copie automatiche','Una al giorno, per tornare indietro se qualcosa va storto')}</section>
+ ${row('data-bkimp','Importa un backup','Da un file o da un testo copiato')}${row('data-bkcp','Copie automatiche','Una al giorno, per tornare indietro se qualcosa va storto')}${row('data-wipe',"Azzera l'app",'Cancella tutto e riparti da zero')}</section>
  ${abbBox()}
  <section class="pan" id="imp-aiuto"><h3>Aiuto</h3>${row('data-guide','Guida','Come funziona l\'app, in un minuto')}${row('data-gloss',"Le parole dell'app",'Cosa vogliono dire compito, sessione, ripasso')}
  <a class="setl" href="mailto:${ACC_MAIL}?subject=${encodeURIComponent('In Tempo, versione '+APPV)}"><span>Scrivi all'assistenza<small>${ACC_MAIL}</small></span>${CHEV}</a>
@@ -2124,7 +2145,7 @@ function vImp(){
 function bindImp(){const v=$('#view');
  v.querySelectorAll('[data-th]').forEach(x=>x.onclick=()=>{S.core.settings.theme=x.dataset.th;save('core');applyTheme();render();$(`#view [data-th="${x.dataset.th}"]`)?.focus({preventScroll:true})});
  const bdg=v.querySelector('[data-badge]');if(bdg)bdg.onclick=badgeToggle;
- v.querySelector('[data-bkdl]').onclick=bkDown;v.querySelector('[data-bkimp]').onclick=bkImpDlg;v.querySelector('[data-bkcp]').onclick=cpDlg;
+ v.querySelector('[data-bkdl]').onclick=bkDown;v.querySelector('[data-bkimp]').onclick=bkImpDlg;v.querySelector('[data-bkcp]').onclick=cpDlg;v.querySelector('[data-wipe]').onclick=wipeDlg;
  const hf=$('#hf'),st=S.core.settings;hf.onsubmit=e=>{e.preventDefault();document.activeElement?.blur()};
  hf.onchange=e=>{const n=e.target.name,fd=new FormData(hf);st.pph=Math.max(1,+fd.get('pph')||8);st.maxSubj=+fd.get('maxSubj')||0;st.revSpeed=+fd.get('revSpeed')||2;st.fastSpeed=+fd.get('fastSpeed')||0;const sv=+fd.get('srs');st.srsOn=sv>0;if(sv)st.srsMax=sv;changed();toast('Piano aggiornato');
   if(e.target.tagName==='SELECT')$(`#hf [name=${n}]`)?.focus({preventScroll:true})};
