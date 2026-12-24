@@ -298,7 +298,7 @@ input[type=range]:focus-visible{outline:none}input[type=range]:focus-visible::-w
 .ply{display:grid;gap:12px;margin:12px 0 0}.ply>div{display:grid;grid-template-columns:88px minmax(0,1fr) 72px 132px;gap:12px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}.ply .bar{height:12px}.ply .bar i{background:color-mix(in srgb,var(--ink) 28%,transparent)}.ply .best .bar i{background:var(--hl)}.ply b{font-weight:500;text-align:right}.ply small{font-size:13px;color:var(--mut)}
 @media(max-width:620px){.plg{grid-template-columns:minmax(0,1fr)}.plc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}.plc h3{display:block}.plc h3 span{display:block;margin-top:2px}.plc h3 span:empty{display:none}.plc b{grid-area:1/2;margin:0;font-size:24px;text-align:right}.plc b+p{grid-area:2/2;text-align:right}.plc .ps{grid-area:2/1;margin:0}.plc .ps+p{grid-area:3/1}.thp{grid-template-columns:auto minmax(0,1fr)!important}.thp>span:last-child{display:none}.ply>div{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.ply .bar{grid-column:1/-1;grid-row:2}.ply small{grid-column:1/-1}}
 .thms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 4px}.thms button{flex-direction:column;gap:8px;min-height:0;padding:12px 4px;border-radius:12px;background:transparent;border:1px solid transparent;color:var(--mut);font-size:13px;font-weight:400}.thms button:hover{background:var(--soft)}.thms button i{width:28px;height:28px;border-radius:50%}.thms button.on{background:var(--soft);border-color:var(--line);color:var(--ink);font-weight:500}
-.wck{display:flex;align-items:center;gap:10px;margin-top:16px;cursor:pointer}.wck input{width:18px;height:18px;min-height:0;margin:0;flex:none;accent-color:#d0342c}button.danger{background:#d0342c;border-color:#d0342c;color:#fff}button.danger:disabled{opacity:.4;cursor:default}
+.wck{display:flex;align-items:center;gap:10px;margin-top:16px;cursor:pointer}.wck input{width:18px;height:18px;min-height:0;margin:0;flex:none;accent-color:#d0342c}.wdv{margin-bottom:16px}.wck small{display:block;color:var(--mut);font-size:13px;margin-top:2px}button.danger{background:#d0342c;border-color:#d0342c;color:#fff}button.danger:disabled{opacity:.4;cursor:default}
 .setl{display:flex;align-items:center;gap:12px;width:calc(100% + 24px);min-height:52px;margin:0 -12px;padding:10px 12px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:400;text-align:left;text-decoration:none}.setl:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}.setl>span{flex:1;min-width:0}.setl small{display:block;margin-top:2px;font-size:13px;color:var(--mut)}.setl svg{flex:none;color:var(--mut)}
 .hf .fg{align-items:end}.hf input,.hf select{width:100%;height:46px;box-sizing:border-box}.hf select{appearance:none;-webkit-appearance:none;padding-right:34px;text-overflow:ellipsis;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b8b91' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/16px}@media(max-width:520px){.hf .fg{grid-template-columns:minmax(0,1fr)}}
 .bkst{margin:4px 0 14px;color:var(--mut);font-size:14px}.bkst.due{color:var(--orange)}
@@ -637,7 +637,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-24.2-prova';
+const APPV='2026-12-24.3-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -1612,7 +1612,7 @@ async function bkDown(){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.append(a);a.click();a.remove();done()}
 function bkImpDlg(){
  $('#dlg').innerHTML=`<h2>Importa un backup</h2>
- <p class="sm mut">Scegli un file di backup (o il file del trasloco). I dati attuali vengono sostituiti${NV?', <b>anche sugli altri dispositivi con iCloud acceso</b>':''}, ma prima l'app ne salva una copia automatica.</p>
+ <p class="sm mut">Scegli un file di backup (o il file del trasloco). I dati attuali vengono sostituiti${NV?', <b>anche sugli altri tuoi dispositivi</b>':''}, ma prima l'app ne salva una copia automatica.</p>
  <input type="file" id="bkf">
  <h3 style="margin-top:18px">Oppure come testo</h3>
  <textarea id="bkt" rows="3" placeholder="Incolla qui il testo del backup" style="width:100%;font:12px ui-monospace,monospace"></textarea>
@@ -1624,26 +1624,27 @@ function bkImpDlg(){
  $('#bki').onclick=()=>{const v=$('#bkt').value.trim();if(v)bkImport(v);else toast('Incolla prima il testo del backup')}}
 /* «Azzera l'app» (Impostazioni › I tuoi dati): cancella esami, sessioni, PDF, copie automatiche e impostazioni e riparte come al primo avvio.
  Restano solo il codice del dispositivo e quello di accesso (senza, l'app resterebbe chiusa) e le scelte su dove si usa l'app. */
-const WKEEP=['prova-quaderno-dispositivo','prova-quaderno-accesso','prova-quaderno-usa-browser','prova-quaderno-avviso-trasloco','prova-quaderno-nuvola-dispositivo'];
-async function wipeAll(){
+const WKEEP=['prova-quaderno-dispositivo','prova-quaderno-accesso','prova-quaderno-usa-browser','prova-quaderno-avviso-trasloco','prova-quaderno-nuvola-dispositivo','prova-quaderno-nuvola-spenta'];
+async function wipeAll(ovunque=false){const was=!!NV,keep=was&&ovunque?await nvWipe():null;
  if(globalThis.indexedDB){await idbDo('readwrite',st=>st.clear());await cpDo('readwrite',st=>st.clear())}
  WIPED=true;NV=null;Object.keys(localStorage).filter(k=>k.startsWith('prova-quaderno-')&&!WKEEP.includes(k)).forEach(k=>localStorage.removeItem(k));
+ if(keep)localStorage.setItem(NVK,keep);else if(was)localStorage.setItem(NVX,'1');
  try{await navigator.clearAppBadge?.()}catch{}
  history.replaceState(null,'',location.pathname);location.reload()}
 function wipeDlg(){
- $('#dlg').innerHTML=`<h2>Azzera l'app</h2><p>Cancello <b>tutto</b> da questo ${DEVN}: esami, piano, sessioni, flashcard, libretto, città, PDF, copie automatiche e impostazioni. L'app riparte come al primo avvio.</p>
- <p><b>Non si può annullare.</b> Se pensi di poterne avere bisogno, scarica prima il backup (i PDF non ci sono dentro).</p>${ABB?.on?'<p class="sm mut">L\'abbonamento non cambia: per disdirlo usa Impostazioni › Piano e abbonamento.</p>':''}${NV?`<p class="sm mut">iCloud si spegne su questo ${DEVN}. I dati in iCloud e sugli altri dispositivi restano.</p>`:''}
+ $('#dlg').innerHTML=`<h2>Azzera l'app</h2><p>Cancello <b>tutto</b>${NV?'':` da questo ${DEVN}`}: esami, piano, sessioni, flashcard, libretto, città, PDF, copie automatiche e impostazioni. L'app riparte come al primo avvio.</p>
+ <p><b>Non si può annullare.</b> Se pensi di poterne avere bisogno, scarica prima il backup (i PDF non ci sono dentro).</p>${ABB?.on?'<p class="sm mut">L\'abbonamento non cambia: per disdirlo usa Impostazioni › Piano e abbonamento.</p>':''}${NV?`<div class="wdv" role="radiogroup" aria-label="Da dove cancellare"><label class="wck"><input type="radio" name="wdove" value="qui" checked><span>Solo da questo ${DEVN}<small>I dati restano in iCloud e sugli altri dispositivi. Questo ${DEVN} si scollega</small></span></label><label class="wck"><input type="radio" name="wdove" value="tutti"><span>Da tutti i miei dispositivi<small>Anche da iCloud. Sugli altri resta una copia automatica</small></span></label></div>`:''}
  <button type="button" data-wbk>Scarica prima il backup</button>
  <label class="wck"><input type="checkbox" data-wok><span>Ho capito: voglio cancellare tutto</span></label>
  <div class="row" style="margin-top:14px"><button type="button" class="danger" data-wgo disabled>Azzera l'app</button><button type="button" class="ghost" data-wx>Annulla</button></div>`;
  $('#ov').classList.add('on');const go=$('#dlg [data-wgo]'),ck=$('#dlg [data-wok]');
  $('#dlg [data-wx]').onclick=closeDlg;$('#dlg [data-wbk]').onclick=bkDown;ck.onchange=()=>{go.disabled=!ck.checked};
  go.onclick=async()=>{go.disabled=true;go.textContent='Cancello…';
-  try{await wipeAll()}catch(e){console.error(e);go.textContent='Azzera l\'app';go.disabled=false;toast('Non sono riuscito a cancellare tutto: chiudi l\'app, riaprila e riprova')}};
+  try{await wipeAll($('#dlg [name=wdove]:checked')?.value==='tutti')}catch(e){console.error(e);go.textContent='Azzera l\'app';go.disabled=false;toast('Non sono riuscito a cancellare tutto: chiudi l\'app, riaprila e riprova')}};
  $('#dlg [data-wx]').focus()}
 function cpDlg(){
  $('#dlg').innerHTML=`<h2>Copie automatiche</h2>
- <p class="sm mut">Ogni giorno l'app salva da sola una copia dei tuoi dati su questo ${DEVN} (le ultime 7), più una prima di importare un backup. Non sostituiscono il backup: se perdi il ${DEVN}, si perdono anche loro.${NV?' Con iCloud acceso, ripristinare una copia cambia i dati anche sugli altri dispositivi.':''}</p>
+ <p class="sm mut">Ogni giorno l'app salva da sola una copia dei tuoi dati su questo ${DEVN} (le ultime 7), più una prima di importare un backup. Non sostituiscono il backup: se perdi il ${DEVN}, si perdono anche loro.${NV?' Ripristinare una copia cambia i dati anche sugli altri tuoi dispositivi.':''}</p>
  <div id="cpl"><p class="sm mut">Carico…</p></div>
  <div class="row" style="margin-top:14px"><button type="button" id="bkc">Chiudi</button></div>`;
  $('#ov').classList.add('on');cpView();$('#bkc').onclick=closeDlg}
@@ -1652,6 +1653,7 @@ function cpDlg(){
  quindi due dispositivi non si sovrascrivono mai. I dati sono divisi in voci (nvFlat: un esame, una sessione, una carta, un'impostazione…);
  di ognuna NV.t ricorda [quando è cambiata, impronta] e vince la modifica più recente. Impronta vuota = eliminata (si ricorda 180 giorni).
  Il piano è una voce sola, le spunte sono voci a parte (done/<compito>); se il piano che vince è stato fatto con dati diversi (fp) si rifà.
+ Si accende da solo alla prima apertura (nvAuto) e non ha una voce nelle Impostazioni: lo stato è una riga in Backup.
  I PDF non viaggiano. L'esempio nemmeno. NV è in localStorage (NVK), mai nel backup. ---------- */
 const NVK='prova-quaderno-nuvola',NV_OK=()=>!!window.__nuvolaOk,NV_ARR=['exams','files','questions','rules','memory'],NV_MAP=['srs','cities','settings','profile'],NV_NO=['insights','strategy','aiLast'];
 const NV_INP=/^(exams|files|rules|logs|done|srs|profile)\/|^settings\/(?!theme$)/;
@@ -1708,20 +1710,22 @@ function nvApply(docs,now=Date.now(),W=nvWin(docs)){const{win,ch}=W,t=NV.t,fp0=n
  NV.t=n;const inp=NV.dirty||ch.some(k=>NV_INP.test(k)),fp=win['plan/plan']?win['plan/plan'].fp:fp0;NV.dirty=false;
  const Q=S.plan.plan;if(!Q||Q.v!==9||Q.genOn!==today()||(inp&&nvFp()!==fp)){regen();nvDiff(now);NV.dirty=false}
  return ch.length}
-/* ora di partenza delle voci già presenti quando si accende: vale meno di qualunque modifica vera, e chi ha acceso prima vince */
-const nvStart=now=>{const a=1-now/1e13;NV.t={};for(const[k,v]of nvFlat())NV.t[k]=[a,nvHash(nvCanon(v))]};
+/* ora di partenza delle voci già presenti quando si accende: vale meno di qualunque modifica vera, e chi ha acceso prima vince; un dispositivo vuoto non vince mai */
+const nvStart=now=>{const a=nvLive()?1-now/1e13:0;NV.t={};for(const[k,v]of nvFlat())NV.t[k]=[a,nvHash(nvCanon(v))]};
 const nvKeep=()=>{if(NV&&!WIPED)try{localStorage.setItem(NVK,JSON.stringify(NV))}catch{}};
 const nvLive=()=>S.core.exams.length||S.logs.logs.length||S.core.questions.length||S.core.libretto?.rows?.length;
 function nvLoad(){if(NV||!NV_OK())return;try{const v=JSON.parse(localStorage.getItem(NVK));if(!v?.dev||!v.t)return;NV=v}catch{return}
  /* dati spariti senza che nessuno li abbia tolti (memoria della pagina svuotata): non è un'eliminazione, si riprendono da iCloud */
  if(!nvLive()&&Object.keys(NV.t).some(k=>NV.t[k][1]&&/^(exams|logs)\//.test(k)))nvStart(Date.now())}
 const nvFoot=()=>{const e=$('#fdat');if(e)e.textContent=NV?'I tuoi dati stanno sui tuoi dispositivi e nel tuo iCloud':'I tuoi dati restano su questo dispositivo'};
-let nvT=0,nvRun=false,nvAgain=false,nvErr='';
+let nvT=0,nvRun=false,nvAgain=false,nvErr='',nvOn=false,nvDopo=false;
 /* nome del file di questo dispositivo: resta lo stesso anche spegnendo e riaccendendo, così non nascono doppioni */
 const NVD='prova-quaderno-nuvola-dispositivo';
 function nvDev(){let d=null;try{d=localStorage.getItem(NVD)}catch{}if(!/^[a-z0-9]{6,24}$/.test(d||'')){d=Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4);try{localStorage.setItem(NVD,d)}catch{}}return d}
 const nvCall=(op,x)=>window.webkit.messageHandlers.nuvola.postMessage({op,dev:NV?.dev||nvDev(),...x});
-const nvTouch=(ms=2500)=>{clearTimeout(nvT);nvT=setTimeout(nvSync,ms)};
+/* spento su questo dispositivo: dopo «Azzera l'app» solo qui, o se è cambiato l'ID Apple; si riaccende da Impostazioni › Backup */
+const NVX='prova-quaderno-nuvola-spenta',nvNo=()=>{try{return!!localStorage.getItem(NVX)}catch{return false}};
+const nvTouch=(ms=500)=>{clearTimeout(nvT);nvT=setTimeout(nvSync,ms)};
 const nvBusy=()=>{const a=document.activeElement;return $('#ov').classList.contains('on')||$('#pdfv').classList.contains('on')||!!$('#nex [name=name]')?.value||/^(INPUT|TEXTAREA|SELECT)$/.test(a?.tagName||'')};
 const nvDocs=r=>(r.files||[]).map(x=>{try{return JSON.parse(x)}catch{return null}}).filter(d=>d?.app==='in-tempo'&&d.items&&d.dev!==NV?.dev);
 const nvSay=e=>({accesso:`iCloud non è disponibile: controlla di aver fatto l'accesso con il tuo ID Apple e che iCloud Drive sia attivo nelle impostazioni ${IOS?`dell'${DEVN}`:'del Mac'}.`,altro:'L\'ID Apple è cambiato.'}[e]||'iCloud non risponde. Riprovo da solo.');
@@ -1733,47 +1737,56 @@ function nvCopy(W){const del=W.ch.some(k=>!W.win[k].live&&/^(exams|files)\//.tes
  if(!n)return;cpDo('readonly',st=>st.getKey(k)).then(x=>x?null:cpSave(k,'prima di unire i dati di iCloud',json,n)).catch(()=>{})}
 async function nvSync(){if(!NV||LOCKED||WIPED||isDemo())return;if(nvRun){nvAgain=true;return}nvRun=true;clearTimeout(nvT);let n=0,later=false;
  try{const r=await nvCall('leggi');if(!NV||WIPED)return;if(r.err)throw r.err;
-  if(r.spento>NV.da){nvCall('cancella').catch(()=>{});nvOff();toast('iCloud è stato spento e svuotato da un altro dispositivo. Qui i dati restano');render();return}
   const all=nvDocs(r),docs=all.filter(d=>d.v===1);NV.vers=all.length>docs.length;NV.altri=all.map(d=>({nome:d.nome,at:d.at})).sort((a,b)=>b.at-a.at);
-  nvDiff();const W=nvWin(docs);
+  /* prima unione: aspetto di avere i file degli altri; se lo stesso esame è stato scritto a mano su due dispositivi, chiedo */
+  if(NV.primo){if(r.mancano){later=true;return}
+   const dup=nvDup(docs);if(dup.length){if(nvDopo)return;if(nvBusy())later=true;else nvAsk(docs,dup);return}}
+  nvDiff();const W=nvWin(docs),nuovo=!nvLive()&&docs.some(d=>Object.keys(d.items).some(k=>/^(exams|logs|lbrow)\//.test(k)&&d.items[k].length>1));
+  if(W.ch.length&&nuovo&&$('#ov').classList.contains('on')&&$('#dlg .guide'))closeDlg();   /* dispositivo nuovo: arrivano i dati, la guida non serve */
   if(W.ch.length&&nvBusy())later=true;   /* si sta scrivendo o c'è una finestra aperta: le modifiche degli altri aspettano */
-  else if(W.ch.length){nvCopy(W);undoLive=false;$('#toast').classList.contains('act')&&$('#toast').classList.remove('on','act');abbFree(()=>{n=nvApply(docs,Date.now(),W);lsSave()});clearTimeout(nvT)}
+  else if(W.ch.length){nvCopy(W);undoLive=false;$('#toast').classList.contains('act')&&$('#toast').classList.remove('on','act');abbFree(()=>{n=nvApply(docs,Date.now(),W);lsSave()});clearTimeout(nvT);if(nuovo&&nvLive())toast('Ho ritrovato i tuoi dati in iCloud')}
   else nvApply(docs,Date.now(),W);
+  if(docs.length&&!later)NV.primo=false;
   await nvPush();if(NV)NV.sync=Date.now();nvErr=''}
- catch(e){nvErr=typeof e==='string'?e:'errore';if(nvErr==='altro'){nvOff();toast('L\'ID Apple è cambiato: ho spento iCloud, i tuoi dati restano qui');render()}else if(nvErr==='errore')console.warn(e)}
- finally{nvRun=false;nvKeep();if(n||(location.hash==='#impostazioni/icloud'&&!nvBusy()))render();
-  if(nvAgain){nvAgain=false;nvTouch()}else if(later)nvTouch(4000)}}
-window.__nuvola=()=>{if(NV)nvTouch(600)};
-/* accendere: se qui e in iCloud ci sono già dati, si sceglie se unirli o tenere quelli di iCloud */
-async function nvJoin(){if(isDemo()){toast('Prima cancella l\'esempio: i suoi dati non vanno in iCloud');return}
- const b=$('[data-nvon]');if(b){b.disabled=true;b.textContent='Controllo iCloud…'}
- let r;try{r=await nvCall('accendi')}catch(e){r={err:'errore'}}
- if(r.err){nvErr=r.err;render();return}
- const docs=nvDocs(r).filter(d=>d.v===1),names=new Map();for(const d of docs)for(const k of Object.keys(d.items))if(k.startsWith('exams/')&&d.items[k].length>1)names.set(k,d.items[k][1].name);
- const go=async use=>{closeDlg();if(NV)return;if(nvLive())try{await cpSave('n-'+Date.now(),'prima di accendere iCloud')}catch{}
-  if(use){for(const k of ['core','plan','logs'])S[k]=structuredClone(DEF[k]);migrate()}
-  NV={dev:nvDev(),da:Date.now(),t:{}};nvStart(NV.da);nvKeep();nvFoot();nvErr='';toast('iCloud acceso');render();nvSync()};
- if(!names.size||!nvLive())return go(false);
- const mine=S.core.exams.filter(e=>!names.has('exams/'+e.id)),low=x=>String(x).trim().toLowerCase(),dup=mine.filter(e=>[...names.values()].some(n=>low(n)===low(e.name))),li=a=>esc(a.slice(0,6).join(', '))+(a.length>6?'…':'');
- $('#dlg').innerHTML=`<h2>In iCloud ci sono già dei dati</h2><p><b>In iCloud:</b> ${li([...names.values()])||'nessun esame'}.<br><b>Su questo ${DEVN}:</b> ${li(S.core.exams.map(e=>e.name))||'nessun esame'}.</p>
- ${dup.length?`<p>${dup.length===1?'Un esame ha':'Alcuni esami hanno'} lo stesso nome ma ${dup.length===1?'è stato aggiunto':'sono stati aggiunti'} due volte (${li(dup.map(e=>e.name))}): se li unisci ${dup.length===1?'lo vedrai doppio':'li vedrai doppi'}.</p>`:''}
- <p class="sm mut">Prima salvo una copia automatica dei dati di questo ${DEVN}: la ritrovi in Impostazioni › Copie automatiche.</p>
- <div class="row" style="margin-top:14px;gap:8px"><button type="button" class="${dup.length?'hl':''}" data-nvu>Usa i dati di iCloud</button><button type="button" class="${dup.length?'':'hl'}" data-nvm>Unisci</button><button type="button" class="ghost" data-nvx>Annulla</button></div>`;
- $('#ov').classList.add('on');$('#dlg [data-nvu]').onclick=()=>go(true);$('#dlg [data-nvm]').onclick=()=>go(false);$('#dlg [data-nvx]').onclick=()=>{closeDlg();render()}}
+ catch(e){nvErr=typeof e==='string'?e:'errore';if(nvErr==='altro'){nvOff();try{localStorage.setItem(NVX,'1')}catch{}toast('L\'ID Apple è cambiato: ho scollegato iCloud, i tuoi dati restano qui');render()}else if(nvErr==='errore')console.warn(e)}
+ finally{nvRun=false;nvKeep();if(n||(location.hash==='#impostazioni/backup'&&!nvBusy()))render();
+  if(nvAgain){nvAgain=false;nvTouch()}else if(later)nvTouch(1500)}}
+window.__nuvola=()=>{if(NV)nvTouch(150)};
+/* si accende da solo, appena iCloud c'è; se non c'è riprova quando si torna nell'app */
+async function nvAuto(){if(NV||nvOn||LOCKED||WIPED||!NV_OK()||nvNo()||isDemo())return;nvOn=true;
+ try{const r=await nvCall('accendi');if(r?.err)throw r.err;if(NV||WIPED||nvNo()||isDemo())return;
+  if(nvLive())try{await cpSave('n-'+Date.now(),'prima di collegare iCloud')}catch{}
+  NV={dev:nvDev(),da:Date.now(),t:{},primo:true};nvStart(NV.da);nvKeep();nvFoot();nvErr='';await nvSync()}
+ catch(e){nvErr=typeof e==='string'?e:'errore'}finally{nvOn=false}}
+/* esami di qui che in iCloud non ci sono, ma con lo stesso nome di uno che c'è */
+function nvDup(docs){const m=new Map(),low=x=>String(x).trim().toLowerCase();for(const d of docs)for(const k of Object.keys(d.items))if(k.startsWith('exams/')&&d.items[k].length>1)m.set(k,low(d.items[k][1].name));
+ const n=new Set(m.values());return S.core.exams.filter(e=>!m.has('exams/'+e.id)&&n.has(low(e.name)))}
+function nvAsk(docs,dup){const names=new Map();for(const d of docs)for(const k of Object.keys(d.items))if(k.startsWith('exams/')&&d.items[k].length>1)names.set(k,d.items[k][1].name);
+ const li=a=>esc(a.slice(0,6).join(', '))+(a.length>6?'…':''),un=dup.length===1;
+ $('#dlg').innerHTML=`<h2>${un?'Un esame c\'è':'Alcuni esami ci sono'} già in iCloud</h2><p>Hai inserito ${li(dup.map(e=>e.name))} sia su questo ${DEVN} sia su un altro dispositivo. Quali dati tengo?</p>
+ <p class="sm"><b>In iCloud:</b> ${li([...names.values()])}.<br><b>Su questo ${DEVN}:</b> ${li(S.core.exams.map(e=>e.name))}.</p>
+ <p class="sm mut">«Quelli di iCloud» prendono il posto di tutto quello che c'è qui, sessioni comprese. Con «Tutti e due» ${un?'vedrai l\'esame doppio':'vedrai gli esami doppi'}. Una copia dei dati di adesso è in Impostazioni › Copie automatiche.</p>
+ <div class="row" style="margin-top:14px;gap:8px"><button type="button" class="hl" data-nvu>Quelli di iCloud</button><button type="button" data-nvm>Tutti e due</button><button type="button" class="ghost" data-nvx>Decido dopo</button></div>`;
+ $('#ov').classList.add('on');
+ const go=async use=>{closeDlg();if(!NV)return;
+  if(use){try{await cpSave('n-'+Date.now(),'prima di usare i dati di iCloud')}catch{toast('Non riesco a salvare la copia: riprova');return}
+   for(const k of ['core','plan','logs'])S[k]=structuredClone(DEF[k]);migrate();nvStart(Date.now())}
+  NV.primo=false;nvKeep();nvSync()};
+ $('#dlg [data-nvu]').onclick=()=>go(true);$('#dlg [data-nvm]').onclick=()=>go(false);$('#dlg [data-nvx]').onclick=()=>{nvDopo=true;closeDlg()}}
+/* «Azzera l'app» da tutti i dispositivi: prendo tutto quello che c'è, lo segno come eliminato e lo scrivo; gli altri si svuotano da soli dopo aver salvato una copia */
+async function nvWipe(){for(let i=0;nvRun&&i<100;i++)await new Promise(r=>setTimeout(r,100));if(nvRun)throw 'errore';nvRun=true;const old=structuredClone({core:S.core,plan:S.plan,logs:S.logs}),t=structuredClone(NV.t);
+ try{const r=await nvCall('leggi');if(r.err)throw r.err;if(r.mancano)throw 'errore';nvDiff();abbFree(()=>nvApply(nvDocs(r).filter(d=>d.v===1)));
+  for(const k of ['core','plan','logs'])S[k]=structuredClone(DEF[k]);migrate();nvDiff();NV.primo=false;await nvPush();return JSON.stringify(NV)}
+ catch(e){Object.assign(S,old);NV.t=t;throw e}finally{nvRun=false}}
 function nvWhen(ms){const d=new Date(ms),h=`${pad(d.getHours())}:${pad(d.getMinutes())}`,g=dk(d);return g===today()?`oggi alle ${h}`:g===addD(today(),-1)?`ieri alle ${h}`:`${fmtD(g,{day:'numeric',month:'long'})} alle ${h}`}
-function nvBox(){const on=!!NV;return `<p class="lead">Gli stessi esami, piano, sessioni, flashcard e libretto su Mac, iPhone e iPad con il tuo ID Apple.</p>
- ${nvErr?`<p class="bkst due">${nvSay(nvErr)}</p>`:on?`<p class="bkst">${NV.sync?`Aggiornato ${nvWhen(NV.sync)}.`:'Sto aggiornando…'}${NV.vers?' Un altro dispositivo ha una versione più nuova dell\'app: aggiorna anche questa.':''}</p>`:''}
- <div class="row" style="gap:8px"><button type="button" class="${on?'':'hl'}" ${on?'data-nvoff':'data-nvon'}>${on?`Spegni su questo ${DEVN}`:'Accendi iCloud'}</button>${on?'<button type="button" class="ghost" data-nvnow>Aggiorna ora</button>':''}</div>
- ${on?`<div class="setsec"><h4>Altri dispositivi</h4>${NV.altri?.length?NV.altri.map(d=>`<p class="row" style="margin:8px 0"><span>${esc(d.nome||'Dispositivo')}</span><span class="sp"></span><span class="sm mut">ultima modifica ${d.at?nvWhen(d.at):'sconosciuta'}</span></p>`).join(''):`<p class="sm mut" style="margin:0">Ancora nessuno: apri In Tempo sull'altro dispositivo e accendi iCloud anche lì.</p>`}</div>`:''}
- <p class="sm mut" style="margin:16px 0 0">I PDF non passano: si aggiungono su ogni dispositivo. I dati stanno nel tuo iCloud privato e chi ha creato l'app non li vede. iCloud non sostituisce il backup: se elimini qualcosa, sparisce ovunque.</p>
- ${on?`<button type="button" class="setl" data-nvdel style="margin-top:12px"><span>Cancella i dati da iCloud<small>Spegne iCloud su tutti i dispositivi. I dati nell'app restano</small></span>${CHEV}</button>`:''}`}
-function nvDel(){$('#dlg').innerHTML=`<h2>Cancella i dati da iCloud</h2><p>Tolgo i dati di In Tempo dal tuo iCloud e spengo iCloud su tutti i dispositivi. Su ognuno restano i dati che ha adesso, ma non si aggiornano più tra loro.</p>
- <div class="row" style="margin-top:14px"><button type="button" class="danger" data-nvgo>Cancella da iCloud</button><button type="button" class="ghost" data-nvx>Annulla</button></div>`;
- $('#ov').classList.add('on');$('#dlg [data-nvx]').onclick=closeDlg;$('#dlg [data-nvgo]').onclick=async e=>{e.target.disabled=true;let r;try{r=await nvCall('cancella')}catch{r={err:'errore'}}
-  closeDlg();if(r?.err){nvErr=r.err;render();return}nvOff();render();toast('Dati tolti da iCloud')}}
+/* una riga in Impostazioni › Backup */
+function nvLine(){if(!NV_OK())return'';
+ return nvNo()?`<button type="button" class="setl" data-nvon><span>Ricollega iCloud<small>Questo ${DEVN} non si aggiorna con gli altri dispositivi</small></span>${CHEV}</button>`
+ :`<p class="sm mut" style="margin:12px 0 0">${nvErr&&nvErr!=='altro'?nvSay(nvErr):NV?.vers?'iCloud: un altro dispositivo ha una versione più nuova dell\'app, aggiorna anche questa.':NV?.sync?`iCloud: aggiornato ${nvWhen(NV.sync)}.`:'iCloud: mi sto collegando…'}</p>`}
 /* uscendo dall'app si scrive subito quello che è cambiato; al ritorno si controlla */
-document.addEventListener('visibilitychange',()=>{if(!NV||LOCKED||WIPED||isDemo())return;if(document.hidden){if(!nvRun){nvDiff();nvPush().catch(()=>{}).finally(nvKeep)}}else nvTouch(300)});
-addEventListener('focus',()=>{if(NV)nvTouch(300)});setInterval(()=>{if(NV&&!document.hidden)nvSync()},3e5);
+document.addEventListener('visibilitychange',()=>{if(!NV||LOCKED||WIPED||isDemo())return;if(document.hidden){if(!nvRun){nvDiff();nvPush().catch(()=>{}).finally(nvKeep)}}else nvTouch(100)});
+const nvBack=()=>{if(NV)nvTouch(100);else nvAuto()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)nvBack()});addEventListener('focus',nvBack);setInterval(()=>{if(!document.hidden){if(NV)nvSync();else nvAuto()}},3e4);
 /* ---------- trasloco: dal vecchio indirizzo (github.io) al nuovo, con un file ----------
  File .intempo: "INTEMPO1\n" + lunghezza dell'intestazione in byte (12 cifre) + "\n" + intestazione JSON + i PDF uno dopo l'altro.
  L'intestazione porta dati, codice del dispositivo e codice di accesso: sul nuovo indirizzo il codice resta valido.
@@ -2271,14 +2284,14 @@ function planBox(){const on=plOn(),l=plCalc(on?ABB.plans||[]:PL0),max=Math.max(.
   :`<p class="mut">I prezzi arrivano dall'App Store: per vederli serve internet.</p>`}
  ${on?`<div class="row" style="margin-top:20px;gap:8px"><button type="button" class="${ABB.active?'':'hl'}" data-abb="${ABB.active?'gestisci':'apri'}">${ABB.active?'Cambia piano o disdici':ABB.intro?'Prova gratis':'Abbonati'}</button></div>`:''}
  <p class="sm mut" style="margin:16px 0 0">${on&&!ABB.intro?'':'Per chi si abbona la prima volta: 2 settimane di prova gratuita, poi il pagamento parte da solo se non disdici. '}Pagamento, rinnovo e disdetta li gestisce Apple. Senza abbonamento puoi sempre vedere i tuoi dati e scaricare il backup.</p>`}
-const IMI={icloud:'<path d="M7 18a4 4 0 0 1-.600-7.950A6 6 0 0 1 18 9.500a4.250 4.250 0 0 1-.500 8.500z"/>',tema:'<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.300-1-1.500-1-2.600 0-.9.700-1.500 1.700-1.500H17a4 4 0 0 0 4-4C21 6.600 17 3 12 3z"/><path d="M7.500 12h.01M9.500 7.800h.01M14.500 7.800h.01"/>',icona:'<rect x="4" y="6" width="14" height="14" rx="4"/><circle cx="18" cy="6" r="3"/>',ritmo:'<path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/>',ripassi:'<path d="M20 12a8 8 0 1 1-2.500-5.800"/><path d="M20 3v4h-4"/>',piano:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/>',backup:'<path d="M12 4v11M8 11l4 4 4-4M5 20h14"/>',copie:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',azzera:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',aiuto:'<circle cx="12" cy="12" r="9"/><path d="M9.700 9.500a2.400 2.400 0 1 1 3.500 2.100c-.8.400-1.200.9-1.200 1.700M12 16.500h.01"/>'};
+const IMI={tema:'<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.300-1-1.500-1-2.600 0-.9.700-1.500 1.700-1.500H17a4 4 0 0 0 4-4C21 6.600 17 3 12 3z"/><path d="M7.500 12h.01M9.500 7.800h.01M14.500 7.800h.01"/>',icona:'<rect x="4" y="6" width="14" height="14" rx="4"/><circle cx="18" cy="6" r="3"/>',ritmo:'<path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/>',ripassi:'<path d="M20 12a8 8 0 1 1-2.500-5.800"/><path d="M20 3v4h-4"/>',piano:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/>',backup:'<path d="M12 4v11M8 11l4 4 4-4M5 20h14"/>',copie:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',azzera:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',aiuto:'<circle cx="12" cy="12" r="9"/><path d="M9.700 9.500a2.400 2.400 0 1 1 3.500 2.100c-.8.400-1.200.9-1.200 1.700M12 16.500h.01"/>'};
 const impIc=k=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IMI[k]}</svg>`;
 /* gruppi di voci: [chiave, nome, valore a destra]; con la quarta casella la voce apre subito una finestra invece di una pagina */
 function impVoci(){const st=S.core.settings,t=THEMES.find(x=>x[0]===(st.theme||'rosso'))||THEMES[0],b=bkInfo(),sv=st.srsOn===false?0:+st.srsMax||4;
  return [[['tema','Tema',`<i style="background:${t[2]}"></i>${t[1]}`],...(BADGE_OK()?[['icona',"Numero sull'icona",badgeOn()?'Attivo':'Spento']]:[])],
   [['ritmo','Ritmo di studio',`${String(st.pph).replace('.',',')} pagine/ora`],['ripassi','Ripassi',sv?`fino a ${sv} brevi`:'']],
   ...(APPLE||plOn()?[[['piano','Piano e abbonamento',!plOn()?'':!ABB.ready?'':ABB.active?(ABB.trial?'In prova':'Attivo'):'Non attivo']]]:[]),
-  [...(NV_OK()?[['icloud','iCloud',nvErr&&NV?'<span class="due">da controllare</span>':NV?'Acceso':'Spento']]:[]),['backup','Backup',b.due?'<span class="due">da fare</span>':''],['copie','Copie automatiche','','data-bkcp'],['azzera',"Azzera l'app",'','data-wipe']],
+  [['backup','Backup',b.due?'<span class="due">da fare</span>':''],['copie','Copie automatiche','','data-bkcp'],['azzera',"Azzera l'app",'','data-wipe']],
   [['aiuto','Aiuto e privacy','']]]}
 function impPage(k){const st=S.core.settings,cur=st.theme||'rosso',b=bkInfo();
  const row=(a,t,d)=>`<button type="button" class="setl" ${a}><span>${t}${d?`<small>${d}</small>`:''}</span>${CHEV}</button>`;
@@ -2288,9 +2301,8 @@ function impPage(k){const st=S.core.settings,cur=st.theme||'rosso',b=bkInfo();
  if(k==='ritmo')return `<p class="lead">Il piano si aggiorna appena cambi un valore.</p>${setForm().ritmo}<p class="sm mut" style="margin:14px 0 0">Per i giorni in cui non puoi studiare: <a href="#calendario">Calendario › Segna giorni di pausa</a>.</p>`;
  if(k==='ripassi')return `<p class="lead">Il piano si aggiorna appena cambi un valore.</p>${setForm().ripassi}`;
  if(k==='piano')return planBox();
- if(k==='icloud')return nvBox();
  if(k==='backup')return `<p class="bkst ${b.due?'due':''}">${b.t}${b.due?': è il momento di farne uno':''}</p><button type="button" class="hl" data-bkdl>Scarica il backup</button>
- <p class="sm mut" style="margin:12px 0 8px">${NV?'Con iCloud acceso i dati sono su tutti i tuoi dispositivi, ma un\'eliminazione vale ovunque: il backup ti permette di tornare indietro.':`I dati stanno solo su questo ${DEVN}: il backup serve a non perderli.`} Contiene tutto tranne i PDF, che si ricaricano a parte.</p>${row('data-bkimp','Importa un backup','Da un file o da un testo copiato')}`;
+ <p class="sm mut" style="margin:12px 0 8px">${NV?'I dati sono anche nel tuo iCloud e sugli altri tuoi dispositivi, ma un\'eliminazione vale ovunque: il backup ti permette di tornare indietro.':`I dati stanno solo su questo ${DEVN}: il backup serve a non perderli.`} Contiene tutto tranne i PDF, che si ricaricano a parte.</p>${row('data-bkimp','Importa un backup','Da un file o da un testo copiato')}${nvLine()}`;
  return `${row('data-guide','Guida','Come funziona l\'app, in un minuto')}${row('data-gloss',"Le parole dell'app",'Cosa vogliono dire compito, sessione, ripasso')}
  <a class="setl" href="mailto:${ACC_MAIL}?subject=${encodeURIComponent('In Tempo, versione '+APPV)}"><span>Scrivi all'assistenza<small>${ACC_MAIL}</small></span>${CHEV}</a>
  <a class="setl" href="privacy.html"><span>Privacy e termini</span>${CHEV}</a>
@@ -2303,7 +2315,7 @@ function vImp(){const g=impVoci(),all=g.flat().filter(v=>!v[3]),has=all.find(v=>
 function bindImp(){const v=$('#view'),on=(q,f)=>v.querySelectorAll(q).forEach(x=>x.onclick=f);
  v.querySelectorAll('[data-th]').forEach(x=>x.onclick=()=>{S.core.settings.theme=x.dataset.th;save('core');applyTheme();render();$(`#view [data-th="${x.dataset.th}"]`)?.focus({preventScroll:true})});
  on('[data-badge]',badgeToggle);on('[data-bkdl]',bkDown);on('[data-bkimp]',bkImpDlg);on('[data-bkcp]',cpDlg);on('[data-wipe]',wipeDlg);
- on('[data-nvon]',nvJoin);on('[data-nvoff]',()=>{nvOff();render();toast('iCloud spento: i dati restano qui')});on('[data-nvnow]',()=>{nvSync();toast('Aggiorno…')});on('[data-nvdel]',nvDel);
+ on('[data-nvon]',()=>{try{localStorage.removeItem(NVX)}catch{}nvErr='';render();nvAuto()});
  const hf=v.querySelector('.hf'),st=S.core.settings;if(!hf)return;hf.onsubmit=e=>{e.preventDefault();document.activeElement?.blur()};
  hf.onchange=e=>{const n=e.target.name,x=+e.target.value;   /* si salva solo il campo cambiato */
   if(n==='pph')st.pph=Math.max(1,x||8);if(n==='maxSubj')st.maxSubj=x||0;if(n==='revSpeed')st.revSpeed=x||2;if(n==='fastSpeed')st.fastSpeed=x||0;if(n==='srs'){st.srsOn=x>0;if(x)st.srsMax=x}
@@ -3165,9 +3177,9 @@ async function accStart(){const h=location.hash.startsWith('#codice=')?decodeURI
  if(h){history.replaceState(null,'',location.pathname+location.search+'#oggi');const p=await accVerify(h);ACC_READY=true;if(p&&!p.revoked&&!p.other&&!p.old)return accOpen(h,p);ACC_ERR=accMsg(p);if(p?.other)ACC_LINK=h}
  let c=null;try{c=localStorage.getItem(ACC_K)}catch{}const p=c&&await accVerify(c);ACC_READY=true;
  if(p&&!p.revoked&&!p.other){ACC=p;LOCKED=false;document.body.classList.remove('locked');boot()}else{LOCKED=true;render()}}
-function boot(){if(LOCKED){render();return}nvLoad();migrate();if(!abbDemo())abbKeep();cpDaily();const P=S.plan.plan;if(!P||P.v!==9||P.genOn!==today())regen();render();nvFoot();if(NV)nvTouch(900);
+function boot(){if(LOCKED){render();return}nvLoad();migrate();if(!abbDemo())abbKeep();cpDaily();const P=S.plan.plan;if(!P||P.v!==9||P.genOn!==today())regen();render();nvFoot();if(NV)nvTouch(300);else nvAuto();
  /* primo avvio: guida, una volta sola */
- let seen=null;try{seen=localStorage.getItem(GK)}catch{}if(!S.core.exams.length&&!seen)setTimeout(()=>openGuide(0),450)}
+ let seen=null;try{seen=localStorage.getItem(GK)}catch{}if(!S.core.exams.length&&!seen)setTimeout(()=>{if(!nvLive()&&!$('#ov').classList.contains('on'))openGuide(0)},450)}
 lsLoad();accStart();
 initStore().then(()=>{if(!LOCKED)boot()});
 
