@@ -291,11 +291,16 @@ input[type=range]:focus-visible{outline:none}input[type=range]:focus-visible::-w
 .hrow.wkr{grid-template-columns:132px 1fr 92px}.hrow.wkr{margin:14px 0}.wkr:not(.wkcur)>span:first-child{color:var(--mut)}.wkr:not(.wkcur) .bar i{opacity:.55}.wkcur>span{font-weight:500}@media(max-width:480px){.hrow.wkr{grid-template-columns:max-content 1fr 80px}.hrow.wkr>span:first-child{min-width:122px;white-space:nowrap}}
 @media(min-width:901px){.pan:has(>.wkr){display:flex;flex-direction:column}.pan:has(>.wkr)>.wkr{flex:0 1 64px;margin:0;min-height:36px}}.wkr .bar{height:16px}
 #st{position:relative;display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;color:var(--ink2);transition:background .15s var(--ease),color .15s var(--ease)}#st:hover,#st.on{background:var(--soft);color:var(--ink)}#st.on{box-shadow:inset 0 0 0 1px var(--line)}#st.due::after{content:'';position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--hl);box-shadow:0 0 0 2px var(--bg)}
-.imp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.imp .stack{min-width:0}.imp .pan h3{margin:0 0 4px}.imph{display:flex;align-items:center;gap:12px;margin-bottom:18px}.imph h1{margin:0}@media(max-width:900px){.imp{grid-template-columns:minmax(0,1fr)}}
+.imp{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}.imph{display:flex;align-items:center;gap:12px;margin-bottom:18px}.imph h1{margin:0}.impm{display:flex;flex-direction:column;gap:16px;min-width:0}.impg{padding:8px;border-radius:16px;background:var(--panel);border:1px solid var(--line);display:grid;gap:2px}.impd{min-width:0}.thp{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;gap:20px!important;margin-top:16px;padding:20px 24px!important}.thp b{font-size:32px;font-weight:600;line-height:1}.thp p{margin:0 0 8px;font-size:14px}.thp .bar{background:rgba(255,255,255,.22)}.thp .bar i{background:#fff}.thp>span:last-child{padding:10px 16px;border-radius:10px;background:#fff;color:#0a0a0b;font-weight:500;font-size:14px}.impd h2{margin:0 0 4px}.impd .lead{margin:0 0 16px;color:var(--mut);max-width:62ch}
+.impv{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:400;text-align:left;text-decoration:none;box-sizing:border-box;transition:background .15s var(--ease)}.impv:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}.impv svg{flex:none;color:var(--mut)}.impv>span{flex:1;min-width:0}.impv em{font-style:normal;font-size:13px;color:var(--mut);white-space:nowrap}.impv em i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}.impv em.due{color:var(--orange)}.impv.on{background:var(--soft);font-weight:500}.impv.on>svg:first-child{color:var(--hlink,var(--ink))}.impv .chev{display:none}.impb{display:none}
+@media(max-width:900px){.imp{grid-template-columns:minmax(0,1fr)}.imp:not(.sub) .impd,.imp.sub .impm{display:none}.impv{min-height:52px}.impv.on{background:transparent;font-weight:400}.impv .chev{display:block}.imph.sub .impa{display:none}.imph.sub .impb{display:inline-flex}}
+.plg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 20px}.plc{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg)}.plc.best{border-color:var(--hl)}.plc h3{margin:0;font-size:15px;font-weight:500;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.plc h3 span{font-size:12px;font-weight:400;color:var(--mut)}.plc b{font-size:28px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:8px}.plc p{margin:0;font-size:13px;color:var(--mut)}.plc .ps{margin-top:8px;font-size:14px;color:var(--ink)}
+.ply{display:grid;gap:12px;margin:12px 0 0}.ply>div{display:grid;grid-template-columns:88px minmax(0,1fr) 72px 132px;gap:12px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}.ply .bar{height:12px}.ply .bar i{background:color-mix(in srgb,var(--ink) 28%,transparent)}.ply .best .bar i{background:var(--hl)}.ply b{font-weight:500;text-align:right}.ply small{font-size:13px;color:var(--mut)}
+@media(max-width:620px){.plg{grid-template-columns:minmax(0,1fr)}.plc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}.plc h3{display:block}.plc h3 span{display:block;margin-top:2px}.plc h3 span:empty{display:none}.plc b{grid-area:1/2;margin:0;font-size:24px;text-align:right}.plc b+p{grid-area:2/2;text-align:right}.plc .ps{grid-area:2/1;margin:0}.plc .ps+p{grid-area:3/1}.thp{grid-template-columns:auto minmax(0,1fr)!important}.thp>span:last-child{display:none}.ply>div{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.ply .bar{grid-column:1/-1;grid-row:2}.ply small{grid-column:1/-1}}
 .thms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 4px}.thms button{flex-direction:column;gap:8px;min-height:0;padding:12px 4px;border-radius:12px;background:transparent;border:1px solid transparent;color:var(--mut);font-size:13px;font-weight:400}.thms button:hover{background:var(--soft)}.thms button i{width:28px;height:28px;border-radius:50%}.thms button.on{background:var(--soft);border-color:var(--line);color:var(--ink);font-weight:500}
 .wck{display:flex;align-items:center;gap:10px;margin-top:16px;cursor:pointer}.wck input{width:18px;height:18px;min-height:0;margin:0;flex:none;accent-color:#d0342c}button.danger{background:#d0342c;border-color:#d0342c;color:#fff}button.danger:disabled{opacity:.4;cursor:default}
 .setl{display:flex;align-items:center;gap:12px;width:calc(100% + 24px);min-height:52px;margin:0 -12px;padding:10px 12px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:400;text-align:left;text-decoration:none}.setl:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}.setl>span{flex:1;min-width:0}.setl small{display:block;margin-top:2px;font-size:13px;color:var(--mut)}.setl svg{flex:none;color:var(--mut)}
-#hf .fg{align-items:end}#hf input,#hf select{width:100%;height:46px;box-sizing:border-box}#hf select{appearance:none;-webkit-appearance:none;padding-right:34px;text-overflow:ellipsis;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b8b91' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/16px}@media(max-width:520px){#hf .fg{grid-template-columns:minmax(0,1fr)}}
+.hf .fg{align-items:end}.hf input,.hf select{width:100%;height:46px;box-sizing:border-box}.hf select{appearance:none;-webkit-appearance:none;padding-right:34px;text-overflow:ellipsis;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b8b91' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/16px}@media(max-width:520px){.hf .fg{grid-template-columns:minmax(0,1fr)}}
 .bkst{margin:4px 0 14px;color:var(--mut);font-size:14px}.bkst.due{color:var(--orange)}
 .slsay{margin:4px 0 16px;font-size:16px;color:var(--ink)}.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .slot{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:12px;background:var(--soft)}.slot.off{color:var(--mut)}.slot small{font-size:12px;color:var(--mut);margin-top:auto}
@@ -632,7 +637,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-23.4-prova';
+const APPV='2026-12-24.1-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -1623,7 +1628,7 @@ async function wipeAll(){
  history.replaceState(null,'',location.pathname);location.reload()}
 function wipeDlg(){
  $('#dlg').innerHTML=`<h2>Azzera l'app</h2><p>Cancello <b>tutto</b> da questo ${DEVN}: esami, piano, sessioni, flashcard, libretto, città, PDF, copie automatiche e impostazioni. L'app riparte come al primo avvio.</p>
- <p><b>Non si può annullare.</b> Se pensi di poterne avere bisogno, scarica prima il backup (i PDF non ci sono dentro).</p>${ABB?.on?'<p class="sm mut">L\'abbonamento non cambia: per disdirlo usa Impostazioni › Abbonamento.</p>':''}
+ <p><b>Non si può annullare.</b> Se pensi di poterne avere bisogno, scarica prima il backup (i PDF non ci sono dentro).</p>${ABB?.on?'<p class="sm mut">L\'abbonamento non cambia: per disdirlo usa Impostazioni › Piano e abbonamento.</p>':''}
  <button type="button" data-wbk>Scarica prima il backup</button>
  <label class="wck"><input type="checkbox" data-wok><span>Ho capito: voglio cancellare tutto</span></label>
  <div class="row" style="margin-top:14px"><button type="button" class="danger" data-wgo disabled>Azzera l'app</button><button type="button" class="ghost" data-wx>Annulla</button></div>`;
@@ -2101,55 +2106,75 @@ function setsSummary(){const st=S.core.settings,ms=+st.maxSubj||0,fs=+(st.fastSp
  return [['Ritmo',`${String(st.pph).replace('.',',')} pagine all'ora`],['Materie al giorno',ms?`al massimo ${ms}`:'tutte insieme'],
   ['Ripassi',`completo ${x(+st.revSpeed||2)} · veloce ${fs?x(fs):'no'}`],['Ripassi brevi',sv?`fino a ${sv} al giorno`:'no']]}
 /* ---------- pagina Impostazioni: si apre dall'ingranaggio, non è nel menu ----------
- raccoglie quello che era sparso: colore, numero sull'icona, piano, backup, abbonamento (solo App Store) e aiuto. impBack = pagina da cui si arriva */
-let impBack='oggi',impTo=null;const BKK='prova-quaderno-ultimo-backup';
+ una voce per ogni impostazione (impVoci), ognuna con la sua pagina: #impostazioni/<voce>. Su schermo largo l'elenco resta a sinistra,
+ fino a 900px si vede o l'elenco o la voce. impBack = pagina da cui si arriva, impSub = voce aperta */
+let impBack='oggi',impSub='';const BKK='prova-quaderno-ultimo-backup';
 const CHEV='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
-const setForm=()=>{const st=S.core.settings,s=stats();return `<form id="hf">
- <section>
+const setForm=()=>{const st=S.core.settings,s=stats();return {ritmo:`<form class="hf">
   <div class="fg"><label class="f"><span>Pagine nuove in un'ora</span><input type="number" min="1" step="0.5" name="pph" value="${esc(st.pph)}" inputmode="decimal"></label>
   <label class="f"><span>Materie al giorno</span><select name="maxSubj">${SUBJ.map(([v,l])=>`<option value="${v}" ${(+st.maxSubj||0)===v?'selected':''}>${v?'Al massimo '+l:l}</option>`).join('')}</select></label></div>
-  <p class="sm mut">${s.realPph?`Dalle tue sessioni leggi ${r1(s.realPph)} pagine all'ora; il calendario usa ${effPph()}. `:''}Con meno materie al giorno ne alterni di più nei giorni, prima l'esame più vicino o più indietro.</p></section>
- <section class="setsec"><h4>Ripassi</h4>
+  <p class="sm mut">${s.realPph?`Dalle tue sessioni leggi ${r1(s.realPph)} pagine all'ora; il calendario usa ${effPph()}. `:''}Con meno materie al giorno ne alterni di più nei giorni, prima l'esame più vicino o più indietro.</p></form>`,ripassi:`<form class="hf">
   <div class="fg sg2"><label class="f"><span>Ripasso completo</span><select name="revSpeed">${[1.5,2,2.5,3,4].map(v=>`<option value="${v}" ${(+st.revSpeed||2)===v?'selected':''}>${String(v).replace('.',',')}× · ≈ ${Math.round(effPph()*v)} pag./ora</option>`).join('')}</select></label>
   <label class="f"><span>Ripasso veloce</span><select name="fastSpeed">${[[0,'Non farlo'],[3],[4],[5],[6],[8]].map(([v,l])=>`<option value="${v}" ${(+(st.fastSpeed??5))===v?'selected':''}>${l||`${v}× · ≈ ${Math.round(effPph()*v)} pag./ora`}</option>`).join('')}</select></label>
   <label class="f" style="grid-column:1/-1"><span>Ripassi brevi per capitolo</span><select name="srs">${[[0,'Non farli'],[2,'Fino a 2 al giorno'],[3,'Fino a 3 al giorno'],[4,'Fino a 4 al giorno'],[6,'Fino a 6 al giorno']].map(([v,l])=>`<option value="${v}" ${(st.srsOn===false?0:+st.srsMax||4)===v?'selected':''}>${l}</option>`).join('')}</select></label></div>
-  <p class="sm mut">Quante volte più veloce della prima lettura: se i ripassi ti richiedono più tempo, scegli un numero più basso. I ripassi brevi riportano ogni capitolo letto per 10–15 minuti dopo 1, 3, 7, 14 e 30 giorni.</p></section>
- </form>`};
+  <p class="sm mut">Quante volte più veloce della prima lettura: se i ripassi ti richiedono più tempo, scegli un numero più basso. I ripassi brevi riportano ogni capitolo letto per 10–15 minuti dopo 1, 3, 7, 14 e 30 giorni.</p></form>`}};
 const bkInfo=()=>{let l=null;try{l=localStorage.getItem(BKK)}catch{}const n=l?diffD(l,today()):null,real=S.core.exams.some(e=>!String(e.id).startsWith('demo_'));
  return{due:real&&(n==null||n>=7),t:n==null?'Non hai ancora fatto un backup':`Ultimo backup ${n<=0?'oggi':n===1?'ieri':`${n} giorni fa, il ${fmtD(l,{day:'numeric',month:'long'})}`}`}};
-function abbBox(){if(!ABB||!ABB.on||!ABB.ready)return'';const p=ABB.price?` a ${esc(ABB.price)}`:'';
- const t=!ABB.active?(ABB.was?'Non è attivo: puoi vedere i tuoi dati, ma il piano è fermo.':ABB.intro?'Puoi iniziare con la prova gratuita.':'Serve per creare il tuo piano.')
+/* piani dell'abbonamento: nella versione dello Store arrivano da Apple (ABB.plans: id, m = mesi, p = prezzo, t = prezzo scritto, cur = valuta);
+ nelle altre copie dell'app Apple si vedono quelli previsti, senza pulsante per abbonarsi. Nella web app la voce non c'è */
+const PL0=[{id:'mensile',m:1,p:3.99},{id:'trimestrale',m:3,p:8.99},{id:'annuale',m:12,p:19.99}];
+const PLN={1:['Mensile','al mese'],3:['Trimestrale','ogni 3 mesi'],6:['Semestrale','ogni 6 mesi'],12:['Annuale',"all'anno"]};
+const APPLE=!!window.__inTempoApple;
+const plOn=()=>!!(ABB&&ABB.on);
+function plCalc(l){const x=[...l].filter(a=>a.p>0&&PLN[a.m]).sort((a,b)=>a.m-b.m),m=x.find(a=>a.m===1);
+ return x.map(a=>{const y=a.p*12/a.m,ym=m?m.p*12:0;return{...a,n:PLN[a.m][0],per:PLN[a.m][1],y,mo:a.p/a.m,pct:m&&a!==m?Math.max(0,Math.floor((1-y/ym)*100+1e-9)):0,save:m?Math.max(0,ym-y):0}})}
+const plEur=(v,c)=>{try{return new Intl.NumberFormat('it-IT',{style:'currency',currency:c||'EUR'}).format(v)}catch{return v.toFixed(2).replace('.',',')+' €'}};
+function abbState(){if(!plOn())return'';if(!ABB.ready)return'Sto chiedendo ad Apple lo stato dell\'abbonamento.';const p=ABB.price?` a ${esc(ABB.price)}`:'';
+ return !ABB.active?(ABB.was?'Non è attivo: puoi vedere i tuoi dati, ma il piano di studio è fermo.':ABB.intro?'Puoi iniziare con 2 settimane di prova gratuita.':'Serve per creare il tuo piano di studio.')
   :ABB.trial?(ABB.renew?`Prova gratuita fino a ${abbEnd()}, poi si rinnova${p}. Per non pagare, disdici almeno 24 ore prima.`:`Prova gratuita fino a ${abbEnd()}. Hai già disdetto: non paghi niente.`)
-  :ABB.renew?`Attivo.${ABB.end?` Si rinnova ${abbEnd()}${p}.`:''}`:`Attivo${ABB.end?` fino a ${abbEnd()}`:''}. Il rinnovo è spento.`;
- return `<section class="pan" id="imp-abbonamento"><h3>Abbonamento</h3><p class="bkst">${t}</p><button type="button" class="${ABB.active?'ghost':'hl'}" data-abb="${ABB.active?'gestisci':'apri'}">${ABB.active?'Gestisci o disdici':ABB.intro?'Prova gratis':'Abbonati'}</button></section>`}
-function vImp(){
- const cur=S.core.settings.theme||'rosso',b=bkInfo(),back=document.querySelector(`#nav a[href="#${impBack}"]`)?.textContent||'Oggi';
+  :ABB.renew?`Attivo.${ABB.end?` Si rinnova ${abbEnd()}${p}.`:''}`:`Attivo${ABB.end?` fino a ${abbEnd()}`:''}. Il rinnovo è spento.`}
+function planBox(){const on=plOn(),l=plCalc(on?ABB.plans||[]:PL0),max=Math.max(...l.map(a=>a.y),1),best=l.length>1?l.reduce((a,b)=>b.y<a.y?b:a):null,cur=on&&ABB.active?ABB.plan:'',e=(v,a)=>plEur(v,a.cur);
+ const cards=l.map(a=>`<div class="plc${a===best?' best':''}"><h3>${a.n}<span>${a.id===cur?'Il tuo piano':a===best?'Il più conveniente':''}</span></h3><b>${esc(a.t||e(a.p,a))}</b><p>${a.per}</p><p class="ps">${a.pct?`Risparmi il ${a.pct}%`:'Il più flessibile'}</p><p>${a.m>1?`circa ${e(a.mo,a)} al mese`:'paghi un mese alla volta'}</p></div>`).join('');
+ return `<p class="lead">${on?abbState():`In questa versione è tutto aperto e gratis. Questi sono i prezzi <b>previsti</b> per l'App Store: possono cambiare.`}</p>
+ ${l.length?`<div class="plg">${cards}</div>${l.length>1?`<h4 style="margin:0">Quanto spendi in un anno</h4><div class="ply">${l.map(a=>`<div${a===best?' class="best"':''}><span>${a.n}</span><span class="bar"><i style="width:${Math.round(a.y/max*100)}%"></i></span><b>${e(a.y,a)}</b><small>${a.save>.005?`${e(a.save,a)} in meno`:''}</small></div>`).join('')}</div>`:''}`
+  :`<p class="mut">I prezzi arrivano dall'App Store: per vederli serve internet.</p>`}
+ ${on?`<div class="row" style="margin-top:20px;gap:8px"><button type="button" class="${ABB.active?'':'hl'}" data-abb="${ABB.active?'gestisci':'apri'}">${ABB.active?'Cambia piano o disdici':ABB.intro?'Prova gratis':'Abbonati'}</button></div>`:''}
+ <p class="sm mut" style="margin:16px 0 0">${on&&!ABB.intro?'':'Per chi si abbona la prima volta: 2 settimane di prova gratuita, poi il pagamento parte da solo se non disdici. '}Pagamento, rinnovo e disdetta li gestisce Apple. Senza abbonamento puoi sempre vedere i tuoi dati e scaricare il backup.</p>`}
+const IMI={tema:'<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.300-1-1.500-1-2.600 0-.9.700-1.500 1.700-1.500H17a4 4 0 0 0 4-4C21 6.600 17 3 12 3z"/><path d="M7.500 12h.01M9.500 7.800h.01M14.500 7.800h.01"/>',icona:'<rect x="4" y="6" width="14" height="14" rx="4"/><circle cx="18" cy="6" r="3"/>',ritmo:'<path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/>',ripassi:'<path d="M20 12a8 8 0 1 1-2.500-5.800"/><path d="M20 3v4h-4"/>',piano:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/>',backup:'<path d="M12 4v11M8 11l4 4 4-4M5 20h14"/>',copie:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',azzera:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',aiuto:'<circle cx="12" cy="12" r="9"/><path d="M9.700 9.500a2.400 2.400 0 1 1 3.500 2.100c-.8.400-1.200.9-1.200 1.700M12 16.500h.01"/>'};
+const impIc=k=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IMI[k]}</svg>`;
+/* gruppi di voci: [chiave, nome, valore a destra]; con la quarta casella la voce apre subito una finestra invece di una pagina */
+function impVoci(){const st=S.core.settings,t=THEMES.find(x=>x[0]===(st.theme||'rosso'))||THEMES[0],b=bkInfo(),sv=st.srsOn===false?0:+st.srsMax||4;
+ return [[['tema','Tema',`<i style="background:${t[2]}"></i>${t[1]}`],...(BADGE_OK()?[['icona',"Numero sull'icona",badgeOn()?'Attivo':'Spento']]:[])],
+  [['ritmo','Ritmo di studio',`${String(st.pph).replace('.',',')} pagine/ora`],['ripassi','Ripassi',sv?`fino a ${sv} brevi`:'']],
+  ...(APPLE||plOn()?[[['piano','Piano e abbonamento',!plOn()?'':!ABB.ready?'':ABB.active?(ABB.trial?'In prova':'Attivo'):'Non attivo']]]:[]),
+  [['backup','Backup',b.due?'<span class="due">da fare</span>':''],['copie','Copie automatiche','','data-bkcp'],['azzera',"Azzera l'app",'','data-wipe']],
+  [['aiuto','Aiuto e privacy','']]]}
+function impPage(k){const st=S.core.settings,cur=st.theme||'rosso',b=bkInfo();
  const row=(a,t,d)=>`<button type="button" class="setl" ${a}><span>${t}${d?`<small>${d}</small>`:''}</span>${CHEV}</button>`;
- return `<div class="imph"><h1>Impostazioni</h1><span class="sp"></span><a class="btn ghost sm" href="#${impBack}">Torna a ${esc(back)}</a></div>
- <div class="imp"><div class="stack">
- <section class="pan" id="imp-aspetto"><h3>Aspetto</h3><div class="thms" role="radiogroup" aria-label="Colore dell'app">${THEMES.map(([k,n,c])=>`<button type="button" role="radio" aria-checked="${k===cur}" class="${k===cur?'on':''}" data-th="${k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
- ${BADGE_OK()?`<div class="setsec">${badgeBox()}</div>`:''}</section>
- <section class="pan" id="imp-studio"><h3>Studio</h3><p class="sm mut" style="margin:0 0 12px">Il piano si aggiorna appena cambi un valore.</p>${setForm()}
- <p class="sm mut" style="margin:14px 0 0">Per i giorni in cui non puoi studiare: <a href="#calendario">Calendario › Segna giorni di pausa</a>.</p></section>
- </div><div class="stack">
- <section class="pan" id="imp-dati"><h3>I tuoi dati</h3><p class="bkst ${b.due?'due':''}">${b.t}${b.due?': è il momento di farne uno':''}</p>
- <button type="button" class="hl" data-bkdl>Scarica il backup</button>
- <p class="sm mut" style="margin:12px 0 8px">I dati stanno solo su questo ${DEVN}: il backup serve a non perderli. Contiene tutto tranne i PDF, che si ricaricano a parte.</p>
- ${row('data-bkimp','Importa un backup','Da un file o da un testo copiato')}${row('data-bkcp','Copie automatiche','Una al giorno, per tornare indietro se qualcosa va storto')}${row('data-wipe',"Azzera l'app",'Cancella tutto e riparti da zero')}</section>
- ${abbBox()}
- <section class="pan" id="imp-aiuto"><h3>Aiuto</h3>${row('data-guide','Guida','Come funziona l\'app, in un minuto')}${row('data-gloss',"Le parole dell'app",'Cosa vogliono dire compito, sessione, ripasso')}
+ if(k==='tema')return `<p class="lead">Il colore di pulsanti, grafici e riquadri. I colori degli esami non cambiano.</p><div class="thms" role="radiogroup" aria-label="Colore dell'app">${THEMES.map(([k,n,c])=>`<button type="button" role="radio" aria-checked="${k===cur}" class="${k===cur?'on':''}" data-th="${k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
+ <div class="hero thp" aria-hidden="true"><b>24</b><div><p>pagine ancora da fare oggi</p><div class="bar"><i style="width:60%"></i></div></div><span>Inizia</span></div>`;
+ if(k==='icona')return badgeBox();
+ if(k==='ritmo')return `<p class="lead">Il piano si aggiorna appena cambi un valore.</p>${setForm().ritmo}<p class="sm mut" style="margin:14px 0 0">Per i giorni in cui non puoi studiare: <a href="#calendario">Calendario › Segna giorni di pausa</a>.</p>`;
+ if(k==='ripassi')return `<p class="lead">Il piano si aggiorna appena cambi un valore.</p>${setForm().ripassi}`;
+ if(k==='piano')return planBox();
+ if(k==='backup')return `<p class="bkst ${b.due?'due':''}">${b.t}${b.due?': è il momento di farne uno':''}</p><button type="button" class="hl" data-bkdl>Scarica il backup</button>
+ <p class="sm mut" style="margin:12px 0 8px">I dati stanno solo su questo ${DEVN}: il backup serve a non perderli. Contiene tutto tranne i PDF, che si ricaricano a parte.</p>${row('data-bkimp','Importa un backup','Da un file o da un testo copiato')}`;
+ return `${row('data-guide','Guida','Come funziona l\'app, in un minuto')}${row('data-gloss',"Le parole dell'app",'Cosa vogliono dire compito, sessione, ripasso')}
  <a class="setl" href="mailto:${ACC_MAIL}?subject=${encodeURIComponent('In Tempo, versione '+APPV)}"><span>Scrivi all'assistenza<small>${ACC_MAIL}</small></span>${CHEV}</a>
  <a class="setl" href="privacy.html"><span>Privacy e termini</span>${CHEV}</a>
- <p class="sm mut" style="margin:12px 0 0">In Tempo, versione ${APPV}</p></section>
- </div></div>`}
-function bindImp(){const v=$('#view');
+ <p class="sm mut" style="margin:12px 0 0">In Tempo, versione ${APPV}</p>`}
+function vImp(){const g=impVoci(),all=g.flat().filter(v=>!v[3]),has=all.find(v=>v[0]===impSub),v=has||all[0],back=document.querySelector(`#nav a[href="#${impBack}"]`)?.textContent||'Oggi',c=CHEV.replace('<svg','<svg class="chev"');
+ return `<div class="imph${has?' sub':''}"><h1>Impostazioni</h1><span class="sp"></span><a class="btn ghost sm impa" href="#${impBack}">Torna a ${esc(back)}</a><a class="btn ghost sm impb" href="#impostazioni">Tutte le voci</a></div>
+ <div class="imp${has?' sub':''}"><div class="impm" role="navigation" aria-label="Voci delle impostazioni">${g.map(x=>`<div class="impg">${x.map(([k,n,val,act])=>{const i=`${impIc(k)}<span>${n}</span>${val?`<em>${val}</em>`:''}${c}`;
+  return act?`<button type="button" class="impv" ${act}>${i}</button>`:`<a class="impv${k===v[0]?' on':''}" href="#impostazioni/${k}"${k===v[0]?' aria-current="page"':''}>${i}</a>`}).join('')}</div>`).join('')}</div>
+ <div class="impd"><section class="pan" id="imp-${v[0]}"><h2>${v[1]}</h2>${impPage(v[0])}</section></div></div>`}
+function bindImp(){const v=$('#view'),on=(q,f)=>v.querySelectorAll(q).forEach(x=>x.onclick=f);
  v.querySelectorAll('[data-th]').forEach(x=>x.onclick=()=>{S.core.settings.theme=x.dataset.th;save('core');applyTheme();render();$(`#view [data-th="${x.dataset.th}"]`)?.focus({preventScroll:true})});
- const bdg=v.querySelector('[data-badge]');if(bdg)bdg.onclick=badgeToggle;
- v.querySelector('[data-bkdl]').onclick=bkDown;v.querySelector('[data-bkimp]').onclick=bkImpDlg;v.querySelector('[data-bkcp]').onclick=cpDlg;v.querySelector('[data-wipe]').onclick=wipeDlg;
- const hf=$('#hf'),st=S.core.settings;hf.onsubmit=e=>{e.preventDefault();document.activeElement?.blur()};
- hf.onchange=e=>{const n=e.target.name,fd=new FormData(hf);st.pph=Math.max(1,+fd.get('pph')||8);st.maxSubj=+fd.get('maxSubj')||0;st.revSpeed=+fd.get('revSpeed')||2;st.fastSpeed=+fd.get('fastSpeed')||0;const sv=+fd.get('srs');st.srsOn=sv>0;if(sv)st.srsMax=sv;changed();toast('Piano aggiornato');
-  if(e.target.tagName==='SELECT')$(`#hf [name=${n}]`)?.focus({preventScroll:true})};
- if(impTo){const e=$('#imp-'+impTo);impTo=null;setTimeout(()=>e?.scrollIntoView({block:'center'}),0)}}
+ on('[data-badge]',badgeToggle);on('[data-bkdl]',bkDown);on('[data-bkimp]',bkImpDlg);on('[data-bkcp]',cpDlg);on('[data-wipe]',wipeDlg);
+ const hf=v.querySelector('.hf'),st=S.core.settings;if(!hf)return;hf.onsubmit=e=>{e.preventDefault();document.activeElement?.blur()};
+ hf.onchange=e=>{const n=e.target.name,x=+e.target.value;   /* si salva solo il campo cambiato */
+  if(n==='pph')st.pph=Math.max(1,x||8);if(n==='maxSubj')st.maxSubj=x||0;if(n==='revSpeed')st.revSpeed=x||2;if(n==='fastSpeed')st.fastSpeed=x||0;if(n==='srs'){st.srsOn=x>0;if(x)st.srsMax=x}
+  changed();toast('Piano aggiornato');if(e.target.tagName==='SELECT')$(`.hf [name=${n}]`)?.focus({preventScroll:true})}}
 function vPiano(){
  const st=S.core.settings,s=stats(),t=today(),ri=readInfo();
  const ex=examsSorted(),fut=ex.filter(e=>e.date>=t),past=ex.filter(e=>e.date<t);
@@ -2644,7 +2669,7 @@ async function badgeToggle(){if(badgeOn()){try{localStorage.setItem('prova-quade
 function render(){
  if(LOCKED){lockView();return}
  badgeUpd();
- let h=location.hash.slice(1);if(h==='materiali')h='piano';const k=V[h]?h:'oggi';
+ let h=location.hash.slice(1);if(h==='materiali')h='piano';const hs=h.split('/');h=hs[0];const k=V[h]?h:'oggi';if(k==='impostazioni')impSub=hs[1]||'';
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+k));$('#st').classList.toggle('on',k==='impostazioni');if(k!=='impostazioni')impBack=k;navShow();
  applyTheme();
  if(S.core.city&&cityLoad(S.core.city.id))try{cityCheck()}catch(e){showErr(e?.message||e,e?.stack)}
@@ -2691,7 +2716,7 @@ function bind(k){
    const used=new Set(S.core.exams.filter(x=>x.date>=today()).map(x=>x.color));
    const ex={id:uid(),name:String(fd.get('name')).trim().slice(0,80),date,start:fd.get('start')&&fd.get('start')<date?fd.get('start'):null,color:COLS.find(c=>!used.has(c))||COLS[S.core.exams.length%COLS.length],pph:null};
    S.core.exams.push(ex);KEEP.delete('newex');KEEP.add('ex-'+ex.id);changed();toast(ex.name+' aggiunto: carica i materiali e ti dico se ci sta');document.querySelector(`[data-exam="${ex.id}"]`)?.scrollIntoView({block:'center'})};
-  v.querySelector('[data-sets]')?.addEventListener('click',()=>{impTo='studio';location.hash='impostazioni'});
+  v.querySelector('[data-sets]')?.addEventListener('click',()=>{location.hash='impostazioni/ritmo'});
   v.querySelectorAll('[data-dellim]').forEach(b=>b.onclick=()=>{const k=b.dataset.dellim,st=S.core.settings;if(k[0]==='w')st.hours[+k.slice(1)]=null;else delete st.hoursOverride[k.slice(1)];changed();toast('Limite tolto')});
   v.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{editEx=editEx===b.dataset.edit?null:b.dataset.edit;render()});
   v.querySelectorAll('[data-exf]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const ex=examById(f.dataset.exf),fd=new FormData(f),b0=fitNo();
