@@ -143,6 +143,7 @@ label.chip:has(input:checked){background:var(--ink);color:var(--bg);border-color
 .h3b{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.h3b button{min-height:34px;padding:0 16px;font-size:13.5px}
 .h3b .nowb{background:#fff;color:#0a0a0b;border-color:#fff;font-weight:600}.h3b .nowg{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
 @media(max-width:700px){.hero.h3{--h:86px;padding:16px 12px}.h3c{padding:0 8px;gap:8px}.h3n{border-radius:16px}.h3l{font-size:13.5px}.h3s{font-size:11.5px}.sttm{border-width:4px}.h3b{flex-direction:column;gap:8px}.h3b button{min-height:30px;padding:0 8px;font-size:12px}}
+.arr{border-block:1px solid var(--line);padding:12px 0;margin:12px 0}.ard{font:500 22px/1.3 Sora,system-ui,sans-serif}.ard.no,.arn{color:var(--red)}
 .t-esercizi{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .esl{margin:10px 0 0;padding-right:12px;max-height:46vh;overflow:auto;border-block:1px solid var(--line)}.esl details+details{border-top:1px solid var(--line)}.esl summary{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none}.esl summary::-webkit-details-marker{display:none}.esl summary .fct,.esr .fct{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .esr{display:flex;align-items:center;gap:10px;min-height:40px;padding:4px 0}.esl .esr{padding-left:28px}.esr>label{display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer}.esl input,.esck input{width:18px;height:18px;flex:none;margin:0;accent-color:var(--hl)}
@@ -643,7 +644,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-25.3-prova';
+const APPV='2026-12-25.4-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -2134,6 +2135,54 @@ function examProg(e){const P=S.plan.plan,es=examStats(e,{dbf:doneByFile()}),tot=
  const risk=(P?.warns||[]).some(w=>w.startsWith(e.name+':'));
  const st=!tot?['','nessun materiale']:done>=tot?['ok','prima lettura finita','lettura finita']:risk?['no','a rischio: guarda in Piano','a rischio']:dl<=-5?['no',`indietro di ${-dl} pagine`,`indietro di ${-dl}`]:dl>=5?['ok',`avanti di ${dl} pagine`,`avanti di ${dl}`]:[dl<0?'part':'ok',dl?`in linea · ${dl>0?'+':'−'}${Math.abs(dl)} ${Math.abs(dl)===1?'pagina':'pagine'}`:'in linea','in linea'];
  return{tot,done,st}}
+/* ---------- data di arrivo ----------
+ Quando finirai la prima lettura di un esame, a come studi davvero. Per ogni giorno passato confronto quanto prevedeva il piano
+ e quanto è stato fatto (in minuti di lavoro previsti: chi legge piano ma finisce il compito è in pari). Poi percorro il piano
+ da oggi in avanti tante volte, ogni volta pescando giornate come quelle vere: le date che escono danno quella centrale e il margine.
+ Pesano di più i giorni recenti e quelli della stessa materia; qualche giornata tipo all'inizio evita conclusioni da due giorni soli. */
+const AR_MIN=5,AR_HALF=14,AR_N=160,AR_PRIOR=[[1,2],[.6,.6],[0,.4]];
+function arDays(t=today()){const by=new Map(),o=[];for(const l of S.logs.logs)if(l.taskId)(by.get(l.taskId)||by.set(l.taskId,[]).get(l.taskId)).push(l);
+ const ids=new Set(),from=addD(t,-60);
+ for(const d of S.plan.plan?.days||[]){if(d.date>=t||d.date<from)continue;const m={};
+  for(const k of mainT(d.tasks)){if(!k.examId||k.type==='simulazione')continue;ids.add(k.id);const x=m[k.examId]=m[k.examId]||{plan:0,got:0};x.plan+=k.min;const L=by.get(k.id)||[];
+   if(k.type==='esercizi'){const g=new Set(L.flatMap(l=>Object.keys(l.es||{})));x.got+=k.done?k.min:k.min*Math.min(1,g.size/Math.max(1,(k.ex||[]).length))}
+   else{const n=k.to-k.from+1,g=L.reduce((a,l)=>a+(+l.pages||0),0);x.got+=k.min/n*(k.done?Math.max(n,g):g)}}
+  for(const[e,x]of Object.entries(m))if(x.plan>0)o.push({d:d.date,e,plan:x.plan,got:x.got})}
+ /* sessioni libere: contano per la materia in quel giorno */
+ for(const l of S.logs.logs){if(l.taskId&&ids.has(l.taskId)||l.type!=='studio')continue;const e=fileById(l.fileId)?.examId,x=o.find(y=>y.d===l.date&&y.e===e);if(x)x.got+=(+l.pages||0)/(effPph()||8)*60}
+ return o.map(x=>({...x,r:Math.min(1.6,x.got/x.plan)}))}
+function arrive(e,D=arDays()){const t=today(),P=S.plan.plan,es=examStats(e,{dbf:doneByFile()});if(!P||!es.tot||es.left<=0||e.date<=t)return null;
+ const n=new Set(D.map(x=>x.d)).size;if(n<AR_MIN)return{wait:AR_MIN-n};
+ const Q=[];for(const d of P.days){if(d.date<t||d.date>=e.date)continue;let r=0,a=0;for(const k of mainT(d.tasks)){if(k.examId!==e.id||k.type==='simulazione')continue;
+   const left=k.done?0:noPg(k.type)?1:Math.max(0,1-taskReach(k).got/(k.to-k.from+1));a+=k.min*left;if(k.type==='studio')r+=k.min*left}if(a>0)Q.push([d.date,r,a])}
+ const tot=Q.reduce((a,q)=>a+q[1],0),end=Q.filter(q=>q[1]>0).pop()?.[0];if(!end)return null;
+ /* pagine che nel piano non entrano: contano come lavoro in più */
+ const pg=P.days.filter(d=>d.date>=t).flatMap(d=>d.tasks).filter(k=>k.examId===e.id&&k.type==='studio'&&!k.done).reduce((a,k)=>{const r=taskReach(k);return a+r.need-r.got},0),need=tot*(pg?Math.max(1,es.left/pg):1);
+ const O=[...D.map(x=>({r:x.r,w:Math.pow(.5,diffD(x.d,t)/AR_HALF)*(x.e===e.id?5:1)})),...AR_PRIOR.map(([r,w])=>({r,w}))];
+ let sd=2166136261;for(const c of e.id+t)sd=Math.imul(sd^c.charCodeAt(0),16777619);const rnd=()=>{sd=sd+0x6D2B79F5|0;let x=Math.imul(sd^sd>>>15,1|sd);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};
+ const avg=Q.reduce((a,q)=>a+q[2],0)/Math.max(1,Q.length),gap=Math.max(1,diffD(Q[0][0],Q[Q.length-1][0])/Math.max(1,Q.length-1)),res=[];
+ for(let i=0;i<AR_N;i++){const W=[];let s=0;for(const x of O){s+=x.w*-Math.log(1-rnd());W.push(s)}
+  const draw=()=>{const u=rnd()*s;let j=0;while(W[j]<u)j++;return O[j].r};let left=need,fin=null;
+  /* fino alla fine prevista conta il tempo per leggere, poi tutto quello della materia: la lettura arretrata passa prima dei ripassi */
+  for(const[d,r,a]of Q){left-=(d<=end?r:a)*draw();if(left<=need*.004+.5){fin=d;break}}
+  if(!fin){let x=e.date,k=0;while(left>0&&k<400){left-=avg*draw();x=addD(x,1);k+=1}fin=addD(e.date,Math.min(400,Math.round(k*gap)))}
+  res.push(fin)}
+ res.sort();const q=p=>res[Math.min(AR_N-1,Math.floor(p*AR_N))];
+ /* minuti in più al giorno per tornare alla data del piano */
+ const rm=O.reduce((a,x)=>a+x.r*x.w,0)/O.reduce((a,x)=>a+x.w,0),nd=Q.filter(q=>q[0]<=end&&q[1]>0).length,lo=q(.1),hi=q(.9),w=lo<hi?1:0;
+ return{mid:q(.5),lo:w&&addD(lo,-1)>=t?addD(lo,-1):lo,hi:addD(hi,w),end,late:res.filter(d=>d>=e.date).length/AR_N,more:Math.max(0,(need-tot*rm)/Math.max(1,nd)/clamp(rm,.5,1)),n}}
+const arD=d=>pd(d).toLocaleDateString('it-IT',{day:'numeric',month:'long',...(diffD(today(),d)>300?{year:'numeric'}:{})});
+const arI=d=>(/^(8|11) /.test(arD(d))?"l'":'il ')+arD(d);
+const arS=d=>pd(d).toLocaleDateString('it-IT',{day:'numeric',month:'short'});
+/* nel dettaglio dell'esame: data, margine e cosa fare */
+function arBox(e){const a=arrive(e);if(!a)return'';
+ if(a.wait)return `<div class="arr"><span class="sm mut">Fine della lettura</span><p class="sm" style="margin:2px 0 0">${a.wait===1?'Ancora un giorno di piano':`Ancora ${a.wait} giorni di piano`} e potrò dirti quando finirai, a come studi davvero.</p></div>`;
+ const no=a.late>=.5,sl=diffD(a.end,a.mid),rest=diffD(a.mid,e.date)-1,m=Math.max(5,Math.ceil(a.more/5)*5);
+ const tip=no?`Di questo passo non finisci prima dell'esame. ${m<=120?`Servono circa <b>${fmtMin(m)} in più al giorno</b> per questa materia, oppure meno pagine da studiare.`:'Il tempo da recuperare ogni giorno è troppo: conviene <b>togliere pagine</b> o <b>spostare l\'esame</b>.'}`
+  :sl>2?`Il piano prevede ${esc(arI(a.end))}. ${m<=120?`Per tornarci servono circa <b>${fmtMin(m)} in più al giorno</b>.`:''}`:sl<-2?`Sei più veloce del piano, che prevede ${esc(arI(a.end))}.`:'Sei in linea con il piano.';
+ return `<div class="arr"><span class="sm mut">Fine della lettura, a come studi davvero</span><div class="ard ${no?'no':''}">${no?'Dopo l\'esame':esc(arD(a.mid))}</div>
+ <p class="sm" style="margin:2px 0 0">${no?'':`${a.lo<a.hi?`Probabilmente tra ${esc(arI(a.lo))} e ${esc(a.hi>=e.date?'il giorno dell\'esame':arI(a.hi))}. `:''}${rest>0?`Poi ${rest===1?'resta 1 giorno':`restano ${rest} giorni`} per ripassare. `:''}`}${tip}</p></div>`}
+
 /* ---------- quanto sei pronto ----------
    ogni capitolo letto vale il 35%; i ripassi brevi andati bene lo portano fino al 100% (livello del ripasso a intervalli),
    «poco» lo riporta giù, «non chiaro» e un ripasso saltato da molto lo abbassano; con almeno 3 flashcard provate
@@ -2150,14 +2199,14 @@ function readiness(e,t=today()){const ri=readInfo();let tot=0,got=0,unread=0;con
  const weak=all.filter(x=>x.m!=null&&x.m<.5).sort((a,b)=>a.m-b.m||a.c.a-b.c.a);
  return{pct:tot?Math.round(got/tot*100):0,tot,unread,weak,all}}
 const readyHint=r=>!r.tot?'':r.unread>=r.tot?'ancora niente da ripassare: prima la lettura':r.weak.length?`da rafforzare: ${r.weak.slice(0,2).map(x=>x.c.t).join(', ')}${r.weak.length>2?` e altri ${r.weak.length-2}`:''}`:r.unread?`mancano ${r.unread} pagine da leggere`:r.pct>=90?'ben preparato: tieni il ritmo dei ripassi':'ripassi brevi e flashcard lo fanno salire';
-function progBox(){const ex=upcoming().filter(e=>e.date>today());if(!ex.length)return'';
- return `<div class="pan"><h3>A che punto sei</h3>${ex.map(e=>{const p=examProg(e),pc=p.tot?Math.round(p.done/p.tot*100):0,n=diffD(today(),e.date),r=readiness(e);
+function progBox(){const ex=upcoming().filter(e=>e.date>today());if(!ex.length)return'';const D=arDays();
+ return `<div class="pan"><h3>A che punto sei</h3>${ex.map(e=>{const p=examProg(e),pc=p.tot?Math.round(p.done/p.tot*100):0,n=diffD(today(),e.date),r=readiness(e),a=arrive(e,D);
   return `<button type="button" class="prg" data-ready="${esc(e.id)}" title="${p.done} di ${p.tot} pagine lette · ${esc(p.st[1])}"><span class="prt">${exDot(e)}<b>${esc(e.name)}</b><span class="prs ${p.st[0]}">${esc(p.st[2]||p.st[1])}</span></span>
-  <span class="pbar"><i style="width:${pc}%;background:${esc(e.color||'var(--brand)')}"></i></span><span class="prt sm mut"><span>${n===1?'manca 1 giorno':`mancano ${n} giorni`}</span><span class="prr">${r.pct?`pronto al ${r.pct}%`:''}</span></span></button>`}).join('')}</div>`}
+  <span class="pbar"><i style="width:${pc}%;background:${esc(e.color||'var(--brand)')}"></i></span><span class="prt sm mut"><span>${n===1?'manca 1 giorno':`mancano ${n} giorni`}${a?.mid?a.late>=.5?' · <span class="arn">non finisci in tempo</span>':` · fine lettura ${esc(arS(a.mid))}`:''}</span><span class="prr">${r.pct?`pronto al ${r.pct}%`:''}</span></span></button>`}).join('')}</div>`}
 const RDYST=m=>m==null?['','da leggere']:m<.36?['part','letto, da ripassare']:m<.5?['no','debole']:m<.8?['part','medio']:['ok','solido'];
 function openReady(eid){const e=examById(eid);if(!e)return;const r=readiness(e);
  $('#dlg').innerHTML=`<h2>Quanto sei pronto</h2><p class="sm mut">${esc(e.name)} · esame ${esc(fmtD(e.date))} · ${examProg(e).done} di ${examProg(e).tot} pagine lette · ${esc(examProg(e).st[1])}</p>
- <div class="row" style="align-items:baseline;gap:10px;margin:8px 0"><span class="fcbig">${r.pct}%</span><span class="mut">${esc(readyHint(r))}</span></div>
+ <div class="row" style="align-items:baseline;gap:10px;margin:8px 0"><span class="fcbig">${r.pct}%</span><span class="mut">${esc(readyHint(r))}</span></div>${arBox(e)}
  <p class="sm mut">Ogni capitolo letto vale il 35%. I <b>ripassi brevi</b> andati bene lo fanno salire fino al 100%; «poco», «non chiaro» o un ripasso saltato da tanto lo fanno scendere. Se hai provato almeno 3 <b>flashcard</b> del capitolo, quelle sapute contano per il 40%. Il totale pesa ogni capitolo per le sue pagine.</p>
  ${readF(e.id).map(f=>`<h3 style="margin:14px 0 4px">${esc(f.name)}</h3>${r.all.filter(x=>x.f===f).map(x=>{const st=RDYST(x.m),pc=x.m==null?0:Math.round(x.m*100);
   return `<div class="rdc"><span class="fct" title="${esc(x.c.t)}">${esc(x.c.t)}</span><span class="pill ${st[0]}">${st[1]}</span><span class="sm mut num">${x.m==null?'—':pc+'%'}</span><div class="pbar"><i style="width:${pc}%;background:${esc(e.color||'var(--brand)')}"></i></div></div>`}).join('')}`).join('')}
