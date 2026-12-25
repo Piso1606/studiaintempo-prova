@@ -643,7 +643,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-25.2-prova';
+const APPV='2026-12-25.3-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -1395,7 +1395,7 @@ function stratView(st){if(!st)return'';
 let pdfP;const PJ='vendor/pdfjs/';/* lettore PDF incluso nell'app: niente servizi esterni */
 const loadPdf=()=>pdfP??=new Promise((res,rej)=>{const b=document.createElement('script');b.src=PJ+'pdf.min.js';b.onerror=()=>{pdfP=null;rej()};b.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.js';res(pdfjsLib)};document.head.append(b)});
 async function readPdf(file){
- const lib=await loadPdf();const doc=await lib.getDocument({data:await file.arrayBuffer()}).promise;
+ const lib=await loadPdf();const doc=await lib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise;
  const info={pages:doc.numPages,outline:[],toc:''};
  try{const ol=await doc.getOutline();const walk=async(items,lvl)=>{for(const it of items||[]){if(info.outline.length>=80)return;
    try{let dest=it.dest;if(typeof dest==='string')dest=await doc.getDestination(dest);if(dest&&dest[0]){const p=await doc.getPageIndex(dest[0]);info.outline.push({t:(lvl?'— ':'')+String(it.title).slice(0,80),p:p+1})}}catch{}
@@ -1426,7 +1426,7 @@ let pdfDoc=null,pdfObs=null;
 async function openPdfPages(b,name,page=0){
  const box=$('#pdfpg'),fr=$('#pdff');fr.hidden=true;box.hidden=false;box.innerHTML='<p class="mut" style="padding:20px;text-align:center">Apro il PDF…</p>';
  $('#pdft').textContent=name;$('#pdfv').classList.add('on');
- try{const lib=await loadPdf();pdfDoc=await lib.getDocument({data:new Uint8Array(await b.arrayBuffer())}).promise}
+ try{const lib=await loadPdf();pdfDoc=await lib.getDocument({data:new Uint8Array(await b.arrayBuffer()),isEvalSupported:false}).promise}
  catch{box.innerHTML='<p class="mut" style="padding:20px;text-align:center">Non riesco ad aprire il PDF (serve internet la prima volta).</p>';return}
  const doc=pdfDoc,v1=(await doc.getPage(1)).getViewport({scale:1}),ratio=v1.height/v1.width;
  box.innerHTML=Array.from({length:doc.numPages},(_,i)=>`<div class="pg" data-p="${i+1}" style="aspect-ratio:${1/ratio}"><span>${i+1}</span></div>`).join('');
@@ -1549,7 +1549,7 @@ function findEs(P,caps=[]){
    if(add(m[1],p,m[3],!!pre))Object.assign(list,{last:k,pre,x:start||list.x==null?x:list.x,p,fresh:false})}}
  return out}
 /* righe di testo del PDF, pagina per pagina */
-async function pdfLines(blob,step=()=>true){const lib=await loadPdf(),doc=await lib.getDocument({data:await blob.arrayBuffer()}).promise,P=[];let n=0;
+async function pdfLines(blob,step=()=>true){const lib=await loadPdf(),doc=await lib.getDocument({data:await blob.arrayBuffer(),isEvalSupported:false}).promise,P=[];let n=0;
  try{for(let p=1;p<=doc.numPages;p++){if(!step(p,doc.numPages))return null;const pg=await doc.getPage(p),tc=await pg.getTextContent(),L=[];let c=null;
   for(const it of tc.items){const x=it.transform[4],y=it.transform[5],h=Math.abs(it.transform[3])||it.height||10;
    if(c&&(c.end||Math.abs(y-c.y)>h*.6))c=null;
@@ -2347,7 +2347,7 @@ function vFlash(){const ex=fcExams();
 
 /* testo delle pagine di un capitolo, dal PDF salvato sul dispositivo ('' se non c'è o è una scansione) */
 async function chText(f,c){try{if(!f||!hasPdf(f))return'';const b=await pdfGet(f.id);if(!b)return'';const lib=await loadPdf();
- const doc=await lib.getDocument({data:await b.arrayBuffer()}).promise;let t='';
+ const doc=await lib.getDocument({data:await b.arrayBuffer(),isEvalSupported:false}).promise;let t='';
  for(let p=c.a;p<=Math.min(c.b,doc.numPages);p++){const tc=await (await doc.getPage(p)).getTextContent();
   const x=tc.items.map(i=>i.str+(i.hasEOL?'\n':' ')).join('').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();if(x)t+=`[pagina ${p}]\n${x}\n\n`}
  return t.replace(/\[pagina \d+\]\n/g,'').trim().length<80*(c.b-c.a+1)/4?'':t.trim()}catch{return''}}
