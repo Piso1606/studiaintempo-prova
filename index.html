@@ -143,6 +143,7 @@ label.chip:has(input:checked){background:var(--ink);color:var(--bg);border-color
 .h3b{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.h3b button{min-height:34px;padding:0 16px;font-size:13.5px}
 .h3b .nowb{background:#fff;color:#0a0a0b;border-color:#fff;font-weight:600}.h3b .nowg{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
 @media(max-width:700px){.hero.h3{--h:86px;padding:16px 12px}.h3c{padding:0 8px;gap:8px}.h3n{border-radius:16px}.h3l{font-size:13.5px}.h3s{font-size:11.5px}.sttm{border-width:4px}.h3b{flex-direction:column;gap:8px}.h3b button{min-height:30px;padding:0 8px;font-size:12px}}
+.rdh{display:grid;gap:10px;margin:12px 0 20px}.rdl{display:grid;grid-template-columns:104px minmax(0,1fr) 88px;gap:12px;align-items:center;font-size:14px}.rdl b{font-weight:500;text-align:right;white-space:nowrap}.rdl .pbar{display:block;position:relative;margin:0;background:color-mix(in srgb,var(--ink) 10%,transparent)}.rdl .pbar i{position:absolute;inset:0 auto 0 0;background:var(--brand)}.rdl .pbar i.up{opacity:.4}.rdf{grid-column:2/-1;display:flex;gap:16px}.rdf .ok{color:var(--ok)}.rdf .no{color:var(--red)}
 .arr{border-block:1px solid var(--line);padding:12px 0;margin:12px 0}.ard{font:500 22px/1.3 Sora,system-ui,sans-serif}.ard.no,.arn{color:var(--red)}
 .t-esercizi{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .esl{margin:10px 0 0;padding-right:12px;max-height:46vh;overflow:auto;border-block:1px solid var(--line)}.esl details+details{border-top:1px solid var(--line)}.esl summary{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none}.esl summary::-webkit-details-marker{display:none}.esl summary .fct,.esr .fct{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -644,7 +645,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-25.4-prova';
+const APPV='2026-12-25.5-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -2207,7 +2208,11 @@ const RDYST=m=>m==null?['','da leggere']:m<.36?['part','letto, da ripassare']:m<
 function openReady(eid){const e=examById(eid);if(!e)return;const r=readiness(e);
  $('#dlg').innerHTML=`<h2>Quanto sei pronto</h2><p class="sm mut">${esc(e.name)} · esame ${esc(fmtD(e.date))} · ${examProg(e).done} di ${examProg(e).tot} pagine lette · ${esc(examProg(e).st[1])}</p>
  <div class="row" style="align-items:baseline;gap:10px;margin:8px 0"><span class="fcbig">${r.pct}%</span><span class="mut">${esc(readyHint(r))}</span></div>${arBox(e)}
- <p class="sm mut">Ogni capitolo letto vale il 35%. I <b>ripassi brevi</b> andati bene lo fanno salire fino al 100%; «poco», «non chiaro» o un ripasso saltato da tanto lo fanno scendere. Se hai provato almeno 3 <b>flashcard</b> del capitolo, quelle sapute contano per il 40%. Il totale pesa ogni capitolo per le sue pagine.</p>
+ <div class="rdh"><div class="sm mut">Come sale ogni capitolo</div>
+ <div class="rdl"><span>Lo leggi</span><span class="pbar"><i style="width:35%"></i></span><b class="num">35%</b></div>
+ <div class="rdl"><span>Lo ripassi</span><span class="pbar"><i class="up" style="width:100%"></i><i style="width:35%"></i></span><b class="num">fino a 100%</b></div>
+ <div class="rdl"><span>Flashcard</span><span class="rdf"><span class="ok">↑ se le sai</span><span class="no">↓ se le sbagli</span></span></div>
+ <div class="rdl"><span>Salti i ripassi</span><span class="rdf"><span class="no">↓ scende</span></span></div></div>
  ${readF(e.id).map(f=>`<h3 style="margin:14px 0 4px">${esc(f.name)}</h3>${r.all.filter(x=>x.f===f).map(x=>{const st=RDYST(x.m),pc=x.m==null?0:Math.round(x.m*100);
   return `<div class="rdc"><span class="fct" title="${esc(x.c.t)}">${esc(x.c.t)}</span><span class="pill ${st[0]}">${st[1]}</span><span class="sm mut num">${x.m==null?'—':pc+'%'}</span><div class="pbar"><i style="width:${pc}%;background:${esc(e.color||'var(--brand)')}"></i></div></div>`}).join('')}`).join('')}
  <div class="row" style="margin-top:12px"><a class="btn" href="#flashcard" id="rdfc">Flashcard</a><button type="button" class="ghost" id="rdcl">Chiudi</button></div>`;
