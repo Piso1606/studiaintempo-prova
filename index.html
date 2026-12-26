@@ -144,6 +144,12 @@ label.chip:has(input:checked){background:var(--ink);color:var(--bg);border-color
 @media(max-width:700px){.hero.h3{--h:86px;padding:16px 12px}.h3c{padding:0 8px;gap:8px}.h3n{border-radius:16px}.h3l{font-size:13.5px}.h3s{font-size:11.5px}.sttm{border-width:4px}.h3b{flex-direction:column;gap:8px}.h3b button{min-height:30px;padding:0 8px;font-size:12px}}
 .rdh{display:grid;gap:10px;margin:12px 0 20px}.rdl{display:grid;grid-template-columns:104px minmax(0,1fr) 88px;gap:12px;align-items:center;font-size:14px}.rdl b{font-weight:500;text-align:right;white-space:nowrap}.rdl .pbar{display:block;position:relative;margin:0;background:color-mix(in srgb,var(--ink) 10%,transparent)}.rdl .pbar i{position:absolute;inset:0 auto 0 0;background:var(--brand)}.rdl .pbar i.up{opacity:.4}.rdf{grid-column:2/-1;display:flex;gap:16px}.rdf .ok{color:var(--ok)}.rdf .no{color:var(--red)}
 .arr{border-block:1px solid var(--line);padding:12px 0;margin:12px 0}.ard{font:500 22px/1.3 Sora,system-ui,sans-serif}.ard.no,.arn{color:var(--red)}
+.art{position:relative;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 10%,transparent);margin:16px 0 4px}.art i{position:absolute;top:0;bottom:0;border-radius:4px;background:color-mix(in srgb,var(--c) 45%,transparent)}.art b{position:absolute;top:-4px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--c);border:3px solid var(--card,#161618);box-sizing:border-box}.art u{position:absolute;top:-6px;bottom:-6px;width:2px;margin-left:-1px;background:var(--ink)}
+.arx{position:absolute;transform:translateX(-50%);white-space:nowrap}.artl{position:relative;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mut)}
+.rts{display:grid;margin-top:12px}.rts>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px;min-height:36px}.rts b{font-weight:500;white-space:nowrap}.rts b:last-child{grid-column:2/-1}.rts small{display:block;font-size:13px;color:var(--mut)}
+.ansr{display:grid;margin:0 0 8px}.ansr>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.ansr .dot{margin:0}.ansr b{font-weight:500}.ansr span:last-child{text-align:right}
+.effs{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:4px;font-size:14px}.effs .ok{color:var(--ok)}.effs .no{color:var(--red)}
+.dlb.arb{border:1px solid var(--c)}@media(max-width:700px){.cc .arb{text-align:center;padding:0}.cc .arb span{display:none}}
 .t-esercizi{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .esl{margin:10px 0 0;padding-right:12px;max-height:46vh;overflow:auto;border-block:1px solid var(--line)}.esl details+details{border-top:1px solid var(--line)}.esl summary{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none}.esl summary::-webkit-details-marker{display:none}.esl summary .fct,.esr .fct{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .esr{display:flex;align-items:center;gap:10px;min-height:40px;padding:4px 0}.esl .esr{padding-left:28px}.esr>label{display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer}.esl input,.esck input{width:18px;height:18px;flex:none;margin:0;accent-color:var(--hl)}
@@ -654,7 +660,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-26.5-prova';
+const APPV='2026-12-26.6-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -996,6 +1002,9 @@ function buildPlan(from,boost=1,skipT=new Set(),plus={},plusE=new Set(),skipE=ne
 const tid=(d,ty,f,a)=>NV?'k'+nvHash([d,ty,f,a].join('|')):uid();
 function regen(from=today()){
  if(abbL()&&!ABBG&&!ABBFREE&&S.plan.plan?.v===9)return;/* senza abbonamento il piano resta com'era */
+ S.plan.plan=planMake(from);save('plan')}
+/* il piano nuovo, senza salvarlo (serve anche per le prove di dry) */
+function planMake(from=today()){
  const t=today(),old=S.plan.plan;const keep=old?.v>=2?old.days.filter(d=>d.date<from):[];
  /* i compiti di oggi già spuntati restano; le loro materie oggi non ricevono altro */
  const doneT=from===t&&old?.days?(old.days.find(d=>d.date===t)?.tasks||[]).filter(k=>k.done):[];
@@ -1006,8 +1015,7 @@ function regen(from=today()){
  const days=r.days;
  if(doneT.length){const td=days.find(d=>d.date===t);if(td)td.tasks=[...doneT,...td.tasks];else days.unshift({date:t,tasks:doneT})}
  if(NV){const seen=new Set();for(const d of days)for(const k of d.tasks){while(seen.has(k.id))k.id+='x';seen.add(k.id)}}
- S.plan.plan={v:9,genOn:t,days:[...keep,...days],warns:r.warns,why:planWhy(old,t)};save('plan');
-}
+ return{v:9,genOn:t,days:[...keep,...days],warns:r.warns,why:planWhy(old,t)}}
 /* la prima volta che il piano si rifà in un giorno nuovo: cosa prevedeva per oggi e cosa era previsto/fatto dall'ultima apertura */
 function planWhy(old,t){if(old?.why?.date===t)return old.why;if(!old?.days||!old.genOn||old.genOn>=t)return null;
  const td=old.days.find(d=>d.date===t),was={},pl={},dn={};
@@ -1075,7 +1083,7 @@ const PHN={studio:'prima lettura',ripasso:'ripasso completo',rapido:'ripasso vel
 const holdWhat={studio:'niente pagine nuove',ripasso:'niente ripasso'};
 const ruleText=r=>{const e=examById(r.examId);return r.kind==='hold'?`${e?.name||'?'}: ${holdWhat[r.phase]||'in pausa'} ${r.wd!=null?'ogni '+['lunedì','martedì','mercoledì','giovedì','venerdì','sabato','domenica'][r.wd]:r.from===r.to?'il '+fmtD(r.from):r.from<=today()?'fino al '+fmtD(r.to):'dal '+fmtD(r.from)+' al '+fmtD(r.to)}`:r.kind==='deadline'?`${e?.name||'?'}: ${PHN[r.phase]||'prima lettura'} entro ${fmtD(r.by)}`:`${e?.name||'?'}: priorità ${r.value>1.15?'alta':r.value<.85?'bassa':'normale'}`};
 const isD=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(pd(v));
-let aiUndo=null;
+let aiUndo=null,aiAfter='';/* «Annulla» vale solo se da allora non è cambiato altro (aiAfter) */
 
 /* --- lettura delle frasi --- */
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’`´]/g,"'").replace(/\s+/g,' ').trim();
@@ -1144,7 +1152,7 @@ function spanIn(s){const t=today();let m;
 const RX={
  hold:/\b(non (voglio |devo |posso |vorrei |riesco a |ho voglia di )?(piu )?(studiare|studio|studiero|ripassare|ripasso|ripassero|toccare|tocco|fare|faccio|aprire|apro|vedere|guardare|pensare a)|niente|stop|basta|sospend\w*|in pausa|metti in pausa|metto in pausa|pausa (da|di|per|con|a|dalla|dallo|della|dello)|lascio stare|lasciare stare|lascia stare|lasciamo stare|accantona\w*|metto da parte|mettere da parte|metti da parte|tralascia\w*|salta\w*|salto|congela\w*|blocca\w*|ferma\w*|fermo|break|tregua)\b/,
  resume:/\b(riprend\w*|riprendo|riattiva\w*|rimetti|rimetto|ricomincia\w*|ricomincio|sblocca\w*|scongela\w*|di nuovo|torno a|torna a)\b|\b(togli|toglimi|leva|annulla|rimuovi|cancella)\w*\b.*\bpaus/,
- noStudy:/\b(non (posso )?studi|non studio|non studiero|sono via|vado via|parto|sono in vacanza|vacanz|ferie|pausa|riposo|giorno libero|giorni liberi|libero|non ci sono|impegnat|non posso|viaggio|stacco|niente studio|senza studiare)/,
+ noStudy:/\b(non (posso )?studi|non riesco (piu )?a studi|andar\w* via|stare via|malat\w+|ho la febbre|influenza|sto male|vado (al mare|in montagna|a sciare|in gita)|non studio|non studiero|sono via|vado via|parto|sono in vacanza|vacanz|ferie|pausa|ripos(?:o|are|armi|arsi)|giorno libero|giorni liberi|libero|non ci sono|impegnat|non posso|viaggio|stacco|niente studio|senza studiare)/,
  unpause:/\b(togli|toglimi|leva|annulla|rimuovi|cancella)\b.*\b(paus|giorn[oi] liber|riposo|ferie|vacanz)|\b(posso studiare|studio anche|riesco a studiare|invece studio|alla fine studio)\b/,
  deadline:/\b(entro|finire|finisco|finirla|finirlo|finita|finito|chiudere|chiudo|terminare|termino|completare|completo|concludere|concludo|pronto|pronta|fine della|deve finire|scadenza)\b/,
  start:/\b(inizi|comincia|cominci|partire|parto con|attacc|iniziare|cominciare)\w*/,
@@ -1153,17 +1161,36 @@ const RX={
  prioDown:/\b(meno importante|bassa priorita|meno tempo|meno spazio|rallent)/,
  clearHours:/\b(togli|toglimi|rimuovi|leva|niente|nessun)\w*\b.*\blimit\w*\b.*\bor[ae]\b|\bsenza limit\w* di ore\b|\btogli (tutti )?i limiti\b/,
  noLimit:/\b(senza limit|quanto voglio|quanto serve|nessun limit|libero di ore)/,
+ sick:/\b(malat\w+|ho la febbre|influenza|sto male)\b/,
+ light:/\b(piu legger\w|giornata legger\w|allegger\w*|stanc[oa]|(studiare|studio|fare|faccio|lavorare) (di |un po' |un po )*meno|poco tempo)\b/,
+ exMove:/\b(spost|rinvi|rimand|posticip|anticip|cambi)\w*\b.*\b(esame|appello)\b|\b(esame|appello)\b.*\b(spost|rinvi|rimand|posticip|anticip)\w*|\b(esame|appello) (di |d'|del |della |dell')?.+ (sara|diventa|passa|cade) (stat[oa] )?(il|al|l'|all'|\d)/,
+ exAdd:/^(ho|avro|aggiung\w|nuovo|metti|inserisci|segna|crea)\b.*\b(esame|appello|parziale|esonero)\b/,
  mem:/^(ricorda|ricordati|tieni presente|nota che|sappi che|preferisco|mi piace|non mi piace|odio|di solito|studio meglio|rendo meglio|mi concentro|mi distraggo|mi trovo|ho lezione|lavoro|faccio|vado a)/
 };
+/* nome di un esame nuovo, con le maiuscole di chi scrive: «aggiungi l'esame di Analisi 2 il 20 febbraio» */
+const examName=q=>{const m=/(?:esame|appello|parziale|esonero)\s*:?\s+(?:(?:di|del|della)\s+|d['’]|dell['’])?(.+?)[\s,]+(?:sar[àa]\s+|è\s+)?(?:(?:il|al|per il|tra|fra|entro)\s|(?:l|per l|all)['’]|domani|dopodomani|\d{1,2}(?:\s+(?:gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic)|\/\d))/i.exec(q);
+ const n=m?m[1].replace(/^[«"“]|[»"”]$/g,'').trim().slice(0,80):'';return n?n[0].toUpperCase()+n.slice(1):''};
 function parseLocal(q){
+ q=String(q||'').replace(/(^|\s)è(?=\s+(?:il|l['’]|al|stat[oa]|spostat[oa]|rinviat[oa]|\d))/gi,'$1sarà');/* «è» senza accento diventa «e» e spezzerebbe la frase */
  const s0=norm(q).replace(/[!?]/g,'.');
  const parts=s0.split(/\s*(?:[;.]\s+|[;.]$|,\s*(?=(?:(?:lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica) \d|e |poi |inoltre |ma |mentre |pero |il |la |dal |dall'|i |le |non |voglio |vorrei |posso |devo |sono |ho |da |nei |ogni |tutti |togli |metti |ricord))|\s+(?:e poi|poi|inoltre|mentre|pero|ma)\s+|\s+e\s+(?=(?:(?:lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica) \d|il |la |dal |dall'|i |le |non |voglio |vorrei |posso |devo |sono |ho |da |nei |ogni |tutti |togli |metti |ricord|anche |invece )))/).map(x=>x.trim()).filter(Boolean);
- const acts=[],miss=[];let carryD=[],carryE=[];
+ const acts=[],miss=[];let carryD=[],carryE=[],carryW=[];
  for(const p of parts){
-  const ds=[...carryD,...findDates(p).map(o=>o.d)],ex=findExams(p).length?findExams(p):[],wds=mentionedWd(p),h=hoursIn(p);
+  const ds=[...carryD,...findDates(p).map(o=>o.d)],ex=findExams(p).length?findExams(p):[],wds=[...new Set([...carryW,...mentionedWd(p)])],h=hoursIn(p);
   const exA=ex.length?ex:carryE;
-  let did=false;const add=a=>{acts.push(a);did=true};
-  if(RX.mem.test(p)&&!RX.deadline.test(p)&&!ds.length&&h==null){const txt=q.split(/[,;.]/).find(x=>norm(x).includes(p.slice(0,12)))||p;add({type:'memory',text:txt.trim().replace(/^(ricordati|ricorda|tieni presente|sappi|nota) (che )?/i,'')});}
+  let xE=null,did=false;const add=a=>{acts.push(a);did=true};
+  const sp0=/\bun giorno (liber|di (paus|ripos))/.test(p)?null:spanIn(p),spR=sp0&&!/\b(ogni|tutti i|tutte le)\b/.test(p)?(()=>{const f=ds.length?ds[0]:sp0.from||today();return ds.length>1?null:[f,sp0.len?addD(f,sp0.len-1):sp0.to]})():null;
+  const upTo=ds.length===1&&/\b(fino|finche)\b/.test(p)?[today(),ds[0]]:null;
+  const nm=RX.exAdd.test(p)&&ds.length&&!RX.hold.test(p)?examName(q):'',same=nm&&S.core.exams.find(e=>e.date>=today()&&(norm(e.name)===norm(nm)||(/^(ho|avro|segna)\b/.test(p)&&norm(nm).length>=4&&norm(e.name).startsWith(norm(nm)))));
+  if(nm)add(same?{type:'examDate',examId:same.id,date:ds[ds.length-1]}:{type:'addExam',name:nm,date:ds[ds.length-1]});
+  else if(ex.length===1&&RX.exMove.test(p)&&!RX.hold.test(p)&&(ds.length||/\bdi (\d+|un|una|due|tre|quattro|cinque|sei|dieci) (giorn|settiman|mes)/.test(p))){
+   const m=/\bdi (\d+|un|una|due|tre|quattro|cinque|sei|dieci) (giorn|settiman|mes)/.exec(p),n=m?(+m[1]||NUMW[m[1]]||1)*({giorn:1,settiman:7,mes:30}[m[2]]):0;
+   add({type:'examDate',examId:ex[0].id,date:m?addD(ex[0].date,/\banticip/.test(p)?-n:n):ds[ds.length-1]})}
+  /* «prima dell'esame di X niente Y», «dopo l'esame di X inizio Y», «finire Y prima dell'esame di X» */
+  else if(ex.length===2&&(xE=/\b(dopo l'|fino all'|prima dell'|finche non (?:do|faccio) l') ?esame (?:di |del |della |d')?/.exec(p))&&(xE=[xE[1],findExams(p.slice(xE.index+xE[0].length))[0]])[1]&&(xE[0][0]==='d'||RX.hold.test(p)||RX.deadline.test(p))){const y=ex.find(e=>e!==xE[1]),dX=xE[1].date;
+   if(xE[0][0]==='p'&&RX.deadline.test(p)&&!RX.hold.test(p))add({type:'deadline',examId:y.id,phase:/\bripass/.test(p)?'ripasso':'studio',by:addD(dX,-1)});
+   else if(dX<y.date)add({type:'hold',examId:y.id,from:today(),to:dX,phase:null});else{miss.push(p);did=true}}
+  else if(RX.mem.test(p)&&!RX.deadline.test(p)&&!ds.length&&h==null){const txt=q.split(/[,;.]/).find(x=>norm(x).includes(p.slice(0,12)))||p;add({type:'memory',text:txt.trim().replace(/^(ricordati|ricorda|tieni presente|sappi|nota) (che )?/i,'')});}
   else if(RX.clearHours.test(p)&&!wds.length&&!ds.length)add({type:'clearHours'});
   else if(RX.remove.test(p)&&exA.length){did=true;for(const e of exA)for(const r of (S.core.rules||[]).filter(r=>r.examId===e.id&&(!/ripass/.test(p)||r.phase==='ripasso')))add({type:'removeRule',id:r.id})}
   else if(RX.remove.test(p)&&/\b(tutti gli obiettivi|tutte le scadenze)\b/.test(p)){for(const r of S.core.rules||[])add({type:'removeRule',id:r.id})}
@@ -1186,17 +1213,25 @@ function parseLocal(q){
    else if(!wds.length){miss.push(p+' (fino a quando?)');did=true}}
   else if(h!=null||(RX.noLimit.test(p)&&(wds.length||ds.length))){
    const hv=RX.noLimit.test(p)&&h==null?null:h;
-   if(ds.length){const a=ds[0],b=ds.length>1&&/\b(dal|da|fino|al)\b/.test(p)?ds[ds.length-1]:null;
+   if(upTo)for(let d=upTo[0],i=0;d<=upTo[1]&&i<60;d=addD(d,1),i++)add({type:'hours',date:d,hours:hv});
+   else if(ds.length&&!(spR&&sp0.len)){const a=ds[0],b=ds.length>1&&/\b(dal|da|fino|al)\b/.test(p)?ds[ds.length-1]:null;
     if(b){for(let d=a,i=0;d<=b&&i<60;d=addD(d,1),i++)add({type:'hours',date:d,hours:hv})}else for(const d of ds)add({type:'hours',date:d,hours:hv})}
+   else if(spR){for(let d=spR[0],i=0;d<=spR[1]&&i<60;d=addD(d,1),i++)add({type:'hours',date:d,hours:hv})}
    else if(wds.length)for(const w of wds)add({type:'hours',weekday:w,hours:hv});
    else miss.push(p)}
+  /* «domani giornata leggera», «oggi sono stanco»: metà di quello che prevede il piano */
+  else if(RX.light.test(p)&&!exA.length&&!(wds.length&&!spR)){const L=ds.length?(ds.length===2&&/\b(dal|da|fino|al)\b/.test(p)?ds:ds.map(d=>[d,d])):0,R=spR?[spR]:!L?[[today(),today()]]:Array.isArray(L[0])?L:[L];did=true;
+   for(const[a,b]of R)for(let d=a,i=0;d<=b&&i<31;d=addD(d,1),i++){const k=mainT((S.plan.plan?.days||[]).find(x=>x.date===d)?.tasks||[]),m=k.filter(x=>!x.done).reduce((a,x)=>a+x.min,0),g=d===today()?S.logs.logs.filter(l=>l.date===d).reduce((a,l)=>a+(+l.min||0),0):0;
+    if(m)add({type:'hours',date:d,hours:Math.max(.5,Math.round((m/2+g)/30)/2)})}}
   else if(RX.unpause.test(p)&&!/\bnon (posso|riesco a) studiare\b/.test(p)&&(ds.length||wds.length)){
    if(ds.length>=2&&/\b(dal|da|fino|al|tra)\b/.test(p))add({type:'unpause',from:ds[0],to:ds[ds.length-1]});else if(ds.length)for(const d of ds)add({type:'unpause',from:d,to:d});
    if(!ds.length)for(const w of wds)add({type:'hours',weekday:w,hours:null})}
   else if(exA.length&&ds.length&&(RX.start.test(p)||(/\b(da|dal|dall'|a partire da)\s?/.test(p)&&ds.length===1&&!/\bal\b/.test(p)))&&!RX.deadline.test(p)&&!(RX.noStudy.test(p)&&!/\bparto con\b/.test(p))){for(const e of exA)add({type:'start',examId:e.id,date:ds[0]})}
   else if(exA.length&&/\b(da subito|subito|da oggi)\b/.test(p)&&RX.start.test(p)){for(const e of exA)add({type:'start',examId:e.id,date:null})}
-  else if(RX.noStudy.test(p)&&(ds.length||wds.length)&&!(exA.length&&RX.deadline.test(p))){
-   if(ds.length>=2&&/\b(dal|da|fino|al|tra)\b/.test(p))add({type:'pause',from:ds[0],to:ds[ds.length-1]});
+  else if(RX.noStudy.test(p)&&(ds.length||wds.length||spR||RX.sick.test(p))&&!(exA.length&&RX.deadline.test(p))){
+   if(upTo||spR){const[a,b]=upTo||spR;add({type:'pause',from:a,to:b})}
+   else if(!ds.length&&!wds.length)add({type:'pause',from:today(),to:today()});
+   else    if(ds.length>=2&&/\b(dal|da|fino|al|tra)\b/.test(p))add({type:'pause',from:ds[0],to:ds[ds.length-1]});
    else if(ds.length)for(const d of ds)add({type:'pause',from:d,to:d});
    else for(const w of wds)add({type:'hours',weekday:w,hours:0})}
   else if(exA.length&&ds.length){const ph=/\b(2|secondo|seconda)\s*°?\s*giro|\bgiro rapido|\brapid|\bripass\w*\s+velo/.test(p)?'rapido':/\bripass/.test(p)?'ripasso':'studio';
@@ -1204,11 +1239,11 @@ function parseLocal(q){
   else if(exA.length&&RX.prioUp.test(p)){for(const e of exA)add({type:'priority',examId:e.id,value:1.6})}
   else if(exA.length&&RX.prioDown.test(p)){for(const e of exA)add({type:'priority',examId:e.id,value:.7})}
   /* pezzi incompleti: date o materie senza azione passano alla frase dopo ("il 24 e il 25 non studio", "fisio e genetica, entro il 23") */
-  if(!did){if(ds.length&&!ex.length)carryD=ds;else carryD=[];if(ex.length&&!ds.length)carryE=ex;else if(!ex.length)carryE=carryE;else carryE=[];
-   if(!ds.length&&!ex.length&&p.length>2)miss.push(p)}
-  else{carryD=[];carryE=[]}
+  if(!did){carryW=wds.length&&!ds.length&&!ex.length&&/^(il|la|i|le|ogni|di)? ?(lun|mar|mer|gio|ven|sab|dom)\w*$/.test(p)?wds:[];if(ds.length&&!ex.length)carryD=ds;else carryD=[];if(ex.length&&!ds.length)carryE=ex;else if(!ex.length)carryE=carryE;else carryE=[];
+   if(!ds.length&&!ex.length&&!carryW.length&&p.length>2)miss.push(p)}
+  else{carryD=[];carryE=[];carryW=[]}
  }
- if(carryD.length||carryE.length)miss.push(parts[parts.length-1]);
+ if(carryD.length||carryE.length||carryW.length)miss.push(parts[parts.length-1]);
  return{actions:acts,miss:[...new Set(miss)].filter(Boolean)}}
 function applyActions(acts){
  const t=today(),ch=[],st=S.core.settings,ids=new Set(S.core.exams.map(e=>e.id));st.hoursOverride=st.hoursOverride||{};
@@ -1224,6 +1259,9 @@ function applyActions(acts){
    else if(a.weekday!=null&&+a.weekday>=0&&+a.weekday<=6){st.hours[+a.weekday]=h;ch.push(nul?`${WD[+a.weekday]}: senza limite`:h===0?`${WD[+a.weekday]}: niente studio`:`${WD[+a.weekday]}: max ${h} h`)}}
   else if(a.type==='clearHours'){st.hours=[null,null,null,null,null,null,null];st.hoursOverride={};ch.push('Tolti tutti i limiti di ore')}
   else if(a.type==='start'&&ids.has(a.examId)){const e=examById(a.examId);if(isD(a.date)&&a.date<e.date){if(a.date<=t)delete e.start;else e.start=a.date;ch.push(a.date<=t?`${e.name} da subito`:`${e.name} parte dal ${fmtD(a.date)}`)}else if(!a.date){delete e.start;ch.push(`${e.name} da subito`)}}
+  else if(a.type==='examDate'&&ids.has(a.examId)&&isD(a.date)&&a.date>t){const e=examById(a.examId);if(e.date!==a.date){const v=e.date;e.date=a.date;if(e.start&&e.start>=e.date)delete e.start;st.pause=st.pause.filter(d=>d!==e.date);ch.push(`Esame di ${e.name}: dal ${fmtD(v)} al ${fmtD(e.date)}`)}}
+  else if(a.type==='addExam'&&isD(a.date)&&a.date>t&&String(a.name||'').trim()){const used=new Set(S.core.exams.filter(x=>x.date>=t).map(x=>x.color)),e={id:uid(),name:String(a.name).trim().slice(0,80),date:a.date,start:null,color:COLS.find(c=>!used.has(c))||COLS[S.core.exams.length%COLS.length],pph:null};
+   S.core.exams.push(e);ch.push(`Nuovo esame: ${e.name}, ${fmtD(e.date)}. Aggiungi i materiali in Piano`)}
   else if(a.type==='maxSubj'){st.maxSubj=clamp(Math.round(+a.value||0),0,6);ch.push(st.maxSubj?`Max ${st.maxSubj} ${st.maxSubj>1?'materie':'materia'} al giorno`:'Tutte le materie insieme')}
   else if(a.type==='priority'&&ids.has(a.examId)){S.core.rules=S.core.rules.filter(x=>!(x.kind==='priority'&&x.examId===a.examId));const rl={id:uid(),kind:'priority',examId:a.examId,value:clamp(+a.value||1,.5,2)};S.core.rules.push(rl);ch.push(ruleText(rl))}
   else if(a.type==='removeRule'){const rl=S.core.rules.find(x=>x.id===a.id);if(rl){S.core.rules=S.core.rules.filter(x=>x!==rl);ch.push('Tolto: '+ruleText(rl))}}
@@ -1239,6 +1277,84 @@ function applyActions(acts){
  }catch{}}
  if(hoursDates.length){const h=hoursDates[0][1],a=hoursDates[0][0],b=hoursDates[hoursDates.length-1][0];ch.push(`${fmtD(a)}${b!==a?' – '+fmtD(b):''}: ${h==null?'senza limite':h===0?'niente studio':'max '+h+' h'}`)}
  return ch}
+/* ---------- provare e chiedere ----------
+   dry fa una modifica su una copia dei dati e rifà il piano, senza salvare niente: così si vede cosa cambierebbe */
+function calState(){const t=today(),D=arDays(),P=S.plan.plan,o={ex:{},max:0,avg:0,ch:[]};
+ for(const e of S.core.exams){if(e.date<=t||!filesOf(e.id).length)continue;const a=arrive(e,D);let end=null;for(const d of P?.days||[])if(d.date>=t&&d.tasks.some(k=>k.examId===e.id&&k.type==='studio'))end=d.date;
+  o.ex[e.id]={n:e.name,mid:a?.mid||end,real:!!a?.mid,p:a?.mid?a.late:0,w:a?.mid?diffD(a.lo,a.hi):0,late:a?.mid?a.late>=.5:false,no:(P?.warns||[]).some(w=>w.startsWith(e.name+':'))}}
+ o.load={};for(const d of P?.days||[])if(d.date>=t&&d.date<addD(t,60)){const m=mainT(d.tasks).reduce((a,k)=>a+(k.done?0:k.min),0);if(m)o.load[d.date]=m}const L=Object.values(o.load);
+ o.max=L.length?Math.max(...L):0;o.avg=L.length?L.reduce((a,b)=>a+b,0)/L.length:0;return o}
+function dry(acts,fn=calState){const c=S.core,p=S.plan;try{S.core=structuredClone(c);const ch=acts.length?applyActions(acts):[];S.plan={plan:planMake(today())};const r=fn();if(r&&typeof r==='object')r.ch=ch;return r}finally{S.core=c;S.plan=p}}
+/* la previsione ha un margine: uno spostamento più piccolo è rumore, non un effetto, e non si mostra */
+const arThr=w=>Math.max(2,Math.round((w||0)/6));
+/* differenze tra due stati, in parole: [{k:'ok'|'no'|'',t}]. Se le azioni tolgono solo tempo (pause, limiti di ore) un «miglioramento» non è credibile */
+function calDiff(b,a,acts=[]){const o=[],less=acts.length>0&&acts.every(x=>x.type==='pause'||x.type==='hours'&&x.hours!=null),pz=acts.filter(x=>x.type==='pause');
+ if(pz.length&&pz.length===acts.length&&b.load){const M=Object.entries(b.load).reduce((s,[d,m])=>s+(pz.some(x=>d>=x.from&&d<=x.to)?m:0),0),n=Object.keys(a.load||{}).length;if(M&&n)o.push({k:'',t:`${fmtMin(M)} di studio passano agli altri giorni, circa ${fmtMin(Math.max(1,M/n))} in più al giorno`})}
+ for(const[id,x]of Object.entries(a.ex)){const y=b.ex[id];if(!y)continue;
+  if(x.no&&!y.no)o.push({k:'no',t:`${x.n}: non ci sta più tutto`});else if(y.no&&!x.no&&!less)o.push({k:'ok',t:`${x.n}: ora ci sta`});
+  else if(x.late&&!y.late&&x.p-y.p>=.15)o.push({k:'no',t:`${x.n}: non finisci prima dell'esame`});else if(y.late&&!x.late&&y.p-x.p>=.15&&!less)o.push({k:'ok',t:`${x.n}: ora finisci in tempo`});
+  else if(x.mid&&y.mid&&!x.late&&!y.late&&Math.abs(diffD(y.mid,x.mid))>=(x.real?arThr(Math.max(x.w,y.w)):1)&&(!less||x.mid>y.mid))o.push({k:'',t:`${x.n}: fine lettura ${arS(y.mid)} → ${arS(x.mid)}`})}
+ if(Math.abs(a.max-b.max)>=20&&(!less||a.max>b.max))o.push({k:a.max>HEAVY&&a.max>b.max?'no':'',t:`Giornata più piena: ${fmtMin(b.max)} → ${fmtMin(a.max)}`});
+ else if(!pz.length&&Math.abs(a.avg-b.avg)>=10)o.push({k:'',t:`In media al giorno: ${fmtMin(b.avg)} → ${fmtMin(a.avg)}`});
+ return o.sort((p,q)=>(q.k==='no')-(p.k==='no')).slice(0,6)}
+const calEff=(b,acts)=>calDiff(b,dry([]),acts);
+const effBox=L=>L?.length?`<ul class="effs">${L.map(x=>`<li class="${x.k}">${esc(x.t)}</li>`).join('')}</ul>`:'';
+const ansRows=L=>L?.length?`<div class="ansr">${L.map(x=>`<div>${x.c?`<i class="dot" style="background:${esc(x.c)}"></i>`:'<i></i>'}<b>${esc(x.t)}</b><span class="${x.k||''}">${esc(x.v)}</span></div>`).join('')}</div>`:'';
+const simBox=p=>`<div class="aireply simb" role="status"><p><b>${esc(p.reply)}</b></p>${ansRows(p.rows)}${effBox(p.eff)}<div class="chips">${p.ch.map(c=>`<span class="tag2">${esc(c)}</span>`).join('')}</div><div class="row" style="gap:8px;margin:8px 0"><button type="button" class="pri" id="iaok">Applica</button><button type="button" class="ghost" id="iano">No, lascia com'è</button></div></div>`;
+/* il giorno in cui fermarsi costa meno: prova una pausa in ognuno dei prossimi giorni */
+function bestRest(a,b){const t=today(),P=S.plan.plan,base=dry([]),o=[];
+ for(let d=a<=t?addD(t,1):a,i=0;d<=b&&i<10;d=addD(d,1),i++){if(!availMin(d))continue;const m=mainT((P?.days||[]).find(x=>x.date===d)?.tasks||[]).reduce((s,k)=>s+k.min,0);if(!m){o.push({d,free:true,c:-1});continue}
+  const x=dry([{type:'pause',from:d,to:d}]);let c=Math.max(0,x.max-base.max)/30;
+  for(const[id,e]of Object.entries(x.ex)){const y=base.ex[id];if(!y)continue;const g=e.mid&&y.mid?diffD(y.mid,e.mid):0;c+=(e.no&&!y.no?50:0)+(e.late&&!y.late&&e.p-y.p>=.15?50:0)+(g>=arThr(Math.max(e.w,y.w))?g:0)}c=Math.round(c)
+  o.push({d,m,c,x})}
+ o.sort((p,q)=>p.c-q.c||(p.m||0)-(q.m||0)||(p.d<q.d?-1:1));return{base,best:o[0]||null}}
+const arAns=(e,D)=>{const a=arrive(e,D),p=examProg(e),es=examStats(e,{dbf:doneByFile()});if(!es.tot)return{v:'nessun materiale'};if(es.left<=0)return{v:'lettura finita',k:'ok'};
+ if(a?.mid)return a.late>=.5?{v:'non finisci in tempo',k:'no',a}:{v:`${arS(a.mid)}${a.lo<a.hi?` (tra ${arS(a.lo)} e ${arS(a.hi)})`:''}`,k:'',a};
+ let end=null;for(const d of S.plan.plan?.days||[])if(d.date>=today()&&d.tasks.some(k=>k.examId===e.id&&k.type==='studio'))end=d.date;return{v:p.st[0]==='no'&&/rischio/.test(p.st[1])?'non ci sta tutto':end?`${arS(end)} secondo il piano`:'—',k:/rischio/.test(p.st[1])?'no':'',a}};
+/* domande: null se la frase è un ordine (la legge parseLocal), altrimenti {reply, rows} oppure {reply, acts, ch, eff} da applicare */
+const CONDV=[[/\bstudiassi\b/g,'studio'],[/\bmettessi\b/g,'metto'],[/\bspostassi\b/g,'sposto'],[/\btogliessi\b/g,'togli'],[/\bfinissi\b/g,'finisco'],[/\b(iniziassi|cominciassi)\b/g,'inizio'],[/\b(facessi)\b/g,'faccio'],[/\bandassi\b/g,'vado'],[/\bfossi\b/g,'sono'],[/\bsaltassi\b/g,'salto'],[/\bstessi\b/g,'sto'],[/\briposassi\b/g,'riposo'],[/\b(dessi|do) (la )?(priorita|precedenza)/g,'priorita']];
+function calAsk(q){const t=today(),s=norm(q).replace(/[?!.\s]+$/,''),qm=/\?\s*$/.test(q);
+ const rest=/\bun giorno (libero|di (pausa|riposo))\b|\b(quando|quale giorno|che giorno|qual e il giorno)\b.*\b(ripos\w*|ferm\w*|stacc\w*|liber\w*|non studi\w*|pausa)\b/.test(s)&&!findDates(s).length&&!findExams(s).length;
+ if(/\b(puoi|potresti)\b/.test(s)&&!rest)return null;
+ const isQ=qm||rest||/^(e |ma )?(quando|quant[oaie]|cosa|che cosa|come|qual|quali|quale|ce la faccio|riesco a|riusciro|finisco in tempo|sono (indietro|in ritardo|in linea|avanti)|e se|mi conviene|conviene|(cosa|che) (succede|cambia))\b/.test(s)||/^(e|ma) se\b/.test(s);if(!isQ)return null;
+ if(!S.core.exams.some(e=>e.date>t))return{reply:'Aggiungi prima un esame in Piano: poi ti rispondo su date, pagine e ore.'};
+ const sp=spanIn(s),span=sp?[sp.from||t,sp.len?addD(sp.from||t,sp.len-1):sp.to]:null,ex=findExams(s).filter(e=>e.date>t),all=upcoming().filter(e=>e.date>t),E=ex.length?ex:all,col=e=>e.color||'#888',D=arDays();
+ if(rest){const[a,b]=span||[addD(t,1),addD(t,7)],{base,best}=bestRest(a,b);if(!best)return{reply:'In quei giorni non c\'è niente da spostare: sono già liberi o in pausa.'};
+  const g=fmtD(best.d,{weekday:'long',day:'numeric',month:'long'});if(best.free)return{reply:`${g[0].toUpperCase()+g.slice(1)}: il piano non prevede niente.`};
+  return{reply:`Il giorno che costa meno è ${g}.`,acts:[{type:'pause',from:best.d,to:best.d}],ch:best.x.ch,eff:calDiff(base,best.x,[{type:'pause',from:best.d,to:best.d}])}}
+ /* «e se…», «posso…?», «riesco a … entro il 20?»: si prova su una copia */
+ const m=/^(?:e |ma )?(?:(?:(?:che cosa|cosa|che) (?:succede\w*|succederebbe|cambia\w*) )?se |mi conviene |conviene |posso |potrei |riesco a |riusciro a |ce la faccio (?:a |se ))(.+)$/.exec(s);
+ if(m){let w=m[1];for(const[re,v]of CONDV)w=w.replace(re,v);const raw=/\besame\b/.test(w)?q.replace(/[?\s]+$/,'').replace(/^.*?\b(?=aggiung|ho |sposto|sposta|l['’]esame)/i,''):w,acts=parseLocal(RX.exAdd.test(norm(raw))?raw:w).actions.filter(a=>a.type!=='memory');
+  if(acts.length){const b=dry([]),x=dry(acts);if(x.ch.length){const eff=calDiff(b,x,acts),dl=acts.length===1&&acts[0].type==='deadline'?acts[0]:null,y=dl&&x.ex[dl.examId];let reply;
+   if(y){const w=dry(acts,()=>({w:(S.plan.plan.warns||[]).some(v=>v.startsWith(y.n+':'))})).w;
+    reply=w?`No: per ${y.n} le pagine non ci stanno entro ${arI(dl.by)}.`:dl.phase==='studio'&&y.real&&y.mid>dl.by?`Il piano ci riesce, ma a come studi davvero arriveresti ${y.late?'dopo l\'esame':arI(y.mid)}.`:y.real?'Sì, ci riesci.':'Nel piano ci sta.'}
+   else reply=eff.some(k=>k.k==='no')?'Si può, ma attenzione:':acts.every(k=>k.type==='pause')&&eff.length===1?'Si può: le date previste non cambiano.':eff.length?'Si può. Ecco cosa cambia:':'Si può: le date e le ore non cambiano.';
+   return{reply,acts,ch:x.ch,eff}}}}
+ const left=e=>examStats(e,{dbf:doneByFile()}).left;
+ if(/\b(quando|che giorno|quanto manca|quanti giorni)\b/.test(s)&&/\besam|\bmanca/.test(s)&&!/\b(finisc|finir|finiro|legg)/.test(s)&&!/\bpagin/.test(s))return{reply:E.length===1?`L'esame di ${E[0].name} è ${arI(E[0].date)}.`:'I tuoi esami:',rows:E.map(e=>{const n=diffD(t,e.date);return{c:col(e),t:e.name,v:`${arS(e.date)} · ${n===1?'manca 1 giorno':`mancano ${n} giorni`}`}})};
+ if(/\bpagin\w*\b/.test(s)&&/\b(manc|rest|riman)/.test(s)&&!/\boggi\b/.test(s))return{reply:'Pagine ancora da leggere:',rows:E.map(e=>({c:col(e),t:e.name,v:`${left(e)} di ${examProg(e).tot}`}))};
+ if(/\b(recuper\w*|rimett\w* in pari|acceler\w*|finire prima|finirla prima|guadagn\w*)\b/.test(s)){const L=E.map(e=>({e,a:arrive(e,D)})).filter(x=>x.a?.mid).sort((p,q)=>q.a.late-p.a.late||diffD(q.a.end,q.a.mid)-diffD(p.a.end,p.a.mid));
+  if(!L.length)return{reply:E.some(e=>arrive(e,D)?.wait)?'Servono almeno 5 giorni di piano per sapere come studi davvero: poi ti dico come recuperare.':'Non c\'è lettura da recuperare.'};
+  const e=L[0].e,R=arRoutes(e,true),ac=R.find(x=>x.acts),rows=R.map(x=>({t:x.t,v:x.v}));if(!R.length)return{reply:`${e.name}: sei già in linea, non c'è niente da recuperare.`};
+  return ac?{reply:`Per ${e.name} puoi fare così. «Applica» usa: ${ac.t[0].toLowerCase()+ac.t.slice(1)}.`,rows,acts:ac.acts,ch:ac.ch,eff:ac.eff}:{reply:`Per ${e.name} puoi fare così:`,rows}}
+ if(/\b(finisc\w*|finir\w*|finito|in tempo|ce la faccio|arriv\w*|termin\w*|complet\w*)\b/.test(s)||/\b(indietro|in ritardo|in linea|avanti|a che punto|come (sto|vado|va|sono mess\w))\b/.test(s)){const pg=/\b(indietro|in ritardo|in linea|avanti|a che punto|come (sto|vado|va|sono mess\w))\b/.test(s),R=E.map(e=>({e,r:arAns(e,D),p:examProg(e)})),bad=R.filter(x=>x.r.k==='no'),w=R.find(x=>x.r.a?.wait)?.r.a.wait;
+  return{reply:pg?(R.some(x=>x.p.st[0]==='no')?'Qualcosa è indietro:':'Sei in linea:'):bad.length?`${bad.length===R.length&&R.length>1?'A questo ritmo no':'Attenzione a '+bad.map(x=>x.e.name).join(' e ')}. Chiedimi «come recupero con ${bad[0].e.name}?».`:w?`Per ora ti dico cosa prevede il piano: tra ${w===1?'un giorno':w+' giorni'} di studio saprò dirti la data vera.`:R.length===1&&R[0].r.a?.mid?`A come studi davvero, finisci ${R[0].e.name} ${arI(R[0].r.a.mid)}.`:'Sì. Fine della lettura, a come studi davvero:',
+   rows:R.map(x=>pg?{c:col(x.e),t:x.e.name,v:x.p.st[1],k:x.p.st[0]==='no'?'no':''}:{c:col(x.e),t:x.e.name,v:x.r.v,k:x.r.k})}}
+ const Pd=S.plan.plan?.days||[],sum=(a,b)=>{const g=new Map();for(const d of Pd)if(d.date>=a&&d.date<=b)for(const k of mainT(d.tasks)){if(ex.length&&!ex.some(e=>e.id===k.examId))continue;const o=g.get(k.examId)||{p:0,m:0,x:0};if(k.type==='esercizi')o.x+=(k.ex||[]).length;else if(!noPg(k.type))o.p+=k.to-k.from+1;o.m+=k.min;g.set(k.examId,o)}return g};
+ const nm=(a,b)=>a===b?(a===t?'Oggi':a===addD(t,1)?'Domani':(x=>x[0].toUpperCase()+x.slice(1))(fmtD(a,{weekday:'long',day:'numeric',month:'long'}))):dalAl(a,b);
+ if(/\b(ho (studiato|fatto|letto)|studiato|ieri)\b/.test(s)){const wk=addD(t,-wdi(t)),[a,b]=/\bieri\b/.test(s)?[addD(t,-1),addD(t,-1)]:/\boggi\b/.test(s)?[t,t]:/\bmese\b/.test(s)?[t.slice(0,8)+'01',t]:/settimana scorsa|scorsa settimana/.test(s)?[addD(wk,-7),addD(wk,-1)]:[wk,t],L=S.logs.logs.filter(l=>l.date>=a&&l.date<=b),g=new Map();
+  for(const l of L){const e=fileById(l.fileId)?.examId;if(ex.length&&!ex.some(x=>x.id===e))continue;const o=g.get(e)||{p:0,m:0};o.p+=l.type==='studio'?+l.pages||0:0;o.m+=+l.min||0;g.set(e,o)}
+  const M=[...g.values()].reduce((x,o)=>x+o.m,0);return{reply:M?`${a===b?(a===t?'Oggi':'Ieri'):dalAl(a,b)} hai studiato ${fmtMin(M)}.`:'In quel periodo non ci sono sessioni registrate.',rows:[...g].map(([id,o])=>({c:examById(id)?.color,t:examById(id)?.name||'Altro',v:`${o.p?o.p+' pagine · ':''}${fmtMin(o.m)}`}))}}
+ if(/\bgiorn\w*\b/.test(s)&&/\b(pesant\w*|pien\w*|dur\w|legger\w*|scaric\w*)\b/.test(s)){const lg=/\b(legger|scaric)/.test(s),[a,b]=span||[t,addD(t,13)],L=Pd.filter(d=>d.date>=a&&d.date<=b).map(d=>({d:d.date,m:mainT(d.tasks).reduce((x,k)=>x+k.min,0)})).filter(x=>x.m).sort((x,y)=>lg?x.m-y.m:y.m-x.m);
+  if(L.length)return{reply:`Il giorno più ${lg?'leggero':'pesante'} è ${fmtD(L[0].d,{weekday:'long',day:'numeric',month:'long'})}.`,rows:L.slice(0,3).map(x=>({t:fmtD(x.d,{weekday:'long',day:'numeric',month:'short'}),v:fmtMin(x.m)}))}}
+ if(/\b(devo|faccio|fare|studi\w*|pagin\w*|or[ae]|tempo|previst\w*|programma|tocca|giornata|settimana|oggi|domani|dopodomani|c'e)\b/.test(s)&&!/\btempo fa\b/.test(s)){const ds=findDates(s).map(o=>o.d);if(!ds.length&&!span&&!/\b(devo|pagin|or[ae]|studi|programma|tocca)/.test(s))return askNo();
+  const[a,b]=span||(ds.length?[ds[0],/\b(dal|fino|al|tra)\b/.test(s)?ds[ds.length-1]:ds[0]]:[t,t]),g=sum(a,b),M=[...g.values()].reduce((x,o)=>x+o.m,0);
+  if(!M)return{reply:`${nm(a,b)}: ${a===b&&(S.core.settings.pause||[]).includes(a)?'è un giorno di pausa':S.core.exams.some(e=>e.date===a)&&a===b?`c'è l'esame di ${S.core.exams.find(e=>e.date===a).name}`:'niente in programma'}.`};
+  return{reply:`${nm(a,b)}: ${fmtMin(M)} di studio.`,rows:[...g].map(([id,o])=>({c:examById(id)?.color,t:examById(id)?.name||'',v:[o.p&&o.p+(o.p===1?' pagina':' pagine'),o.x&&esq(o.x),fmtMin(o.m)].filter(Boolean).join(' · ')}))}}
+ return askNo()}
+/* «Dall'11 al 17 gen» */
+const dalAl=(a,b)=>{const A=pd(a).toLocaleDateString('it-IT',{day:'numeric',...(a.slice(0,7)===b.slice(0,7)?{}:{month:'short'})}),x=v=>/^(8|11)\b/.test(v);return`${x(A)?"Dall'":'Dal '}${A} ${x(arS(b))?"all'":'al '}${arS(b)}`};
+const askNo=()=>({reply:'A questa domanda non so rispondere. So dirti quando finisci, cosa devi fare in un giorno, quante ore e pagine, quando riposare, e cosa succede se cambi qualcosa.'});
 /* «Dillo al calendario» con l'IA di Apple (solo app Apple): si usa solo per quello che le regole (parseLocal) non capiscono.
    La pagina prepara le istruzioni con le date già calcolate, il modello del dispositivo risponde con un elenco di azioni,
    iaActs le controlla e le porta nella forma di parseLocal; il piano cambia solo dopo «Applica» (iaProp). */
@@ -1331,28 +1447,29 @@ async function askIA(q,first){const my=++iaN;iaProp=null;iaBusy=true;iaShow();
 /* ridisegna solo se si è nel Calendario, senza perdere quello che si sta scrivendo */
 function iaShow(){if(!$('#askf'))return;const q=$('#askq'),v=q.value,foc=document.activeElement===q;render();const n=$('#askq');if(n&&(v||foc)){n.value=v;if(foc)n.focus()}}
 function iaApply(){const p=iaProp;if(!p)return;iaProp=null;
- const now=coreSnap(),ch=applyActions(p.acts);
+ const now=coreSnap(),b0=dry([]),ch=applyActions(p.acts);
  if(!ch.length){render();toast('Non c\'è più niente da cambiare');return}
  /* se la frase era stata capita in parte e da allora non è cambiato altro, «Annulla» toglie tutto insieme */
  const join=p.first&&aiUndo&&p.first.after===now;if(!join)aiUndo=now;
- S.core.aiLast={q:p.q,reply:'Fatto, calendario ricalcolato.',changes:join?[...p.first.ch,...ch]:ch,at:today(),ok:true};
+ aiAfter=coreSnap();S.core.aiLast={q:p.q,reply:'Fatto, calendario ricalcolato.',changes:join?[...p.first.ch,...ch]:ch,eff:calEff(b0,p.acts),at:today(),ok:true};
  save('core');regen();render();toast('Calendario aggiornato');askLater()}
-function iaNo(){iaProp=null;if(!S.core.aiLast?.changes?.length)S.core.aiLast={q:'',reply:'Va bene, non ho cambiato niente. Prova a scriverlo in un altro modo, per esempio con materia e data.',changes:[],at:today(),ok:true};save('core');render()}
+function iaNo(){if(iaProp?.sim){iaProp=null;render();return}iaProp=null;if(!S.core.aiLast?.changes?.length)S.core.aiLast={q:'',reply:'Va bene, non ho cambiato niente. Prova a scriverlo in un altro modo, per esempio con materia e data.',changes:[],at:today(),ok:true};save('core');render()}
 const iaBox=()=>iaBusy?`<div class="aireply" role="status"><p class="mut">Chiedo all'IA di Apple cosa intendi: ci vuole qualche secondo…</p></div>`:
- iaProp?`<div class="aireply" role="status"><p><b>Ho capito così:</b> <span class="aitag">IA</span></p><div class="chips">${iaProp.ch.map(c=>`<span class="tag2">${esc(c)}</span>`).join('')}</div><p class="sm mut" style="margin:8px 0">L'IA può sbagliare: controlla soprattutto le date. Il piano cambia solo se premi «Applica».</p><div class="row" style="gap:8px"><button type="button" class="pri" id="iaok">Applica</button><button type="button" class="ghost" id="iano">No, lascia com'è</button></div></div>`:'';
+ iaProp?.sim?simBox(iaProp):iaProp?`<div class="aireply" role="status"><p><b>Ho capito così:</b> <span class="aitag">IA</span></p><div class="chips">${iaProp.ch.map(c=>`<span class="tag2">${esc(c)}</span>`).join('')}</div><p class="sm mut" style="margin:8px 0">L'IA può sbagliare: controlla soprattutto le date. Il piano cambia solo se premi «Applica».</p><div class="row" style="gap:8px"><button type="button" class="pri" id="iaok">Applica</button><button type="button" class="ghost" id="iano">No, lascia com'è</button></div></div>`:'';
 function askAI(q){if(abbAsk())return;
  q=String(q||'').trim().slice(0,500);if(!q)return;askOpen=true;askDraft='';iaProp=null;iaBusy=false;iaN++;
- const before=coreSnap();
+ const A=calAsk(q);if(A){aiUndo=null;S.core.aiLast=A.acts?null:{q,reply:A.reply,rows:A.rows||null,changes:[],at:today(),ok:true};if(A.acts)iaProp={...A,q,sim:true};save('core');render();return}
+ const before=coreSnap(),b0=dry([]);
  const{actions,miss}=parseLocal(q);const ch=applyActions(actions);
  const when=miss.find(x=>x.endsWith('(fino a quando?)'));
  const reply=when&&!ch.length?`Per quanto tempo? Aggiungi una data o una durata, per esempio «${when.replace(' (fino a quando?)','')} fino al 20 dicembre» o «… per una settimana».`:!ch.length&&!miss.length?'Non c\'era niente da cambiare.':ch.length?(miss.length?`Fatto. Non ho capito questa parte: «${miss[0]}».`:'Fatto, calendario ricalcolato.'):
   `Non ho capito${miss.length?' «'+miss[0]+'»':''}. Scrivi materia + data, per esempio «finire Fisiologia entro il 23 dicembre», «dal 24 al 26 non studio», «niente Genetica fino al 20», «il sabato massimo 2 ore». Trovi tutte le frasi in «Cosa posso scrivere?».`;
  aiUndo=ch.length?before:null;
- S.core.aiLast={q,reply,changes:ch,at:today(),ok:!!ch.length};
+ aiAfter=coreSnap();S.core.aiLast={q,reply,changes:ch,eff:ch.length?calEff(b0,actions):null,at:today(),ok:!!ch.length};
  if(ch.length){save('core');regen();render();toast('Calendario aggiornato');if(!miss.length)askLater()}else{save('core');render()}
  if(miss.length&&IA_OK()&&!iaSkip(q))askIA(ch.length?miss.map(x=>x.replace(' (fino a quando?)','')).join(', '):q,ch.length?{ch,after:coreSnap()}:null)}
-function undoAI(){if(!aiUndo)return;iaProp=null;const b=JSON.parse(aiUndo);Object.assign(S.core,{settings:b.settings,rules:b.rules,exams:b.exams,memory:b.memory});aiUndo=null;
- if(S.core.aiLast){S.core.aiLast.changes=[];S.core.aiLast.reply='Modifiche annullate.'}changed();toast('Modifiche annullate')}
+function undoAI(){if(!aiUndo||coreSnap()!==aiAfter)return;iaProp=null;const b=JSON.parse(aiUndo);Object.assign(S.core,{settings:b.settings,rules:b.rules,exams:b.exams,memory:b.memory});aiUndo=null;
+ if(S.core.aiLast){S.core.aiLast.changes=[];S.core.aiLast.eff=null;S.core.aiLast.reply='Modifiche annullate.'}changed();toast('Modifiche annullate')}
 
 function method(){
  const p=S.core.profile,s=stats();
@@ -2161,21 +2278,22 @@ function arDays(t=today()){const by=new Map(),o=[];for(const l of S.logs.logs)if
  /* sessioni libere: contano per la materia in quel giorno */
  for(const l of S.logs.logs){if(l.taskId&&ids.has(l.taskId)||l.type!=='studio')continue;const e=fileById(l.fileId)?.examId,x=o.find(y=>y.d===l.date&&y.e===e);if(x)x.got+=(+l.pages||0)/(effPph()||8)*60}
  return o.map(x=>({...x,r:Math.min(1.6,x.got/x.plan)}))}
-function arrive(e,D=arDays()){const t=today(),P=S.plan.plan,es=examStats(e,{dbf:doneByFile()});if(!P||!es.tot||es.left<=0||e.date<=t)return null;
+/* o.extra = minuti in più al giorno, o.cut = parte di pagine tolte: servono per le strade alternative */
+function arrive(e,D=arDays(),o={}){const t=today(),xt=o.extra||0,P=S.plan.plan,es=examStats(e,{dbf:doneByFile()});if(!P||!es.tot||es.left<=0||e.date<=t)return null;
  const n=new Set(D.map(x=>x.d)).size;if(n<AR_MIN)return{wait:AR_MIN-n};
  const Q=[];for(const d of P.days){if(d.date<t||d.date>=e.date)continue;let r=0,a=0;for(const k of mainT(d.tasks)){if(k.examId!==e.id||k.type==='simulazione')continue;
    const left=k.done?0:noPg(k.type)?1:Math.max(0,1-taskReach(k).got/(k.to-k.from+1));a+=k.min*left;if(k.type==='studio')r+=k.min*left}if(a>0)Q.push([d.date,r,a])}
  const tot=Q.reduce((a,q)=>a+q[1],0),end=Q.filter(q=>q[1]>0).pop()?.[0];if(!end)return null;
  /* pagine che nel piano non entrano: contano come lavoro in più */
- const pg=P.days.filter(d=>d.date>=t).flatMap(d=>d.tasks).filter(k=>k.examId===e.id&&k.type==='studio'&&!k.done).reduce((a,k)=>{const r=taskReach(k);return a+r.need-r.got},0),need=tot*(pg?Math.max(1,es.left/pg):1);
+ const pg=P.days.filter(d=>d.date>=t).flatMap(d=>d.tasks).filter(k=>k.examId===e.id&&k.type==='studio'&&!k.done).reduce((a,k)=>{const r=taskReach(k);return a+r.need-r.got},0),need=tot*(pg?Math.max(1,es.left/pg):1)*(1-(o.cut||0));
  const O=[...D.map(x=>({r:x.r,w:Math.pow(.5,diffD(x.d,t)/AR_HALF)*(x.e===e.id?5:1)})),...AR_PRIOR.map(([r,w])=>({r,w}))];
  let sd=2166136261;for(const c of e.id+t)sd=Math.imul(sd^c.charCodeAt(0),16777619);const rnd=()=>{sd=sd+0x6D2B79F5|0;let x=Math.imul(sd^sd>>>15,1|sd);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};
  const avg=Q.reduce((a,q)=>a+q[2],0)/Math.max(1,Q.length),gap=Math.max(1,diffD(Q[0][0],Q[Q.length-1][0])/Math.max(1,Q.length-1)),res=[];
  for(let i=0;i<AR_N;i++){const W=[];let s=0;for(const x of O){s+=x.w*-Math.log(1-rnd());W.push(s)}
   const draw=()=>{const u=rnd()*s;let j=0;while(W[j]<u)j++;return O[j].r};let left=need,fin=null;
   /* fino alla fine prevista conta il tempo per leggere, poi tutto quello della materia: la lettura arretrata passa prima dei ripassi */
-  for(const[d,r,a]of Q){left-=(d<=end?r:a)*draw();if(left<=need*.004+.5){fin=d;break}}
-  if(!fin){let x=e.date,k=0;while(left>0&&k<400){left-=avg*draw();x=addD(x,1);k+=1}fin=addD(e.date,Math.min(400,Math.round(k*gap)))}
+  for(const[d,r,a]of Q){const k=draw();left-=(d<=end?r:a)*k+xt*Math.min(1,k);if(left<=need*.004+.5){fin=d;break}}
+  if(!fin){let x=e.date,k=0;while(left>0&&k<400){const v=draw();left-=avg*v+xt*Math.min(1,v);x=addD(x,1);k+=1}fin=addD(e.date,Math.min(400,Math.round(k*gap)))}
   res.push(fin)}
  res.sort();const q=p=>res[Math.min(AR_N-1,Math.floor(p*AR_N))];
  /* minuti in più al giorno per tornare alla data del piano */
@@ -2187,11 +2305,38 @@ const arS=d=>pd(d).toLocaleDateString('it-IT',{day:'numeric',month:'short'});
 /* nel dettaglio dell'esame: data, margine e cosa fare */
 function arBox(e){const a=arrive(e);if(!a)return'';
  if(a.wait)return `<div class="arr"><span class="sm mut">Fine della lettura</span><p class="sm" style="margin:2px 0 0">${a.wait===1?'Ancora un giorno di piano':`Ancora ${a.wait} giorni di piano`} e potrò dirti quando finirai, a come studi davvero.</p></div>`;
- const no=a.late>=.5,sl=diffD(a.end,a.mid),rest=diffD(a.mid,e.date)-1,m=Math.max(5,Math.ceil(a.more/5)*5);
- const tip=no?`Di questo passo non finisci prima dell'esame. ${m<=120?`Servono circa <b>${fmtMin(m)} in più al giorno</b> per questa materia, oppure meno pagine da studiare.`:'Il tempo da recuperare ogni giorno è troppo: conviene <b>togliere pagine</b> o <b>spostare l\'esame</b>.'}`
-  :sl>2?`Il piano prevede ${esc(arI(a.end))}. ${m<=120?`Per tornarci servono circa <b>${fmtMin(m)} in più al giorno</b>.`:''}`:sl<-2?`Sei più veloce del piano, che prevede ${esc(arI(a.end))}.`:'Sei in linea con il piano.';
+ const no=a.late>=.5,sl=diffD(a.end,a.mid),rest=diffD(a.mid,e.date)-1,R=no||sl>2?arRoutes(e):[];
+ const tip=no?'Di questo passo non finisci prima dell\'esame.':sl>2?`Il piano prevede ${esc(arI(a.end))}.`:sl<-2?`Sei più veloce del piano, che prevede ${esc(arI(a.end))}.`:'Sei in linea con il piano.';
+ /* la riga va da oggi all'esame (o un po' oltre, se si arriva dopo): fascia = margine, pallino = data, tacca = esame */
+ const t=today(),n=diffD(t,e.date),N=no?Math.max(n+1,Math.min(Math.round(n*1.4)+3,diffD(t,a.hi))):n,x=d=>clamp(diffD(t,d)/N*100,0,100).toFixed(1);
  return `<div class="arr"><span class="sm mut">Fine della lettura, a come studi davvero</span><div class="ard ${no?'no':''}">${no?'Dopo l\'esame':esc(arD(a.mid))}</div>
- <p class="sm" style="margin:2px 0 0">${no?'':`${a.lo<a.hi?`Probabilmente tra ${esc(arI(a.lo))} e ${esc(a.hi>=e.date?'il giorno dell\'esame':arI(a.hi))}. `:''}${rest>0?`Poi ${rest===1?'resta 1 giorno':`restano ${rest} giorni`} per ripassare. `:''}`}${tip}</p></div>`}
+ <div class="art" style="--c:${no?'var(--red)':esc(e.color||'var(--brand)')}" role="img" aria-label="Probabilmente tra ${esc(arI(a.lo))} e ${esc(arI(a.hi))}; esame ${esc(arI(e.date))}"><i style="left:${x(a.lo)}%;right:${(100-x(a.hi)).toFixed(1)}%"></i><u style="left:${x(e.date)}%"></u><b style="left:${x(a.mid)}%"></b></div>
+ <div class="artl"><span>oggi</span>${no?`<span class="arx" style="left:${x(e.date)}%">esame ${esc(arS(e.date))}</span>`:`${a.lo<a.hi?`<span>tra ${esc(arS(a.lo))} e ${a.hi>=e.date?"l'esame":esc(arS(a.hi))}</span>`:''}<span>esame ${esc(arS(e.date))}</span>`}</div>
+ <p class="sm" style="margin:8px 0 0">${tip}${!no&&rest>0?` ${rest===1?'Resta 1 giorno':`Restano ${rest} giorni`} per ripassare.`:''}${!no&&a.late>=.25?' <span class="arn">C\'è il rischio di non finire in tempo.</span>':''}${arTrend(e,a)}</p>
+ ${R.length?`<div class="rts"><span class="sm mut" style="padding-bottom:4px">${no?'Come arrivare in tempo':'Come arrivare prima'}</span>${R.map(w=>`<div><span>${esc(w.t)}${w.s?`<small>${esc(w.s)}</small>`:''}</span><b>${esc(w.v)}</b>${w.acts?`<button type="button" class="sm" data-route="${esc(w.t)}">Applica</button>`:''}</div>`).join('')}</div>`:''}</div>`}
+/* strade alternative, come un navigatore: ognuna è calcolata davvero (arrive con i minuti in più, o il piano rifatto da dry).
+   Quelle con acts si applicano con un clic, le altre dipendono da chi studia. Solo se fanno guadagnare almeno 2 giorni */
+function arRoutes(e,any){const t=today(),D=arDays(),a=arrive(e,D);if(!a?.mid)return[];const no=a.late>=.5,sl=diffD(a.end,a.mid),o=[],when=x=>x.late>=.5?'dopo l\'esame':arS(x.mid);if(!any&&!no&&sl<=2)return[];
+ const good=x=>x?.mid&&(no?x.late<.4:x.late<.5&&diffD(x.mid,a.mid)>=arThr(diffD(a.lo,a.hi)));
+ /* al massimo due: il primo passo che si sente, e quello che riporta alla data del piano */
+ let first=null,full=null;for(const m of[10,15,20,30,45,60,90,120]){const x=arrive(e,D,{extra:m});if(!x?.mid)break;if(no?x.late<.3:x.mid<=addD(a.end,1)&&good(x)){full=[m,x];break}if(!no&&!first&&good(x))first=[m,x]}
+ for(const k of[first,full&&(!first||full[0]-first[0]>=15)?full:null])if(k)o.push({t:`${fmtMin(k[0])} in più al giorno`,v:when(k[1]),mid:k[1].mid});
+ const base=dry([]),tryIt=(tx,acts)=>{let y=null;const st=dry(acts,()=>{y=arrive(examById(e.id));return calState()});if(!st.ch.length||!good(y))return;
+  const w=Object.entries(st.ex).filter(([id])=>id!==e.id).map(([id,z])=>({z,b:base.ex[id]})).filter(k=>k.b),bad=w.find(k=>k.z.no&&!k.b.no||k.z.late&&!k.b.late&&k.z.p-k.b.p>=.15),late=w.filter(k=>k.z.mid&&k.b.mid&&diffD(k.b.mid,k.z.mid)>=arThr(Math.max(k.b.w,k.z.w))).sort((p,q)=>diffD(q.b.mid,q.z.mid)-diffD(p.b.mid,p.z.mid))[0];if(bad)return;/* mai una strada che fa saltare un altro esame */
+  const g=late&&diffD(late.b.mid,late.z.mid);o.push({t:tx,v:when(y),mid:y.mid,acts,ch:st.ch,eff:calDiff(base,st,acts),s:late?`${late.z.n} finisce ${g===1?'1 giorno':g+' giorni'} dopo`:''})};
+ if(S.core.exams.some(x=>x.id!==e.id&&x.date>t&&filesOf(x.id).length)&&!(S.core.rules||[]).some(r=>r.kind==='priority'&&r.examId===e.id&&r.value>1.15))tryIt(`Dare priorità a ${e.name}`,[{type:'priority',examId:e.id,value:1.6}]);
+ const pz=pauseRanges().filter(r=>r[0]<e.date);if(pz.length)tryIt(pz.length===1?`Togliere la pausa ${pz[0][0]===pz[0][1]?'del '+arS(pz[0][0]):`dal ${arS(pz[0][0])} al ${arS(pz[0][1])}`}`:'Togliere i giorni di pausa',pz.map(r=>({type:'unpause',from:r[0],to:r[1]>=e.date?addD(e.date,-1):r[1]})));
+ if((S.core.rules||[]).some(r=>r.kind==='hold'&&r.examId===e.id&&r.to>=t))tryIt(`Riprendere subito ${e.name}`,[{type:'resume',examId:e.id}]);
+ if((S.core.settings.hours||[]).some(h=>h!=null&&h!=='')||Object.keys(S.core.settings.hoursOverride||{}).some(d=>d>=t&&d<e.date))tryIt('Togliere i limiti di ore',[{type:'clearHours'}]);
+ if(no)for(const c of[.05,.1,.15,.2,.3,.4,.5,.6]){const x=arrive(e,D,{cut:c});if(x?.late<.3){const n=Math.max(5,Math.ceil(examStats(e,{dbf:doneByFile()}).left*c/5)*5);o.push({t:`Circa ${n} pagine in meno`,v:when(x),mid:x.mid});break}}
+ return o.sort((p,q)=>!!q.acts-!!p.acts).slice(0,4)}
+/* com'è cambiata la previsione: una data al giorno per esame, solo su questo dispositivo */
+const ARK='prova-quaderno-arrivi',arLog=()=>{try{return JSON.parse(localStorage.getItem(ARK))||{}}catch{return{}}};
+function arNote(ex,D){if(isDemo())return;const t=today(),L=arLog(),was=JSON.stringify(L),lim=addD(t,-30);
+ for(const e of ex){const a=arrive(e,D);if(!a?.mid)continue;const o=L[e.id]=L[e.id]||{};o[t]=[a.mid,e.date];for(const d in o)if(d<lim)delete o[d]}
+ for(const id in L)if(!examById(id))delete L[id];const j=JSON.stringify(L);if(j!==was)try{localStorage.setItem(ARK,j)}catch{}}
+function arTrend(e,a){const t=today(),o=arLog()[e.id]||{},ds=Object.keys(o).filter(d=>diffD(d,t)>=3&&o[d][1]===e.date).sort();if(!ds.length||a.late>=.5)return'';const d=ds.filter(x=>diffD(x,t)>=7).pop()||ds[0],g=diffD(a.mid,o[d][0]);if(Math.abs(g)<2)return'';
+ return ` ${esc((x=>x[0].toUpperCase()+x.slice(1))(arI(d)))} la previsione era ${esc(arI(o[d][0]))}: hai <b>${g>0?'guadagnato':'perso'} ${Math.abs(g)} giorni</b>.`}
 
 /* ---------- quanto sei pronto ----------
    ogni capitolo letto vale il 35%; i ripassi brevi andati bene lo portano fino al 100% (livello del ripasso a intervalli),
@@ -2209,7 +2354,7 @@ function readiness(e,t=today()){const ri=readInfo();let tot=0,got=0,unread=0;con
  const weak=all.filter(x=>x.m!=null&&x.m<.5).sort((a,b)=>a.m-b.m||a.c.a-b.c.a);
  return{pct:tot?Math.round(got/tot*100):0,tot,unread,weak,all}}
 const readyHint=r=>!r.tot?'':r.unread>=r.tot?'ancora niente da ripassare: prima la lettura':r.weak.length?`da rafforzare: ${r.weak.slice(0,2).map(x=>x.c.t).join(', ')}${r.weak.length>2?` e altri ${r.weak.length-2}`:''}`:r.unread?`mancano ${r.unread} pagine da leggere`:r.pct>=90?'ben preparato: tieni il ritmo dei ripassi':'ripassi brevi e flashcard lo fanno salire';
-function progBox(){const ex=upcoming().filter(e=>e.date>today());if(!ex.length)return'';const D=arDays();
+function progBox(){const ex=upcoming().filter(e=>e.date>today());if(!ex.length)return'';const D=arDays();arNote(ex,D);
  return `<div class="pan"><h3>A che punto sei</h3>${ex.map(e=>{const p=examProg(e),pc=p.tot?Math.round(p.done/p.tot*100):0,n=diffD(today(),e.date),r=readiness(e),a=arrive(e,D);
   return `<button type="button" class="prg" data-ready="${esc(e.id)}" title="${p.done} di ${p.tot} pagine lette · ${esc(p.st[1])}"><span class="prt">${exDot(e)}<b>${esc(e.name)}</b><span class="prs ${p.st[0]}">${esc(p.st[2]||p.st[1])}</span></span>
   <span class="pbar"><i style="width:${pc}%;background:${esc(e.color||'var(--brand)')}"></i></span><span class="prt sm mut"><span>${n===1?'manca 1 giorno':`mancano ${n} giorni`}${a?.mid?a.late>=.5?' · <span class="arn">non finisci in tempo</span>':` · fine lettura ${esc(arS(a.mid))}`:''}</span><span class="prr">${r.pct?`pronto al ${r.pct}%`:''}</span></span></button>`}).join('')}</div>`}
@@ -2225,7 +2370,8 @@ function openReady(eid){const e=examById(eid);if(!e)return;const r=readiness(e);
  ${readF(e.id).map(f=>`<h3 style="margin:14px 0 4px">${esc(f.name)}</h3>${r.all.filter(x=>x.f===f).map(x=>{const st=RDYST(x.m),pc=x.m==null?0:Math.round(x.m*100);
   return `<div class="rdc"><span class="fct" title="${esc(x.c.t)}">${esc(x.c.t)}</span><span class="pill ${st[0]}">${st[1]}</span><span class="sm mut num">${x.m==null?'—':pc+'%'}</span><div class="pbar"><i style="width:${pc}%;background:${esc(e.color||'var(--brand)')}"></i></div></div>`}).join('')}`).join('')}
  <div class="row" style="margin-top:12px"><a class="btn" href="#flashcard" id="rdfc">Flashcard</a><button type="button" class="ghost" id="rdcl">Chiudi</button></div>`;
- $('#ov').classList.add('on');$('#rdcl').onclick=closeDlg;$('#rdfc').onclick=closeDlg}
+ $('#ov').classList.add('on');$('#rdcl').onclick=closeDlg;$('#rdfc').onclick=closeDlg;
+ $('#dlg').querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>{const w=arRoutes(e).find(x=>x.t===b.dataset.route);if(!w?.acts||abbAsk())return;closeDlg();withUndo('Fatto: piano ricalcolato',()=>{applyActions(w.acts);changed()})})}
 function vOggi(){
  const P=S.plan.plan,t=today(),s=stats();
  if(!S.core.exams.length)return `<div class="hero empty"><h1>Inizia aggiungendo un esame</h1><p>In Piano aggiungi ogni esame con la sua data e i materiali da cui studi.<br>Il calendario con le pagine al giorno per ogni materia si crea da solo.</p><p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn hlb" href="#piano">Aggiungi il primo esame</a><button type="button" data-demo>Prova con un esempio</button><button type="button" data-guide>Guida in 1 minuto</button></p></div>`;
@@ -2659,11 +2805,14 @@ let calM=null,calSel=null,pauseMode=false,calScroll=false;
 const mainType=ts=>ts.some(k=>k.type==='studio')?'studio':ts.some(k=>k.type==='simulazione')?'simulazione':ts.some(k=>k.type==='rapido')?'rapido':ts.every(k=>k.type==='esercizi')?'esercizi':'ripasso';
 function askHelp(){const a=upcoming(),n1=a[0]?.name||'Fisiologia',n2=a[1]?.name||a[0]?.name||'Genetica';
  const G=[
+  ['Domande',[`Quando finisco ${n1}?`,'Ce la faccio a finire tutto?','Cosa devo fare domani?','Quante ore questa settimana?',`Quante pagine mi mancano di ${n1}?`,`Come recupero con ${n1}?`,'Quando mi conviene riposare?','Qual è il giorno più pesante?']],
+  ['Provare senza cambiare niente',['E se domani non studio?','Posso andare via dal 10 al 13 gennaio?',`Riesco a finire ${n1} entro il 20 gennaio?`,`E se do priorità a ${n1}?`]],
   ['Mettere in pausa una materia',[`Non voglio studiare ${n2} fino al 20 dicembre`,`Niente ${n2} per una settimana`,`${n2} in pausa dal 10 al 15 gennaio`,`Questa settimana lascio stare ${n2}`,`Non ripassare ${n1} fino a Natale`,`Domani niente ${n2}`,`Il sabato niente ${n2}`]],
   ['Riprendere una materia',[`Riprendo ${n2}`,`Riprendo ${n2} dal 20`,`Togli la pausa di ${n2}`]],
   ['Scadenze (data esatta di fine)',[`Voglio finire ${n1} entro il 23 dicembre`,`Ripasso di ${n1} entro il 10 gennaio`,`Ripasso veloce di ${n1} entro il 15 gennaio`,`Togli gli obiettivi di ${n1}`]],
   ['Quando iniziare una materia',[`Inizia ${n2} dal 30 gennaio`,`Comincia ${n2} da subito`]],
-  ['Giorni senza studio (tutte le materie)',['Dal 24 al 26 dicembre sono via','Il 31 non studio','Togli la pausa del 24']],
+  ['Esami',[`L'esame di ${n1} è spostato al 20 febbraio`,'Aggiungi l\'esame di Storia il 25 febbraio']],
+  ['Giorni senza studio (tutte le materie)',['Dal 24 al 26 dicembre sono via','La prossima settimana non studio','Domani giornata leggera','Il 31 non studio','Togli la pausa del 24']],
   ['Ore di studio',['Il sabato massimo 2 ore','Domani posso solo 3 ore','Togli i limiti di ore']],
   ['Priorità e materie al giorno',[`Dai priorità a ${n1}`,`${n2} è meno importante`,'Massimo 2 materie al giorno','Una materia alla volta']],
   ['Cose da ricordare',['Ricorda che studio meglio la mattina']]];
@@ -2673,7 +2822,7 @@ function askHelp(){const a=upcoming(),n1=a[0]?.name||'Fisiologia',n2=a[1]?.name|
 let askOpen=false,askT=0,askPt=false,askIn=false,askAt=0,askDraft='';
 /* si chiude da sola: toccando fuori, chiudendo la tastiera o uscendo dal campo, e 8 secondi dopo una modifica riuscita (come gli altri «Annulla»).
    Mai mentre l'IA aspetta una risposta. Quello che si stava scrivendo resta nella riga. */
-function askShut(){clearTimeout(askT);if(!askOpen||iaBusy||iaProp)return;askOpen=false;$('.askai')?.classList.remove('open')}
+function askShut(){clearTimeout(askT);if(iaProp?.sim){iaProp=null;$('.askai .simb')?.remove()}if(!askOpen||iaBusy||iaProp)return;askOpen=false;$('.askai')?.classList.remove('open')}
 function askLater(){clearTimeout(askT);askT=setTimeout(()=>{if(!(document.activeElement?.id==='askq'&&$('#askq').value))askShut()},8000)}
 /* si chiude al rilascio e non alla pressione: altrimenti la pagina si sposta sotto il dito e il tocco va perso */
 addEventListener('pointerdown',e=>{askPt=true;askIn=!!e.target.closest?.('.askai');if(askIn)askAt=Date.now()},true);
@@ -2682,15 +2831,15 @@ addEventListener('pointerup',()=>{askPt=false;if(askOpen&&!askIn)setTimeout(askS
 function askView(){
  const L=S.core.aiLast,R=S.core.rules||[],P=S.plan.plan;const e0=upcoming()[0];
  const dw=(P?.warns||[]).filter(w=>w.includes(' entro il '));
- const ex=[e0?`Voglio finire la prima lettura di ${e0.name} entro ${(x=>/^(8|11) /.test(x)?"l'"+x:'il '+x)(fmtD(addD(e0.date,-21),{day:'numeric',month:'long'}))}`:'Voglio finire la prima lettura entro fine mese','Dal 23 al 26 dicembre sono via',e0&&upcoming()[1]?`Niente ${upcoming()[1].name} per una settimana`:'Il sabato posso fare al massimo 2 ore'];
+ const ex=[e0?`Quando finisco ${e0.name}?`:'Cosa devo fare domani?','E se domani non studio?','Quando mi conviene riposare?',e0?`Voglio finire ${e0.name} entro ${arI(addD(e0.date,-14)>P?.genOn?addD(e0.date,-14):addD(e0.date,-1))}`:'Il sabato massimo 2 ore'];
  return `<section class="pan askai ${askOpen||iaBusy||iaProp?'open':''}">
  <form id="askf" class="askrow"><textarea id="askq" rows="1" maxlength="500" aria-label="Dillo al calendario" placeholder="Dillo al calendario…">${esc(askDraft)}</textarea><button class="pri" id="askb">Invia</button></form>
- <div class="askx"><p class="sm mut">Scadenze, pause, ore: il piano si ricalcola da solo. Per esempio:</p>
+ <div class="askx"><p class="sm mut">Chiedi, prova o cambia. Per esempio:</p>
  <div class="chips exs">${ex.map(x=>`<button type="button" class="ghost sm" data-ex="${esc(x)}">${esc(x)}</button>`).join('')}</div>
  <details class="askhelp"><summary class="sm">Cosa posso scrivere?</summary>${askHelp()}</details>
  <div id="askst"></div>
  ${iaBox()}
- ${L&&!((iaBusy||iaProp)&&!L.changes?.length)?`<div class="aireply"><p class="${L.ok===false?'dn':''}"><b>Assistente:</b> ${esc(L.reply||'Fatto.')}</p>${L.changes?.length?`<div class="chips">${L.changes.map(c=>`<span class="tag2 hi">✓ ${esc(c)}</span>`).join('')}${aiUndo?'<button class="ghost sm" id="undob">Annulla</button>':''}</div>`:''}</div>`:''}</div>
+ ${L&&!((iaBusy||iaProp)&&!L.changes?.length)?`<div class="aireply"><p class="${L.ok===false?'dn':''}"><b>Assistente:</b> ${esc(L.reply||'Fatto.')}</p>${L.changes?.length?`<div class="chips">${L.changes.map(c=>`<span class="tag2 hi">✓ ${esc(c)}</span>`).join('')}${aiUndo&&coreSnap()===aiAfter?'<button class="ghost sm" id="undob">Annulla</button>':''}</div>`:''}${ansRows(L.rows)}${effBox(L.eff)}</div>`:''}</div>
  ${R.length?`<div class="rules"><span class="sm mut">Obiettivi attivi</span>${R.map(r=>{const e=examById(r.examId);return `<span class="rule" style="--c:${esc(e?.color||'#888')}">${r.kind==='deadline'?'⚑':r.kind==='hold'?'⏸':'↑'} ${esc(ruleText(r))}<button data-delrule="${esc(r.id)}" aria-label="Togli obiettivo">×</button></span>`}).join('')}</div>`:''}
  ${dw.map(w=>`<p class="warn">${esc(w)}</p>`).join('')}
  </section>`}
@@ -2700,6 +2849,7 @@ function vCal(){
  const planBy={};for(const d of P?.days||[])planBy[d.date]=d;
  const examBy={};for(const e of S.core.exams)(examBy[e.date]=examBy[e.date]||[]).push(e);
  const pz=new Set(S.core.settings.pause||[]);
+ const arBy={},D0=arDays();for(const e of S.core.exams){if(e.date<=t)continue;const a=arrive(e,D0);if(a?.mid&&a.late<.5)(arBy[a.mid]=arBy[a.mid]||[]).push(e)}
  const dlBy={};for(const r of S.core.rules||[])if(r.kind==='deadline')(dlBy[r.by]=dlBy[r.by]||[]).push(r);
  /* pagine previste e pagine registrate in un giorno (prima lettura, ripasso, ripasso veloce) */
  const dayPages=d=>{const pl=planBy[d];const need=pl?pl.tasks.filter(k=>!noPg(k.type)).reduce((a,k)=>a+k.to-k.from+1,0):0;
@@ -2716,6 +2866,7 @@ function vCal(){
   <span class="n"><span>${pd(d).getDate()}</span>${MK[st]?`<span class="mk ${st}">${MK[st]}</span>`:''}</span>
   ${exs.map(e=>`<span class="exb" style="background:${esc(e.color)}">Esame ${esc(e.name)}</span>`).join('')}
   ${(dlBy[d]||[]).map(r=>{const e=examById(r.examId);return `<span class="dlb" style="--c:${esc(e?.color||'#888')}">⚑ ${esc(e?.name||'')}</span>`}).join('')}
+  ${(arBy[d]||[]).map(e=>`<span class="dlb arb" style="--c:${esc(e.color||'#888')}" title="Fine della lettura prevista, a come studi davvero">≈<span> ${esc(e.name)}</span></span>`).join('')}
   ${pz.has(d)?'<span class="pzl">Pausa</span>':''}${chips}</button>`};
  // dettaglio giorno selezionato
  const d=calSel,pl=planBy[d],ls=S.logs.logs.filter(l=>l.date===d),exs=examBy[d]||[],st=status(d);
@@ -2740,6 +2891,7 @@ function vCal(){
  <div class="cal2">${WD.map(w=>`<div class="wd">${w}</div>`).join('')}${cells.map(cell).join('')}</div>
  <div class="leg">${S.core.exams.filter(e=>e.date>=t).map(e=>`<span><i style="background:${esc(e.color)};border-color:${esc(e.color)};border-radius:50%"></i>${esc(e.name)}</span>`).join('')}</div>
  <details class="calg" data-keep="cal-leg" ${KEEP.has('cal-leg')?'open':''}><summary class="sm">Cosa vogliono dire i segni</summary><div class="leg2">
+ <span><i class="dlb arb" style="--c:var(--brand);font-style:normal">≈</i>Fine lettura prevista, a come studi</span>
  <span><i class="ch ch-studio" style="--c:var(--brand)"></i>Prima lettura (studio da zero)</span>
  <span><i class="ch ch-ripasso" style="--c:var(--brand)"></i>Ripasso</span>
  <span><i class="ch ch-rapido" style="--c:var(--brand)"></i>ripasso veloce</span>
