@@ -632,7 +632,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
 <header><div class="hd">
 <div class="logo">In <b>Tempo</b></div>
 <nav id="nav">
-<a href="#oggi">Oggi</a><a href="#piano">Piano</a><a href="#flashcard">Flashcard</a><a href="#andamento">Andamento</a><a href="#citta">Città</a>
+<a href="#oggi">Oggi</a><a href="#calendario">Calendario</a><a href="#piano">Piano</a><a href="#andamento">Andamento</a><a href="#citta">Città</a>
 </nav>
 <button id="inst" hidden>Aggiungi al Dock</button>
 <a id="st" href="#impostazioni" title="Impostazioni" aria-label="Impostazioni"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.2 19.7l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.2 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.3 7.2l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.2V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.8 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></a>
@@ -650,7 +650,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-26.1-prova';
+const APPV='2026-12-26.2-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -2561,7 +2561,7 @@ function impPage(k){const st=S.core.settings,cur=st.theme||'rosso',b=bkInfo();
  if(k==='tema')return `<p class="lead">Il colore di pulsanti, grafici e riquadri. I colori degli esami non cambiano.</p><div class="thms" role="radiogroup" aria-label="Colore dell'app">${THEMES.map(([k,n,c])=>`<button type="button" role="radio" aria-checked="${k===cur}" class="${k===cur?'on':''}" data-th="${k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
  <div class="hero thp" aria-hidden="true"><b>24</b><div><p>pagine ancora da fare oggi</p><div class="bar"><i style="width:60%"></i></div></div><span>Inizia</span></div>`;
  if(k==='icona')return badgeBox();
- if(k==='ritmo')return `<p class="lead">Il piano si aggiorna appena cambi un valore.</p>${setForm().ritmo}<p class="sm mut" style="margin:14px 0 0">Per i giorni in cui non puoi studiare: <a href="#calendario">Piano › Calendario › Segna giorni di pausa</a>.</p>`;
+ if(k==='ritmo')return `<p class="lead">Il piano si aggiorna appena cambi un valore.</p>${setForm().ritmo}<p class="sm mut" style="margin:14px 0 0">Per i giorni in cui non puoi studiare: <a href="#calendario">Calendario › Segna giorni di pausa</a>.</p>`;
  if(k==='ripassi')return `<p class="lead">Il piano si aggiorna appena cambi un valore.</p>${setForm().ripassi}`;
  if(k==='piano')return planBox();
  if(k==='pdf')return pvBox();
@@ -3065,8 +3065,8 @@ function bindCitta(){const s=$('#citys');if(s)s.onchange=()=>{if(s.value)citySta
   const o=sim.own[+i],m=M.lm.filter(x=>x[3]===+i).map(x=>x[0]);T.textContent=(o?`Isolato di ${cityExInfo(o,cs).n}`:'Isolato ancora grigio')+(m.length?` · ${m.join(', ')}`:'')};svg.addEventListener('mousemove',show);svg.addEventListener('click',show)}
 const V={oggi:vOggi,piano:vPiano,flashcard:vFlash,calendario:vCal,andamento:vAnd,libretto:vLib,metodo:vMet,citta:vCitta,impostazioni:vImp};
 /* menu di cinque voci: Piano e Andamento raccolgono più pagine, che si cambiano con le schede in alto. Gli indirizzi delle pagine non cambiano */
-const PGN={oggi:'Oggi',piano:'Piano',calendario:'Calendario',flashcard:'Flashcard',andamento:'Andamento',libretto:'Libretto',metodo:'Metodo',citta:'Città',impostazioni:'Impostazioni'};
-const GRP={piano:[['piano','Esami'],['calendario','Calendario']],andamento:[['andamento','Progressi'],['libretto','Libretto'],['metodo','Metodo']]};
+const PGN={oggi:'Oggi',calendario:'Calendario',piano:'Piano',flashcard:'Flashcard',andamento:'Andamento',libretto:'Libretto',metodo:'Metodo',citta:'Città',impostazioni:'Impostazioni'};
+const GRP={piano:[['piano','Esami'],['flashcard','Flashcard']],andamento:[['andamento','Progressi'],['libretto','Libretto'],['metodo','Metodo']]};
 const grpOf=k=>Object.keys(GRP).find(g=>GRP[g].some(x=>x[0]===k))||k;
 const subTabs=k=>{const g=GRP[grpOf(k)];return g?`<div class="subt" role="navigation" aria-label="Pagine di ${PGN[grpOf(k)]}">${g.map(([h,n])=>`<a href="#${h}"${h===k?' class="on" aria-current="page"':''}>${n}</a>`).join('')}</div>`:''};
 let curPg='oggi',tInt=null;
@@ -3314,9 +3314,9 @@ const GUIDE=[
   m:`<div class="row"><b>Fisio finale A</b><span class="sp"></span><span class="chipx">400 pagine</span><span class="chipx">280 già studiate</span></div>`},
  {t:'Ogni giorno: Oggi',b:`<p>Premi <b>Inizia</b> per far partire il cronometro e studia quello che vuoi: con <b>Ho finito</b> scegli su cosa hai lavorato e scrivi solo <b>a che pagina sei arrivato</b>: da dove eri partito lo ricorda l'app. Le pagine a sinistra scendono man mano che le fai. Oppure, quando finisci un compito, toccalo e salva.</p><ul><li><b>✓ verde</b>: fatto tutto</li><li><b>percentuale arancio</b>: iniziato; il compito resta aperto e dice da che pagina riprendere</li></ul>`,
   m:`<div class="row"><span class="tk ok">✓</span><span><span class="tag t-studio">prima lettura</span>pagine 281–290</span></div><div class="row"><span class="tk pc">60%</span><span><span class="tag t-studio">prima lettura</span>pagine 194–204</span></div><div class="row"><span class="tk no"></span><span><span class="tag t-studio">prima lettura</span>pagine 1–15</span></div>`},
- {t:'Ripassi brevi e domande',b:`<p>Ogni capitolo che finisci torna come <b>ripasso breve</b> facoltativo (10–15 minuti) dopo 1, 3, 7, 14 e 30 giorni. Li trovi in una colonna a parte: non tolgono tempo allo studio.</p><ul><li>Alla fine ti chiede <b>quanto ricordavi</b>: «poco» lo fa tornare domani, «bene» lo allontana.</li><li>In <b>Flashcard</b> crei le carte di ogni capitolo, a mano o con il tuo assistente (ChatGPT, Claude, Gemini…): te le ripropone nei ripassi e nei giorni di domande d'esame.</li></ul><p class="sm mut">In Piano, sotto ogni materiale, vedi quali capitoli sono deboli, medi o solidi.</p>`,
+ {t:'Ripassi brevi e domande',b:`<p>Ogni capitolo che finisci torna come <b>ripasso breve</b> facoltativo (10–15 minuti) dopo 1, 3, 7, 14 e 30 giorni. Li trovi in una colonna a parte: non tolgono tempo allo studio.</p><ul><li>Alla fine ti chiede <b>quanto ricordavi</b>: «poco» lo fa tornare domani, «bene» lo allontana.</li><li>In <b>Piano › Flashcard</b> crei le carte di ogni capitolo, a mano o con il tuo assistente (ChatGPT, Claude, Gemini…): te le ripropone nei ripassi e nei giorni di domande d'esame.</li></ul><p class="sm mut">In Piano, sotto ogni materiale, vedi quali capitoli sono deboli, medi o solidi.</p>`,
   m:`<div class="row"><span class="tk no"></span><span><span class="tag t-richiamo">ripasso breve</span>Cuore · 12 min</span></div><div class="row" style="gap:6px;flex-wrap:wrap"><span class="chipx">Poco · domani</span><span class="chipx">Abbastanza · tra 3 giorni</span><span class="chipx">Bene · tra 7 giorni</span></div>`},
- {t:'Dillo al calendario',b:`<p>In <b>Piano › Calendario</b> scrivi come parleresti: scadenze, giorni liberi, materie da mettere in pausa, ore massime. Funziona tutto sul dispositivo.</p><p class="sm mut">Sotto il riquadro trovi «Cosa posso scrivere?» con tutti gli esempi.</p>`,
+ {t:'Dillo al calendario',b:`<p>In <b>Calendario</b> scrivi come parleresti: scadenze, giorni liberi, materie da mettere in pausa, ore massime. Funziona tutto sul dispositivo.</p><p class="sm mut">Sotto il riquadro trovi «Cosa posso scrivere?» con tutti gli esempi.</p>`,
   m:`<div><span class="chipx">Voglio finire Fisiologia entro il 23 dicembre</span></div><div><span class="chipx">Dal 24 al 26 non studio</span></div><div><span class="chipx">Niente Genetica per una settimana</span></div>`},
  {t:'Sblocca una città',b:`<p>In <b>Città</b> scegli una città vera (Torino, Roma, Firenze, Milano, Venezia): all'inizio è tutta grigia. Ogni ${CPP} pagine dei compiti di ogni giorno si accende un isolato, e ogni materia diventa un quartiere.</p><p class="sm mut">Accendendo gli isolati sblocchi i monumenti più importanti. Quando la finisci, o cambi città, resta nella tua collezione.</p>`,
   m:`<div class="row"><span class="dot" style="background:#ff2d44"></span><b>Roma</b><span class="sp"></span><span class="chipx">51% sbloccata</span><span class="chipx">Pantheon · Fontana di Trevi</span></div>`},
