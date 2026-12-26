@@ -625,7 +625,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
 .subt a{display:flex;align-items:center;justify-content:center;min-height:36px;padding:0 16px;border-radius:8px;color:var(--ink2);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap;transition:background-color .15s var(--ease),color .15s var(--ease)}
 .subt a:hover{color:var(--ink)}.subt a.on{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 /* Calendario: il mese per primo, poi la riga «Dillo al calendario», poi il giorno scelto */
-.calm+.askai{margin:16px 0 0;padding:12px}.askai .askrow{margin-top:0;align-items:stretch}.askx{display:none}.askai.open .askx{display:block;margin-top:12px}.askx>p{margin:0 0 4px}.askx #askc{margin-top:8px}
+.calm+.askai{margin:16px 0 0;padding:12px}.askai .askrow{margin-top:0;align-items:stretch}.askx{display:none}.askai.open .askx{display:block;margin-top:12px}.askx>p{margin:0 0 4px}
 .calnv{display:inline-flex;gap:8px}@media(max-width:700px){.calm h1{font-size:24px!important}.calnv button{padding:0 12px}}
 .calg{margin-top:12px}.calg summary{cursor:pointer;color:var(--ink2)}
 @media(max-width:350px){nav a{font-size:13.5px;padding:12px 4px}}
@@ -654,7 +654,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-26.3-prova';
+const APPV='2026-12-26.4-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -1336,12 +1336,12 @@ function iaApply(){const p=iaProp;if(!p)return;iaProp=null;
  /* se la frase era stata capita in parte e da allora non è cambiato altro, «Annulla» toglie tutto insieme */
  const join=p.first&&aiUndo&&p.first.after===now;if(!join)aiUndo=now;
  S.core.aiLast={q:p.q,reply:'Fatto, calendario ricalcolato.',changes:join?[...p.first.ch,...ch]:ch,at:today(),ok:true};
- save('core');regen();render();toast('Calendario aggiornato')}
+ save('core');regen();render();toast('Calendario aggiornato');askLater()}
 function iaNo(){iaProp=null;if(!S.core.aiLast?.changes?.length)S.core.aiLast={q:'',reply:'Va bene, non ho cambiato niente. Prova a scriverlo in un altro modo, per esempio con materia e data.',changes:[],at:today(),ok:true};save('core');render()}
 const iaBox=()=>iaBusy?`<div class="aireply" role="status"><p class="mut">Chiedo all'IA di Apple cosa intendi: ci vuole qualche secondo…</p></div>`:
  iaProp?`<div class="aireply" role="status"><p><b>Ho capito così:</b> <span class="aitag">IA</span></p><div class="chips">${iaProp.ch.map(c=>`<span class="tag2">${esc(c)}</span>`).join('')}</div><p class="sm mut" style="margin:8px 0">L'IA può sbagliare: controlla soprattutto le date. Il piano cambia solo se premi «Applica».</p><div class="row" style="gap:8px"><button type="button" class="pri" id="iaok">Applica</button><button type="button" class="ghost" id="iano">No, lascia com'è</button></div></div>`:'';
 function askAI(q){if(abbAsk())return;
- q=String(q||'').trim().slice(0,500);if(!q)return;askOpen=true;iaProp=null;iaBusy=false;iaN++;
+ q=String(q||'').trim().slice(0,500);if(!q)return;askOpen=true;askDraft='';iaProp=null;iaBusy=false;iaN++;
  const before=coreSnap();
  const{actions,miss}=parseLocal(q);const ch=applyActions(actions);
  const when=miss.find(x=>x.endsWith('(fino a quando?)'));
@@ -1349,7 +1349,7 @@ function askAI(q){if(abbAsk())return;
   `Non ho capito${miss.length?' «'+miss[0]+'»':''}. Scrivi materia + data, per esempio «finire Fisiologia entro il 23 dicembre», «dal 24 al 26 non studio», «niente Genetica fino al 20», «il sabato massimo 2 ore». Trovi tutte le frasi in «Cosa posso scrivere?».`;
  aiUndo=ch.length?before:null;
  S.core.aiLast={q,reply,changes:ch,at:today(),ok:!!ch.length};
- if(ch.length){save('core');regen();render();toast('Calendario aggiornato')}else{save('core');render()}
+ if(ch.length){save('core');regen();render();toast('Calendario aggiornato');if(!miss.length)askLater()}else{save('core');render()}
  if(miss.length&&IA_OK()&&!iaSkip(q))askIA(ch.length?miss.map(x=>x.replace(' (fino a quando?)','')).join(', '):q,ch.length?{ch,after:coreSnap()}:null)}
 function undoAI(){if(!aiUndo)return;iaProp=null;const b=JSON.parse(aiUndo);Object.assign(S.core,{settings:b.settings,rules:b.rules,exams:b.exams,memory:b.memory});aiUndo=null;
  if(S.core.aiLast){S.core.aiLast.changes=[];S.core.aiLast.reply='Modifiche annullate.'}changed();toast('Modifiche annullate')}
@@ -2670,20 +2670,27 @@ function askHelp(){const a=upcoming(),n1=a[0]?.name||'Fisiologia',n2=a[1]?.name|
  return `<div class="sm" style="columns:2 260px;margin-top:8px">${G.map(([t,xs])=>`<div style="break-inside:avoid;margin-bottom:10px"><b>${esc(t)}</b>${xs.map(x=>`<div><button type="button" class="lnk0" data-ex="${esc(x)}">${esc(x)}</button></div>`).join('')}</div>`).join('')}</div>
  <p class="sm mut">Puoi mettere più richieste nella stessa frase, separate da virgola o «e».${IA_OK()?' Puoi anche scrivere con parole tue: se la frase non è tra queste, l\'IA di Apple prova a capirla e ti chiede conferma prima di cambiare il piano.':''}</p>`}
 /* «Dillo al calendario»: una riga sotto il mese; esempi, aiuto e risposte compaiono quando la si tocca (askOpen) */
-let askOpen=false;
+let askOpen=false,askT=0,askPt=false,askIn=false,askAt=0,askDraft='';
+/* si chiude da sola: toccando fuori, chiudendo la tastiera o uscendo dal campo, e 8 secondi dopo una modifica riuscita (come gli altri «Annulla»).
+   Mai mentre l'IA aspetta una risposta. Quello che si stava scrivendo resta nella riga. */
+function askShut(){clearTimeout(askT);if(!askOpen||iaBusy||iaProp)return;askOpen=false;$('.askai')?.classList.remove('open')}
+function askLater(){clearTimeout(askT);askT=setTimeout(()=>{if(!(document.activeElement?.id==='askq'&&$('#askq').value))askShut()},8000)}
+/* si chiude al rilascio e non alla pressione: altrimenti la pagina si sposta sotto il dito e il tocco va perso */
+addEventListener('pointerdown',e=>{askPt=true;askIn=!!e.target.closest?.('.askai');if(askIn)askAt=Date.now()},true);
+addEventListener('pointercancel',()=>{askPt=false},true);
+addEventListener('pointerup',()=>{askPt=false;if(askOpen&&!askIn)setTimeout(askShut,80)},true);
 function askView(){
  const L=S.core.aiLast,R=S.core.rules||[],P=S.plan.plan;const e0=upcoming()[0];
  const dw=(P?.warns||[]).filter(w=>w.includes(' entro il '));
  const ex=[e0?`Voglio finire la prima lettura di ${e0.name} entro ${(x=>/^(8|11) /.test(x)?"l'"+x:'il '+x)(fmtD(addD(e0.date,-21),{day:'numeric',month:'long'}))}`:'Voglio finire la prima lettura entro fine mese','Dal 23 al 26 dicembre sono via',e0&&upcoming()[1]?`Niente ${upcoming()[1].name} per una settimana`:'Il sabato posso fare al massimo 2 ore'];
  return `<section class="pan askai ${askOpen||iaBusy||iaProp?'open':''}">
- <form id="askf" class="askrow"><textarea id="askq" rows="1" maxlength="500" aria-label="Dillo al calendario" placeholder="Dillo al calendario…"></textarea><button class="pri" id="askb">Invia</button></form>
+ <form id="askf" class="askrow"><textarea id="askq" rows="1" maxlength="500" aria-label="Dillo al calendario" placeholder="Dillo al calendario…">${esc(askDraft)}</textarea><button class="pri" id="askb">Invia</button></form>
  <div class="askx"><p class="sm mut">Scadenze, pause, ore: il piano si ricalcola da solo. Per esempio:</p>
  <div class="chips exs">${ex.map(x=>`<button type="button" class="ghost sm" data-ex="${esc(x)}">${esc(x)}</button>`).join('')}</div>
  <details class="askhelp"><summary class="sm">Cosa posso scrivere?</summary>${askHelp()}</details>
  <div id="askst"></div>
  ${iaBox()}
- ${L&&!((iaBusy||iaProp)&&!L.changes?.length)?`<div class="aireply"><p class="${L.ok===false?'dn':''}"><b>Assistente:</b> ${esc(L.reply||'Fatto.')}</p>${L.changes?.length?`<div class="chips">${L.changes.map(c=>`<span class="tag2 hi">✓ ${esc(c)}</span>`).join('')}${aiUndo?'<button class="ghost sm" id="undob">Annulla</button>':''}</div>`:''}</div>`:''}
- <button type="button" class="ghost sm" id="askc">Chiudi</button></div>
+ ${L&&!((iaBusy||iaProp)&&!L.changes?.length)?`<div class="aireply"><p class="${L.ok===false?'dn':''}"><b>Assistente:</b> ${esc(L.reply||'Fatto.')}</p>${L.changes?.length?`<div class="chips">${L.changes.map(c=>`<span class="tag2 hi">✓ ${esc(c)}</span>`).join('')}${aiUndo?'<button class="ghost sm" id="undob">Annulla</button>':''}</div>`:''}</div>`:''}</div>
  ${R.length?`<div class="rules"><span class="sm mut">Obiettivi attivi</span>${R.map(r=>{const e=examById(r.examId);return `<span class="rule" style="--c:${esc(e?.color||'#888')}">${r.kind==='deadline'?'⚑':r.kind==='hold'?'⏸':'↑'} ${esc(ruleText(r))}<button data-delrule="${esc(r.id)}" aria-label="Togli obiettivo">×</button></span>`}).join('')}</div>`:''}
  ${dw.map(w=>`<p class="warn">${esc(w)}</p>`).join('')}
  </section>`}
@@ -3185,8 +3192,8 @@ function bind(k){
  if(k==='calendario'){
   v.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{const n=+b.dataset.cm;if(!n){calSel=today();calM=calSel.slice(0,8)+'01'}else{const d=pd(calM);d.setMonth(d.getMonth()+n);calM=dk(d)}render()});
   const af=$('#askf');if(af){af.onsubmit=e=>{e.preventDefault();askAI($('#askq').value)};
-   const aq=$('#askq'),grow=()=>{aq.style.height='auto';aq.style.height=(aq.scrollHeight+2)+'px';aq.style.overflowY=aq.scrollHeight>220?'auto':'hidden'};
-   aq.oninput=grow;grow();aq.onfocus=()=>{if(!askOpen){askOpen=true;af.closest('.askai').classList.add('open')}};$('#askc').onclick=()=>{askOpen=false;render()};
+   const aq=$('#askq'),grow=()=>{askDraft=aq.value;aq.style.height='auto';aq.style.height=(aq.scrollHeight+2)+'px';aq.style.overflowY=aq.scrollHeight>220?'auto':'hidden'};
+   aq.oninput=grow;grow();aq.onfocus=()=>{if(!askOpen){askOpen=true;af.closest('.askai').classList.add('open')}};aq.onblur=()=>setTimeout(()=>{if(aq.isConnected&&!askPt&&Date.now()-askAt>700&&document.hasFocus()&&!document.activeElement?.closest?.('.askai'))askShut()},150);
    aq.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();af.requestSubmit()}};
    v.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{aq.value=b.dataset.ex;grow();aq.focus()});
    v.querySelectorAll('[data-delrule]').forEach(b=>b.onclick=()=>{S.core.rules=S.core.rules.filter(r=>r.id!==b.dataset.delrule);changed();toast('Obiettivo tolto: calendario ricalcolato')});
