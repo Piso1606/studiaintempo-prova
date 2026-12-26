@@ -624,6 +624,10 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
 .subt{display:flex;gap:4px;width:max-content;max-width:100%;margin-bottom:20px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .subt a{display:flex;align-items:center;justify-content:center;min-height:36px;padding:0 16px;border-radius:8px;color:var(--ink2);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap;transition:background-color .15s var(--ease),color .15s var(--ease)}
 .subt a:hover{color:var(--ink)}.subt a.on{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+/* Calendario: il mese per primo, poi la riga «Dillo al calendario», poi il giorno scelto */
+.calm+.askai{margin:16px 0 0;padding:12px}.askai .askrow{margin-top:0;align-items:stretch}.askx{display:none}.askai.open .askx{display:block;margin-top:12px}.askx>p{margin:0 0 4px}.askx #askc{margin-top:8px}
+.calnv{display:inline-flex;gap:8px}@media(max-width:700px){.calm h1{font-size:24px!important}.calnv button{padding:0 12px}}
+.calg{margin-top:12px}.calg summary{cursor:pointer;color:var(--ink2)}
 @media(max-width:350px){nav a{font-size:13.5px;padding:12px 4px}}
 @media(max-width:700px){.subt{width:auto}.subt a{flex:1 1 0;min-height:44px;padding:0 8px}}
 </style>
@@ -650,7 +654,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-26.2-prova';
+const APPV='2026-12-26.3-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -1337,7 +1341,7 @@ function iaNo(){iaProp=null;if(!S.core.aiLast?.changes?.length)S.core.aiLast={q:
 const iaBox=()=>iaBusy?`<div class="aireply" role="status"><p class="mut">Chiedo all'IA di Apple cosa intendi: ci vuole qualche secondo…</p></div>`:
  iaProp?`<div class="aireply" role="status"><p><b>Ho capito così:</b> <span class="aitag">IA</span></p><div class="chips">${iaProp.ch.map(c=>`<span class="tag2">${esc(c)}</span>`).join('')}</div><p class="sm mut" style="margin:8px 0">L'IA può sbagliare: controlla soprattutto le date. Il piano cambia solo se premi «Applica».</p><div class="row" style="gap:8px"><button type="button" class="pri" id="iaok">Applica</button><button type="button" class="ghost" id="iano">No, lascia com'è</button></div></div>`:'';
 function askAI(q){if(abbAsk())return;
- q=String(q||'').trim().slice(0,500);if(!q)return;iaProp=null;iaBusy=false;iaN++;
+ q=String(q||'').trim().slice(0,500);if(!q)return;askOpen=true;iaProp=null;iaBusy=false;iaN++;
  const before=coreSnap();
  const{actions,miss}=parseLocal(q);const ch=applyActions(actions);
  const when=miss.find(x=>x.endsWith('(fino a quando?)'));
@@ -2665,17 +2669,21 @@ function askHelp(){const a=upcoming(),n1=a[0]?.name||'Fisiologia',n2=a[1]?.name|
   ['Cose da ricordare',['Ricorda che studio meglio la mattina']]];
  return `<div class="sm" style="columns:2 260px;margin-top:8px">${G.map(([t,xs])=>`<div style="break-inside:avoid;margin-bottom:10px"><b>${esc(t)}</b>${xs.map(x=>`<div><button type="button" class="lnk0" data-ex="${esc(x)}">${esc(x)}</button></div>`).join('')}</div>`).join('')}</div>
  <p class="sm mut">Puoi mettere più richieste nella stessa frase, separate da virgola o «e».${IA_OK()?' Puoi anche scrivere con parole tue: se la frase non è tra queste, l\'IA di Apple prova a capirla e ti chiede conferma prima di cambiare il piano.':''}</p>`}
+/* «Dillo al calendario»: una riga sotto il mese; esempi, aiuto e risposte compaiono quando la si tocca (askOpen) */
+let askOpen=false;
 function askView(){
  const L=S.core.aiLast,R=S.core.rules||[],P=S.plan.plan;const e0=upcoming()[0];
  const dw=(P?.warns||[]).filter(w=>w.includes(' entro il '));
  const ex=[e0?`Voglio finire la prima lettura di ${e0.name} entro ${(x=>/^(8|11) /.test(x)?"l'"+x:'il '+x)(fmtD(addD(e0.date,-21),{day:'numeric',month:'long'}))}`:'Voglio finire la prima lettura entro fine mese','Dal 23 al 26 dicembre sono via',e0&&upcoming()[1]?`Niente ${upcoming()[1].name} per una settimana`:'Il sabato posso fare al massimo 2 ore'];
- return `<section class="pan askai"><div class="row" style="gap:10px;align-items:baseline"><h3 style="margin:0">Dillo al calendario</h3><span class="sm mut">scadenze, pause, ore: il piano si ricalcola da solo</span></div>
- <form id="askf" class="askrow"><textarea id="askq" rows="1" maxlength="500" placeholder="es. voglio finire Genetica entro il 20 dicembre e il 31 non studio"></textarea><button class="pri" id="askb">Invia</button></form>
+ return `<section class="pan askai ${askOpen||iaBusy||iaProp?'open':''}">
+ <form id="askf" class="askrow"><textarea id="askq" rows="1" maxlength="500" aria-label="Dillo al calendario" placeholder="Dillo al calendario…"></textarea><button class="pri" id="askb">Invia</button></form>
+ <div class="askx"><p class="sm mut">Scadenze, pause, ore: il piano si ricalcola da solo. Per esempio:</p>
  <div class="chips exs">${ex.map(x=>`<button type="button" class="ghost sm" data-ex="${esc(x)}">${esc(x)}</button>`).join('')}</div>
  <details class="askhelp"><summary class="sm">Cosa posso scrivere?</summary>${askHelp()}</details>
  <div id="askst"></div>
  ${iaBox()}
  ${L&&!((iaBusy||iaProp)&&!L.changes?.length)?`<div class="aireply"><p class="${L.ok===false?'dn':''}"><b>Assistente:</b> ${esc(L.reply||'Fatto.')}</p>${L.changes?.length?`<div class="chips">${L.changes.map(c=>`<span class="tag2 hi">✓ ${esc(c)}</span>`).join('')}${aiUndo?'<button class="ghost sm" id="undob">Annulla</button>':''}</div>`:''}</div>`:''}
+ <button type="button" class="ghost sm" id="askc">Chiudi</button></div>
  ${R.length?`<div class="rules"><span class="sm mut">Obiettivi attivi</span>${R.map(r=>{const e=examById(r.examId);return `<span class="rule" style="--c:${esc(e?.color||'#888')}">${r.kind==='deadline'?'⚑':r.kind==='hold'?'⏸':'↑'} ${esc(ruleText(r))}<button data-delrule="${esc(r.id)}" aria-label="Togli obiettivo">×</button></span>`}).join('')}</div>`:''}
  ${dw.map(w=>`<p class="warn">${esc(w)}</p>`).join('')}
  </section>`}
@@ -2717,13 +2725,14 @@ function vCal(){
  ${ls.length?`<details class="logs"><summary class="sm">Studiato: ${ls.length} ${ls.length>1?'sessioni':'sessione'} · ${fmtMin(ls.reduce((a,l)=>a+l.min,0))}</summary>${ls.map(l=>`<p class="sm" style="margin:6px 0"><span class="tag t-${esc(l.type)}">${esc(LBL[l.type]||l.type)}</span>${esc(fileById(l.fileId)?.name||'?')} · ${l.type==='richiamo'?`ricordavi: ${['poco','abbastanza','bene'][l.q]??'–'}`:l.es?esq(Object.keys(l.es).length):l.from?`pagine ${l.from}–${l.to} (${l.pages})`:l.pages+' pag.'} · ${fmtMin(l.min)}${l.type==='richiamo'||l.es?'':` · concentrazione ${l.focus}/5 · comprensione ${l.comp}/5`}${l.note?' · '+esc(l.note):''} <button class="ghost sm" data-dellog="${esc(l.id)}">Elimina</button></p>`).join('')}</details>`:''}
  <div class="row" style="margin-top:12px;gap:8px">${d<=t?`<button data-logday="${d}">+ Registra sessione</button>`:''}${canPause?`<button data-pause="${d}">${pz.has(d)?'Togli la pausa':'Segna come pausa'}</button>`:''}</div>
  </section>`;
- return `${askView()}<section class="pan">
+ return `<section class="pan calm">
  <div class="row" style="margin-bottom:12px"><h1 style="text-transform:capitalize;font-size:clamp(26px,3.6vw,36px)">${MESI[m]} ${y}</h1><span class="sp"></span>
- <button data-cm="-1" aria-label="Mese precedente">←</button><button data-cm="0">Oggi</button><button data-cm="1" aria-label="Mese successivo">→</button>
+ <span class="calnv"><button data-cm="-1" aria-label="Mese precedente">←</button><button data-cm="1" aria-label="Mese successivo">→</button></span><button data-cm="0">Oggi</button>
  <button class="${pauseMode?'hl':''}" id="pmb">${pauseMode?'Fatto':'Segna giorni di pausa'}</button></div>
  ${pauseMode?`<div class="pmbar">Tocca i giorni in cui non puoi studiare (tocca di nuovo per togliere la pausa). Le pagine si spostano sugli altri giorni.<span class="sp"></span><button class="pri sm" id="pmb2">Fatto</button></div>`:''}
  <div class="cal2">${WD.map(w=>`<div class="wd">${w}</div>`).join('')}${cells.map(cell).join('')}</div>
- <div class="leg2">
+ <div class="leg">${S.core.exams.filter(e=>e.date>=t).map(e=>`<span><i style="background:${esc(e.color)};border-color:${esc(e.color)};border-radius:50%"></i>${esc(e.name)}</span>`).join('')}</div>
+ <details class="calg" data-keep="cal-leg" ${KEEP.has('cal-leg')?'open':''}><summary class="sm">Cosa vogliono dire i segni</summary><div class="leg2">
  <span><i class="ch ch-studio" style="--c:var(--brand)"></i>Prima lettura (studio da zero)</span>
  <span><i class="ch ch-ripasso" style="--c:var(--brand)"></i>Ripasso</span>
  <span><i class="ch ch-rapido" style="--c:var(--brand)"></i>ripasso veloce</span>
@@ -2733,9 +2742,8 @@ function vCal(){
  <span><span class="dlb" style="--c:var(--brand)">⚑</span>Tuo obiettivo</span>
  <span><i class="lgp"></i>Pausa</span>
  <span><b class="mk full">✓</b>Fatto</span><span><b class="mk part">½</b>In parte</span><span><b class="mk miss">!</b>Saltato</span>
- </div>
- <div class="leg">${S.core.exams.filter(e=>e.date>=t).map(e=>`<span><i style="background:${esc(e.color)};border-color:${esc(e.color)};border-radius:50%"></i>${esc(e.name)}</span>`).join('')}</div>
- </section>${detail}`;
+ </div></details>
+ </section>${askView()}${detail}`;
 }
 
 /* chi vince tra mattina, pomeriggio e sera: contano solo i momenti con almeno 3 sessioni, e un pareggio non ha vincitore */
@@ -3085,7 +3093,7 @@ function render(){
  if(LOCKED){lockView();return}
  badgeUpd();
  let h=location.hash.slice(1);if(h==='materiali')h='piano';const hs=h.split('/');h=hs[0];const k=V[h]?h:'oggi';if(k==='impostazioni')impSub=hs[1]||'';
- document.querySelectorAll('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+grpOf(k);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});curPg=k;$('#st').classList.toggle('on',k==='impostazioni');if(k!=='impostazioni')impBack=k;navShow();
+ document.querySelectorAll('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+grpOf(k);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});curPg=k;if(k!=='calendario')askOpen=false;$('#st').classList.toggle('on',k==='impostazioni');if(k!=='impostazioni')impBack=k;navShow();
  applyTheme();
  if(S.core.city&&cityLoad(S.core.city.id))try{cityCheck()}catch(e){showErr(e?.message||e,e?.stack)}
  try{$('#view').innerHTML=tlBar()+safWarn()+abbBar()+(k!=='citta'?cityDoneBar():'')+(isDemo()?`<div class="demob"><span><b>Stai guardando un esempio</b>: esami e pagine sono finti. Esplora pure, spunta, scrivi al calendario.</span><span class="sp"></span><button type="button" class="hl" data-cleardemo>Cancella l'esempio e inizia</button></div>`:'')+subTabs(k)+V[k]();
@@ -3178,7 +3186,8 @@ function bind(k){
   v.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{const n=+b.dataset.cm;if(!n){calSel=today();calM=calSel.slice(0,8)+'01'}else{const d=pd(calM);d.setMonth(d.getMonth()+n);calM=dk(d)}render()});
   const af=$('#askf');if(af){af.onsubmit=e=>{e.preventDefault();askAI($('#askq').value)};
    const aq=$('#askq'),grow=()=>{aq.style.height='auto';aq.style.height=(aq.scrollHeight+2)+'px';aq.style.overflowY=aq.scrollHeight>220?'auto':'hidden'};
-   aq.oninput=grow;grow();aq.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();af.requestSubmit()}};
+   aq.oninput=grow;grow();aq.onfocus=()=>{if(!askOpen){askOpen=true;af.closest('.askai').classList.add('open')}};$('#askc').onclick=()=>{askOpen=false;render()};
+   aq.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();af.requestSubmit()}};
    v.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{aq.value=b.dataset.ex;grow();aq.focus()});
    v.querySelectorAll('[data-delrule]').forEach(b=>b.onclick=()=>{S.core.rules=S.core.rules.filter(r=>r.id!==b.dataset.delrule);changed();toast('Obiettivo tolto: calendario ricalcolato')});
    const ub=$('#undob');if(ub)ub.onclick=undoAI;
@@ -3316,7 +3325,7 @@ const GUIDE=[
   m:`<div class="row"><span class="tk ok">✓</span><span><span class="tag t-studio">prima lettura</span>pagine 281–290</span></div><div class="row"><span class="tk pc">60%</span><span><span class="tag t-studio">prima lettura</span>pagine 194–204</span></div><div class="row"><span class="tk no"></span><span><span class="tag t-studio">prima lettura</span>pagine 1–15</span></div>`},
  {t:'Ripassi brevi e domande',b:`<p>Ogni capitolo che finisci torna come <b>ripasso breve</b> facoltativo (10–15 minuti) dopo 1, 3, 7, 14 e 30 giorni. Li trovi in una colonna a parte: non tolgono tempo allo studio.</p><ul><li>Alla fine ti chiede <b>quanto ricordavi</b>: «poco» lo fa tornare domani, «bene» lo allontana.</li><li>In <b>Piano › Flashcard</b> crei le carte di ogni capitolo, a mano o con il tuo assistente (ChatGPT, Claude, Gemini…): te le ripropone nei ripassi e nei giorni di domande d'esame.</li></ul><p class="sm mut">In Piano, sotto ogni materiale, vedi quali capitoli sono deboli, medi o solidi.</p>`,
   m:`<div class="row"><span class="tk no"></span><span><span class="tag t-richiamo">ripasso breve</span>Cuore · 12 min</span></div><div class="row" style="gap:6px;flex-wrap:wrap"><span class="chipx">Poco · domani</span><span class="chipx">Abbastanza · tra 3 giorni</span><span class="chipx">Bene · tra 7 giorni</span></div>`},
- {t:'Dillo al calendario',b:`<p>In <b>Calendario</b> scrivi come parleresti: scadenze, giorni liberi, materie da mettere in pausa, ore massime. Funziona tutto sul dispositivo.</p><p class="sm mut">Sotto il riquadro trovi «Cosa posso scrivere?» con tutti gli esempi.</p>`,
+ {t:'Dillo al calendario',b:`<p>In <b>Calendario</b>, sotto il mese, scrivi come parleresti: scadenze, giorni liberi, materie da mettere in pausa, ore massime. Funziona tutto sul dispositivo.</p><p class="sm mut">Toccando la riga trovi «Cosa posso scrivere?» con tutti gli esempi.</p>`,
   m:`<div><span class="chipx">Voglio finire Fisiologia entro il 23 dicembre</span></div><div><span class="chipx">Dal 24 al 26 non studio</span></div><div><span class="chipx">Niente Genetica per una settimana</span></div>`},
  {t:'Sblocca una città',b:`<p>In <b>Città</b> scegli una città vera (Torino, Roma, Firenze, Milano, Venezia): all'inizio è tutta grigia. Ogni ${CPP} pagine dei compiti di ogni giorno si accende un isolato, e ogni materia diventa un quartiere.</p><p class="sm mut">Accendendo gli isolati sblocchi i monumenti più importanti. Quando la finisci, o cambi città, resta nella tua collezione.</p>`,
   m:`<div class="row"><span class="dot" style="background:#ff2d44"></span><b>Roma</b><span class="sp"></span><span class="chipx">51% sbloccata</span><span class="chipx">Pantheon · Fontana di Trevi</span></div>`},
