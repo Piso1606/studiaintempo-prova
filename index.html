@@ -662,7 +662,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-26.7-prova';
+const APPV='2026-12-27.1-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -1457,7 +1457,7 @@ async function askIA(q,first){const my=++iaN;iaProp=null;iaBusy=true;iaShow();
  save('core');iaShow()}
 /* ridisegna solo se si è nel Calendario, senza perdere quello che si sta scrivendo */
 function iaShow(){if(!$('#askf'))return;const q=$('#askq'),v=q.value,foc=document.activeElement===q;render();const n=$('#askq');if(n&&(v||foc)){n.value=v;if(foc)n.focus()}}
-function iaApply(){const p=iaProp;if(!p)return;iaProp=null;
+function iaApply(){const p=iaProp;if(!p)return;iaProp=null;{const m=askMem&&/^(?:e |ma )?se (.+)$/.exec(askMem.s);if(p.sim&&m)askKeep(m[1],'ord');else askMem=null}
  const now=coreSnap(),b0=dry([]),ch=applyActions(p.acts);
  if(!ch.length){render();toast('Non c\'è più niente da cambiare');return}
  /* se la frase era stata capita in parte e da allora non è cambiato altro, «Annulla» toglie tutto insieme */
@@ -1467,14 +1467,74 @@ function iaApply(){const p=iaProp;if(!p)return;iaProp=null;
 function iaNo(){if(iaProp?.sim){iaProp=null;render();return}iaProp=null;if(!S.core.aiLast?.changes?.length)S.core.aiLast={q:'',reply:'Va bene, non ho cambiato niente. Prova a scriverlo in un altro modo, per esempio con materia e data.',changes:[],at:today(),ok:true};save('core');render()}
 const iaBox=()=>iaBusy?`<div class="aireply" role="status"><p class="mut">Chiedo all'IA di Apple cosa intendi: ci vuole qualche secondo…</p></div>`:
  iaProp?.sim?simBox(iaProp):iaProp?`<div class="aireply" role="status"><p><b>Ho capito così:</b> <span class="aitag">IA</span></p><div class="chips">${iaProp.ch.map(c=>`<span class="tag2">${esc(c)}</span>`).join('')}</div><p class="sm mut" style="margin:8px 0">L'IA può sbagliare: controlla soprattutto le date. Il piano cambia solo se premi «Applica».</p><div class="row" style="gap:8px"><button type="button" class="pri" id="iaok">Applica</button><button type="button" class="ghost" id="iano">No, lascia com'è</button></div></div>`:'';
+/* memoria breve: l'ultima frase capita (askMem), finché la riga resta aperta. Serve solo a completare le frasi a metà:
+   «e Fisiologia?», «e dopodomani?», «per una settimana», «spostala di 3 giorni», «no, dopodomani», «ok, fallo». Non si salva. */
+let askMem=null;
+const FU=(()=>{const N='(?:\\d+|un|una|uno|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|qualche|un paio di)',W='(?:lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)',M='(?:gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic)[a-z]*',
+ C="(?:(?:dal|da|fino|entro|per|il|la|lo|al|a|tra|fra|nel|questo|questa|ogni|tutti i|e)\\s+|(?:dall|all|l)'\\s*)",
+ U='(?:giorn[oi]|settiman[ae]|mes[ei])',
+ A=`(?:\\d{4}-\\d\\d-\\d\\d|\\d{1,2}/\\d{1,2}(?:/\\d{2,4})?|(?:${W} )?\\d{1,2}(?: di)? ${M}\\b|${W} \\d{1,2}\\b|${W}\\b|dopodomani|domani|oggi|ieri|(?:prossima|questa|sta|scorsa) settimana|settimana (?:prossima|scorsa)|weekend|fine settimana|(?:questo|sto) mese)`,
+ B="(?:(?:il|al|dal)\\s+|(?:l|all|dall)')\\d{1,2}\\b(?!\\s*(?:or[ae]|h|pagin|min))",D=`(?:per|di|tra|fra) ${N} ${U}\\b`,X=`(?:${C}*(?:${A}|${B}|${D}))`;
+ return{date:new RegExp(`(?<![a-z0-9'])${X}(?:\\s+${X})*`),dur:new RegExp(`(?<![a-z0-9'])(?:(?:per|di|tra|fra) )?${N} ${U}\\b`),durP:new RegExp(`(?<![a-z0-9'])${D}`),wd:new RegExp(`^${W}$`),wdA:new RegExp(`^(?:il|la|ogni) ${W}$`),
+  hrs:/\b(?:\d+(?:[.,]\d+)?|un|una|due|tre|quattro|cinque|sei|sette|otto|nove|dieci)\s*(?:'\s*)?(?:or[ae]|h)\b(?:\s+e\s+mezz[oa])?|\bmezz'?ora\b/,
+  yes:/^(?:(?:si|ok|okay|va bene|certo|perfetto|d'accordo|applica|applicalo|applicala|fallo|fai|procedi|fai pure|fai cosi|confermo|conferma|pure|grazie|allora|dai)[\s,.!]*)+$/,
+  no:/^(?:no|no grazie|lascia (?:stare|perdere|cosi|com'e)|non farlo|meglio di no|niente)$/,undo:/^(?:no,? )?(?:annulla|annullalo|annullala|torna indietro|rimetti com'era|come non detto)$/}})();
+/* toglie da s il nome della materia (intero o abbreviato) e mette r */
+function fuEx(s,e,r){const n=norm(e.name);if(s.includes(n))return s.replace(n,()=>r);const f=n.replace(/[^a-z0-9 ]/g,'').split(' ')[0];
+ const w=s.split(/[^a-z0-9]+/).find(w=>w.length>=4&&(f.startsWith(w)||(w.startsWith(f.slice(0,5))&&f.length>=5)));return w?s.replace(new RegExp('\\b'+w+'\\b'),()=>r):s}
+/* la frase completa, oppure null se si capisce da sola (o se non c'è niente a cui collegarla); redo = correzione dell'ordine appena dato */
+function askFull(q){if(!askMem)return null;const raw=norm(q),qm=/\?\s*$/.test(raw);let s=raw.replace(/[?!.\s]+$/,''),T=askMem.s;
+ const redo=/^(no|anzi)\b/.test(s)||/\binvece\b/.test(s),mE=findExams(T);
+ const out=t=>{t=t.replace(/\s+/g,' ').trim();return{q:askMem.k==='when'?t:askMem.k==='ord'?(qm?'e se '+t.replace(/^(e |ma )?(se )?/,'')+'?':t):t+'?',redo:redo&&askMem.k==='ord'&&!qm}};
+ /* «la», «quella materia»: la materia di cui si parlava */
+ if(mE.length===1&&!findExams(s).length){const n=norm(mE[0].name),v='(mett|spost|rinvi|rimand|posticip|anticip|sospend|ferm|riprend|fin|inizi|cominci|lasci|salt|complet|termin)',mv=/^(spost|rinvi|rimand|posticip|anticip)/;
+  let p=s.replace(new RegExp(`\\b${v}([a-z]*?)(?:la|lo)\\b`),(_,a,b)=>`${a}${/[aeiou]$/.test(b)?b:b+'e'} ${mv.test(a)?"l'esame di ":''}${n}`);
+  if(p===s)p=s.replace(new RegExp(`\\b(?:la|lo) ${v}([a-z]+)\\b`),(_,a,b)=>`${a}${b} ${mv.test(a)?"l'esame di ":''}${n}`);
+  if(p===s)p=s.replace(/\b(quella|questa) materia\b/,n).replace(/\bquell'esame\b/,"l'esame di "+n);
+  if(p!==s)return{q:p.replace(/^(no|anzi)[\s,]+/,'')+(qm?'?':''),redo:redo&&askMem.k==='ord'&&!qm}}
+ /* solo materia, giorni o ore: nient'altro nella frase */
+ s=s.replace(/^(?:no|anzi|ok|e|ma|allora)\b[\s,]*/,'').replace(/^(?:e|ma)\b\s*/,'').replace(/^se\b\s*/,'').replace(/\b(?:invece|anche|pero|allora)\b/g,' ').replace(/\s+/g,' ').trim();
+ if(/settimana/.test(T))s=s.replace(/^(?:la |quella )?(prossima|scorsa)$/,'$1 settimana');
+ const ex=findExams(s);let r=s;for(const e of ex)r=fuEx(r,e,' ');
+ const h=FU.hrs.exec(r)?.[0]||'';if(h)r=r.replace(h,' ');
+ r=r.replace(/\s+/g,' ').trim();let d=FU.date.exec(r)?.[0]||'',dur=false;if(!d){d=FU.dur.exec(r)?.[0]||'';dur=!!d}else dur=!d.replace(new RegExp(FU.durP,'g'),'').trim();
+ if(d)r=r.replace(d,' ');
+ /* «e se studio solo 2 ore?»: stesso giorno di prima */
+ if(h&&!d&&!ex.length&&/\bstudi\w*\b/.test(r)&&FU.date.test(T))return{q:raw.replace(/[?!.\s]+$/,'')+' '+FU.date.exec(T)[0]+(qm?'?':''),redo:redo&&askMem.k==='ord'&&!qm};
+ const own=new Set(ex.flatMap(e=>norm(e.name).split(/[^a-z0-9]+/)));
+ if(!(ex.length||h||d)||r.split(/[^a-z0-9]+/).some(w=>w&&!own.has(w)&&!/^(e|per|di|il|la|l|lo|le|i|a|al|con|in|solo|max|massimo|d|del|della|fino|entro)$/.test(w)))return null;
+ if(ex.length){if(mE.length>1)return null;const nn=ex.map(e=>norm(e.name)).join(' e ');T=mE.length?fuEx(T,mE[0],nn):T+' '+nn}
+ if(h){if(!FU.hrs.test(T))return null;T=T.replace(FU.hrs,()=>h)}
+ if(d){d=d.trim();const o=FU.date.exec(T)?.[0],mo=/\b\d{1,2} ((?:gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic)[a-z]*)(?!.*\b\d{1,2} (?:gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic))/.exec(o||'')?.[1];if(mo&&!dur&&/(^|[ '])\d{1,2}$/.test(d))d+=' '+mo;const prep=dur&&!/^(per|di|tra|fra) /.test(d);
+  if(askMem.rest&&!/settimana|weekend/.test(d))return dur?null:out(`e se ${d} non studio`);
+  if(o){const od=FU.durP.exec(o)?.[0],b=o.replace(FU.durP,'').trim();let n=d;
+   if(dur){if(prep)n=(od?od.split(' ')[0]:'per')+' '+d;n=/^(entro|fino)\b/.test(b)?n.replace(/^per/,'tra'):(b?b+' ':'')+n}
+   else{const st=/^(?:dal|da|dall')\s*(?:\S+ )*?(?=(?:al|all'|fino)\b)/.exec(o);
+    if(/^(?:fino|al |all')/.test(d)&&st)n=st[0].trim()+' '+d;
+    else if(/^(entro|fino)\b/.test(o)&&!/^(entro|fino|dal|da)\b/.test(d))n=/^entro/.test(o)?'entro '+d.replace(/^(?:per|al) (?:il )?/,'il '):'fino '+(/^(al|all'|a) ?/.test(d)?d:'a '+d);
+    else if(FU.wdA.test(o)&&FU.wd.test(d))n='ogni '+d}
+   T=T.replace(o,()=>n)}
+  else if(askMem.k==='when')T+=' '+(prep?'per '+d:FU.date.test(d)&&/^(al|all')/.test(d)?'fino '+d:d);
+  else if(askMem.rest||/\b(devo|or[ae]|programma|tocca|studiato|pesant\w*|legger\w*)\b/.test(T))T+=' '+d;
+  else return ex.length||h?out(T):null}
+ return out(T)}
+/* cosa ricordare dopo una frase capita */
+const askKeep=(q,k)=>{const s=norm(q).replace(/[?!.\s]+$/,'');askMem=RX.exAdd.test(s)||RX.mem.test(s)&&k==='ord'?null:{s,k,rest:k!=='ord'&&/\b(quando|che giorno|quale giorno)\b.*\bripos|\bun giorno (libero|di)/.test(s)}};
 function askAI(q){if(abbAsk())return;
- q=String(q||'').trim().slice(0,500);if(!q)return;askOpen=askAns=true;askDraft='';iaProp=null;iaBusy=false;iaN++;
- const A=calAsk(q);if(A){aiUndo=null;S.core.aiLast=A.acts?null:{q,reply:A.reply,sub:A.sub||'',rows:A.rows||null,changes:[],at:today(),ok:true};if(A.acts)iaProp={...A,q,sim:true};save('core');render();return}
+ q=String(q||'').trim().slice(0,500);if(!q)return;
+ {const s=norm(q).replace(/[?!.\s]+$/,'');
+  if(iaProp&&FU.yes.test(s)){askDraft='';iaApply();return}
+  if(iaProp&&(FU.no.test(s)||FU.undo.test(s))){askDraft='';iaNo();return}
+  if(FU.undo.test(s)&&aiUndo&&coreSnap()===aiAfter){askDraft='';askMem=null;undoAI();return}
+  if(/^(annull\w*|torna indietro|come non detto)$/.test(s)||FU.yes.test(s)&&!/^grazie/.test(s)){askDraft='';S.core.aiLast={q,reply:FU.yes.test(s)?'Non c\'è niente da applicare':'Non c\'è niente da annullare',changes:[],at:today(),ok:true};save('core');render();return}
+  const f=askFull(q);if(f){if(f.redo&&aiUndo&&coreSnap()===aiAfter){coreBack(aiUndo);regen()}q=f.q}}askOpen=askAns=true;askDraft='';iaProp=null;iaBusy=false;iaN++;
+ const A=calAsk(q);if(A){if(/non so rispondere/.test(A.reply))askMem=null;else askKeep(q,A.acts?'sim':'q');aiUndo=null;S.core.aiLast=A.acts?null:{q,reply:A.reply,sub:A.sub||'',rows:A.rows||null,changes:[],at:today(),ok:true};if(A.acts)iaProp={...A,q,sim:true};save('core');render();return}
  const before=coreSnap(),b0=dry([]);
  const{actions,miss}=parseLocal(q);const ch=applyActions(actions);
  const when=miss.find(x=>x.endsWith('(fino a quando?)'));
  const reply=when&&!ch.length?`Per quanto tempo? Aggiungi una data o una durata, per esempio «${when.replace(' (fino a quando?)','')} fino al 20 dicembre» o «… per una settimana».`:!ch.length&&!miss.length?'Non c\'era niente da cambiare.':ch.length?(miss.length?`Fatto. Non ho capito questa parte: «${miss[0]}».`:'Fatto, calendario ricalcolato.'):
   `Non ho capito${miss.length?' «'+miss[0]+'»':''}. Scrivi materia + data, per esempio «finire Fisiologia entro il 23 dicembre», «dal 24 al 26 non studio», «niente Genetica fino al 20», «il sabato massimo 2 ore». Trovi tutte le frasi in «Cosa posso scrivere?».`;
+ if(when&&!ch.length)askKeep(when.replace(' (fino a quando?)',''),'when');else if(ch.length&&!miss.length)askKeep(q,'ord');else askMem=null;
  aiUndo=ch.length?before:null;
  aiAfter=coreSnap();S.core.aiLast={q,reply,changes:ch,eff:ch.length?calEff(b0,actions):null,at:today(),ok:!!ch.length};
  if(ch.length){save('core');regen();render();toast('Calendario aggiornato');if(!miss.length)askLater()}else{save('core');render()}
@@ -2818,6 +2878,7 @@ function askHelp(){const a=upcoming(),n1=a[0]?.name||'Fisiologia',n2=a[1]?.name|
  const G=[
   ['Domande',[`Quando finisco ${n1}?`,'Ce la faccio a finire tutto?','Cosa devo fare domani?','Quante ore questa settimana?',`Quante pagine mi mancano di ${n1}?`,`Come recupero con ${n1}?`,'Quando mi conviene riposare?','Qual è il giorno più pesante?']],
   ['Provare senza cambiare niente',['E se domani non studio?','Posso andare via dal 10 al 13 gennaio?',`Riesco a finire ${n1} entro il 20 gennaio?`,`E se do priorità a ${n1}?`]],
+  ['Continuare il discorso',[`e ${n2}?`,'e dopodomani?','ok, fallo','no, sabato','annulla']],
   ['Mettere in pausa una materia',[`Non voglio studiare ${n2} fino al 20 dicembre`,`Niente ${n2} per una settimana`,`${n2} in pausa dal 10 al 15 gennaio`,`Questa settimana lascio stare ${n2}`,`Non ripassare ${n1} fino a Natale`,`Domani niente ${n2}`,`Il sabato niente ${n2}`]],
   ['Riprendere una materia',[`Riprendo ${n2}`,`Riprendo ${n2} dal 20`,`Togli la pausa di ${n2}`]],
   ['Scadenze (data esatta di fine)',[`Voglio finire ${n1} entro il 23 dicembre`,`Ripasso di ${n1} entro il 10 gennaio`,`Ripasso veloce di ${n1} entro il 15 gennaio`,`Togli gli obiettivi di ${n1}`]],
@@ -2834,7 +2895,7 @@ function askHelp(){const a=upcoming(),n1=a[0]?.name||'Fisiologia',n2=a[1]?.name|
 let askAns=false,askOpen=false,askT=0,askPt=false,askIn=false,askAt=0,askDraft='';
 /* si chiude da sola: toccando fuori, chiudendo la tastiera o uscendo dal campo, e 8 secondi dopo una modifica riuscita (come gli altri «Annulla»).
    Mai mentre l'IA aspetta una risposta. Quello che si stava scrivendo resta nella riga. */
-function askShut(){clearTimeout(askT);if(iaProp?.sim){iaProp=null;$('.askai .simb')?.remove()}if(!askOpen||iaBusy||iaProp)return;askOpen=askAns=false;$('.askai')?.classList.remove('open','ans');if(!$('#undob'))$('.askai .aireply')?.remove()}
+function askShut(){clearTimeout(askT);if(iaProp?.sim){iaProp=null;$('.askai .simb')?.remove()}if(!askOpen||iaBusy||iaProp)return;askOpen=askAns=false;askMem=null;$('.askai')?.classList.remove('open','ans');if(!$('#undob'))$('.askai .aireply')?.remove()}
 function askLater(){clearTimeout(askT);askT=setTimeout(()=>{if(!(document.activeElement?.id==='askq'&&$('#askq').value))askShut()},8000)}
 /* si chiude al rilascio e non alla pressione: altrimenti la pagina si sposta sotto il dito e il tocco va perso */
 addEventListener('pointerdown',e=>{askPt=true;askIn=!!e.target.closest?.('.askai');if(askIn)askAt=Date.now()},true);
@@ -3264,7 +3325,7 @@ function render(){
  if(LOCKED){lockView();return}
  badgeUpd();
  let h=location.hash.slice(1);if(h==='materiali')h='piano';const hs=h.split('/');h=hs[0];const k=V[h]?h:'oggi';if(k==='impostazioni')impSub=hs[1]||'';
- document.querySelectorAll('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+grpOf(k);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});curPg=k;if(k!=='calendario')askOpen=false;$('#st').classList.toggle('on',k==='impostazioni');if(k!=='impostazioni')impBack=k;navShow();
+ document.querySelectorAll('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+grpOf(k);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});curPg=k;if(k!=='calendario'){askOpen=askAns=false;askMem=null;if(iaProp?.sim)iaProp=null}$('#st').classList.toggle('on',k==='impostazioni');if(k!=='impostazioni')impBack=k;navShow();
  applyTheme();
  if(S.core.city&&cityLoad(S.core.city.id))try{cityCheck()}catch(e){showErr(e?.message||e,e?.stack)}
  try{$('#view').innerHTML=tlBar()+safWarn()+abbBar()+(k!=='citta'?cityDoneBar():'')+(isDemo()?`<div class="demob"><span><b>Stai guardando un esempio</b>: esami e pagine sono finti. Esplora pure, spunta, scrivi al calendario.</span><span class="sp"></span><button type="button" class="hl" data-cleardemo>Cancella l'esempio e inizia</button></div>`:'')+subTabs(k)+V[k]();
