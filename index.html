@@ -55,9 +55,8 @@ nav a:hover{background:rgba(var(--rgb),.16)}nav a.on{background:var(--hl);color:
 #exm{position:fixed;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 18px 40px -12px rgba(0,0,0,.7);display:grid;min-width:170px}
 #inst{min-height:34px;padding:0 12px;font-size:13px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff}
 #sync{display:none}@media(max-width:900px){.hd{gap:8px}}
-/* iPad e finestre medie: il menu deve stare tutto su una riga */
+/* iPad e finestre medie: logo, menu e pulsanti stanno su una riga */
 @media(min-width:701px) and (max-width:1180px){.hd{gap:8px}.logo{font-size:21px}nav{gap:2px}nav a{padding:8px 8px;font-size:14px}}
-@media(min-width:701px) and (max-width:1180px){.hd{row-gap:8px}.logo{flex:1}nav{order:9;flex:1 0 100%;justify-content:space-between;overflow:visible}nav a{padding:8px 16px;font-size:15px}}
 main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) clamp(16px,4vw,50px) 80px}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
 .c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}
@@ -616,18 +615,24 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
 /* barra in basso del telefono (2026-12-20, scelta dell'utente): voci grandi, fino al bordo, scorrevole se non ci stanno.
    --sab = spazio sotto la barra (la mette l'app Apple; altrimenti quello del sistema) */
 @media(max-width:700px){
- nav{display:flex;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;gap:4px;padding:8px 12px calc(8px + var(--sab,env(safe-area-inset-bottom)))}
+ nav{display:flex;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;gap:2px;padding:8px 8px calc(8px + var(--sab,env(safe-area-inset-bottom)))}
  nav::-webkit-scrollbar{display:none}
- nav a{flex:1 0 auto;min-width:auto;font-size:15px;padding:12px 16px;letter-spacing:0;white-space:nowrap}
+ nav a{flex:1 0 auto;min-width:auto;font-size:15px;padding:12px 6px;letter-spacing:0;white-space:nowrap}
  #toast{bottom:calc(84px + var(--sab,env(safe-area-inset-bottom)))}
 }
+/* schede dentro Piano e Andamento */
+.subt{display:flex;gap:4px;width:max-content;max-width:100%;margin-bottom:20px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.subt a{display:flex;align-items:center;justify-content:center;min-height:36px;padding:0 16px;border-radius:8px;color:var(--ink2);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.subt a:hover{color:var(--ink)}.subt a.on{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+@media(max-width:350px){nav a{font-size:13.5px;padding:12px 4px}}
+@media(max-width:700px){.subt{width:auto}.subt a{flex:1 1 0;min-height:44px;padding:0 8px}}
 </style>
 </head>
 <body><div aria-hidden="true" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2147483647;background:#f0a04b;color:#111;font:700 11px/1 sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:0 0 6px 6px;pointer-events:none">VERSIONE DI PROVA</div>
 <header><div class="hd">
 <div class="logo">In <b>Tempo</b></div>
 <nav id="nav">
-<a href="#oggi">Oggi</a><a href="#piano">Piano</a><a href="#flashcard">Flashcard</a><a href="#calendario">Calendario</a><a href="#andamento">Andamento</a><a href="#libretto">Libretto</a><a href="#metodo">Metodo</a><a href="#citta">Città</a>
+<a href="#oggi">Oggi</a><a href="#piano">Piano</a><a href="#flashcard">Flashcard</a><a href="#andamento">Andamento</a><a href="#citta">Città</a>
 </nav>
 <button id="inst" hidden>Aggiungi al Dock</button>
 <a id="st" href="#impostazioni" title="Impostazioni" aria-label="Impostazioni"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.2 19.7l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.2 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.3 7.2l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.2V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.8 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></a>
@@ -645,7 +650,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-25.5-prova';
+const APPV='2026-12-26.1-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -2556,7 +2561,7 @@ function impPage(k){const st=S.core.settings,cur=st.theme||'rosso',b=bkInfo();
  if(k==='tema')return `<p class="lead">Il colore di pulsanti, grafici e riquadri. I colori degli esami non cambiano.</p><div class="thms" role="radiogroup" aria-label="Colore dell'app">${THEMES.map(([k,n,c])=>`<button type="button" role="radio" aria-checked="${k===cur}" class="${k===cur?'on':''}" data-th="${k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
  <div class="hero thp" aria-hidden="true"><b>24</b><div><p>pagine ancora da fare oggi</p><div class="bar"><i style="width:60%"></i></div></div><span>Inizia</span></div>`;
  if(k==='icona')return badgeBox();
- if(k==='ritmo')return `<p class="lead">Il piano si aggiorna appena cambi un valore.</p>${setForm().ritmo}<p class="sm mut" style="margin:14px 0 0">Per i giorni in cui non puoi studiare: <a href="#calendario">Calendario › Segna giorni di pausa</a>.</p>`;
+ if(k==='ritmo')return `<p class="lead">Il piano si aggiorna appena cambi un valore.</p>${setForm().ritmo}<p class="sm mut" style="margin:14px 0 0">Per i giorni in cui non puoi studiare: <a href="#calendario">Piano › Calendario › Segna giorni di pausa</a>.</p>`;
  if(k==='ripassi')return `<p class="lead">Il piano si aggiorna appena cambi un valore.</p>${setForm().ripassi}`;
  if(k==='piano')return planBox();
  if(k==='pdf')return pvBox();
@@ -2566,7 +2571,7 @@ function impPage(k){const st=S.core.settings,cur=st.theme||'rosso',b=bkInfo();
  <a class="setl" href="mailto:${ACC_MAIL}?subject=${encodeURIComponent('In Tempo, versione '+APPV)}"><span>Scrivi all'assistenza<small>${ACC_MAIL}</small></span>${CHEV}</a>
  <a class="setl" href="privacy.html"><span>Privacy e termini</span>${CHEV}</a>
  <p class="sm mut" style="margin:12px 0 0">In Tempo, versione ${APPV}</p>`}
-function vImp(){const g=impVoci(),all=g.flat().filter(v=>!v[3]),has=all.find(v=>v[0]===impSub),v=has||all[0],back=document.querySelector(`#nav a[href="#${impBack}"]`)?.textContent||'Oggi',c=CHEV.replace('<svg','<svg class="chev"');
+function vImp(){const g=impVoci(),all=g.flat().filter(v=>!v[3]),has=all.find(v=>v[0]===impSub),v=has||all[0],back=PGN[impBack]||'Oggi',c=CHEV.replace('<svg','<svg class="chev"');
  return `<div class="imph${has?' sub':''}"><h1>Impostazioni</h1><span class="sp"></span><a class="btn ghost sm impa" href="#${impBack}">Torna a ${esc(back)}</a><a class="btn ghost sm impb" href="#impostazioni">Tutte le voci</a></div>
  <div class="imp${has?' sub':''}"><div class="impm" role="navigation" aria-label="Voci delle impostazioni">${g.map(x=>`<div class="impg">${x.map(([k,n,val,act])=>{const i=`${impIc(k)}<span>${n}</span>${val?`<em>${val}</em>`:''}${c}`;
   return act?`<button type="button" class="impv" ${act}>${i}</button>`:`<a class="impv${k===v[0]?' on':''}" href="#impostazioni/${k}"${k===v[0]?' aria-current="page"':''}>${i}</a>`}).join('')}</div>`).join('')}</div>
@@ -3059,7 +3064,12 @@ function bindCitta(){const s=$('#citys');if(s)s.onchange=()=>{if(s.value)citySta
  const show=ev=>{const i=ev.target.dataset?.ci;if(i==null){T.textContent='Tocca o passa sopra un isolato per vedere di chi è';return}
   const o=sim.own[+i],m=M.lm.filter(x=>x[3]===+i).map(x=>x[0]);T.textContent=(o?`Isolato di ${cityExInfo(o,cs).n}`:'Isolato ancora grigio')+(m.length?` · ${m.join(', ')}`:'')};svg.addEventListener('mousemove',show);svg.addEventListener('click',show)}
 const V={oggi:vOggi,piano:vPiano,flashcard:vFlash,calendario:vCal,andamento:vAnd,libretto:vLib,metodo:vMet,citta:vCitta,impostazioni:vImp};
-let tInt=null;
+/* menu di cinque voci: Piano e Andamento raccolgono più pagine, che si cambiano con le schede in alto. Gli indirizzi delle pagine non cambiano */
+const PGN={oggi:'Oggi',piano:'Piano',calendario:'Calendario',flashcard:'Flashcard',andamento:'Andamento',libretto:'Libretto',metodo:'Metodo',citta:'Città',impostazioni:'Impostazioni'};
+const GRP={piano:[['piano','Esami'],['calendario','Calendario']],andamento:[['andamento','Progressi'],['libretto','Libretto'],['metodo','Metodo']]};
+const grpOf=k=>Object.keys(GRP).find(g=>GRP[g].some(x=>x[0]===k))||k;
+const subTabs=k=>{const g=GRP[grpOf(k)];return g?`<div class="subt" role="navigation" aria-label="Pagine di ${PGN[grpOf(k)]}">${g.map(([h,n])=>`<a href="#${h}"${h===k?' class="on" aria-current="page"':''}>${n}</a>`).join('')}</div>`:''};
+let curPg='oggi',tInt=null;
 /* numero sull'icona (Dock, Home del telefono): pagine ancora da fare oggi. Solo nell'app installata; scelta del dispositivo, non va nel backup */
 const BADGE_OK=()=>STANDALONE&&'setAppBadge' in navigator,badgeOn=()=>{try{return localStorage.getItem('prova-quaderno-numero-icona')==='1'}catch(e){return false}};
 function badgeUpd(){if(!BADGE_OK())return;try{let n=0;if(badgeOn()&&!LOCKED&&!isDemo()&&!abbL()){const t=today(),day=S.plan?.plan?.days?.find(d=>d.date===t),tasks=mainT(day?.tasks||[]),dp=dayProg(tasks,t);n=dp.tot?dp.left:tasks.filter(k=>!k.done).length}
@@ -3075,10 +3085,10 @@ function render(){
  if(LOCKED){lockView();return}
  badgeUpd();
  let h=location.hash.slice(1);if(h==='materiali')h='piano';const hs=h.split('/');h=hs[0];const k=V[h]?h:'oggi';if(k==='impostazioni')impSub=hs[1]||'';
- document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+k));$('#st').classList.toggle('on',k==='impostazioni');if(k!=='impostazioni')impBack=k;navShow();
+ document.querySelectorAll('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+grpOf(k);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});curPg=k;$('#st').classList.toggle('on',k==='impostazioni');if(k!=='impostazioni')impBack=k;navShow();
  applyTheme();
  if(S.core.city&&cityLoad(S.core.city.id))try{cityCheck()}catch(e){showErr(e?.message||e,e?.stack)}
- try{$('#view').innerHTML=tlBar()+safWarn()+abbBar()+(k!=='citta'?cityDoneBar():'')+(isDemo()?`<div class="demob"><span><b>Stai guardando un esempio</b>: esami e pagine sono finti. Esplora pure, spunta, scrivi al calendario.</span><span class="sp"></span><button type="button" class="hl" data-cleardemo>Cancella l'esempio e inizia</button></div>`:'')+V[k]();
+ try{$('#view').innerHTML=tlBar()+safWarn()+abbBar()+(k!=='citta'?cityDoneBar():'')+(isDemo()?`<div class="demob"><span><b>Stai guardando un esempio</b>: esami e pagine sono finti. Esplora pure, spunta, scrivi al calendario.</span><span class="sp"></span><button type="button" class="hl" data-cleardemo>Cancella l'esempio e inizia</button></div>`:'')+subTabs(k)+V[k]();
  cumRO.disconnect();if(k==='andamento'){const c=$('#cum');if(c){bindCum();cumRO.observe(c);drawCum()}}
  clearInterval(tInt);if(S.core.timer&&$('[data-tmr]')){const up=()=>{if(!S.core.timer)return;const s=Math.floor((Date.now()-S.core.timer.t)/1000);document.querySelectorAll('[data-tmr]').forEach(x=>x.textContent=`${s>=3600?Math.floor(s/3600)+':':''}${pad(Math.floor(s/60)%60)}:${pad(s%60)}`)};up();tInt=setInterval(up,1000)}
  document.querySelectorAll('#view .tag').forEach(x=>{const k=[...x.classList].find(c=>c.startsWith('t-'))?.slice(2);if(GLOSS[k]&&!x.title)x.title=GLOSS[k]});
@@ -3190,13 +3200,13 @@ function bind(k){
 }
 /* passaggio tra le pagine: i riquadri entrano da destra o da sinistra secondo l'ordine del menu, in fila e in meno di mezzo secondo.
    Solo quando si cambia pagina (mai quando la stessa pagina si ridisegna) e mai con «Riduci movimento» attivo. */
-let pgEnd=null;const pgIdx=()=>$('#st').classList.contains('on')?99:Math.max(0,[...document.querySelectorAll('#nav a')].findIndex(a=>a.classList.contains('on')));
+let pgEnd=null;const pgIdx=()=>Object.keys(PGN).indexOf(curPg);
 function pgMove(from){const v=$('#view'),to=pgIdx();if(LOCKED||from===to||!v.animate||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  pgEnd?.();const dx=to>from?28:-28;v.style.overflowX='clip';
- const an=[...v.children].map((el,i)=>el.animate([{opacity:0,transform:`translateX(${dx}px)`},{opacity:1,transform:'none'}],{duration:320,delay:Math.min(i,4)*40,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
+ const an=[...v.children].filter(el=>!el.matches('.subt')).map((el,i)=>el.animate([{opacity:0,transform:`translateX(${dx}px)`},{opacity:1,transform:'none'}],{duration:320,delay:Math.min(i,4)*40,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
  /* chiusura col tempo e non con l'animazione: se il dispositivo la ferma, la pagina si vede comunque */
  const t=setTimeout(()=>pgEnd?.(),600);pgEnd=()=>{clearTimeout(t);an.forEach(a=>a.cancel());v.style.overflowX='';pgEnd=null}}
-addEventListener('hashchange',()=>{const from=pgIdx();render();scrollTo(0,0);pgMove(from)});
+addEventListener('hashchange',()=>{const from=pgIdx(),tb=document.activeElement?.closest?.('.subt');render();if(tb)$('.subt a.on')?.focus({preventScroll:true});scrollTo(0,0);pgMove(from)});
 /* ---------- libretto: esami superati, CFU, voti e medie ----------
  S.core.libretto = {tot (CFU del corso), lode (quanto vale il 30 e lode nella media), rows:[{id,name,cfu,v,date,examId}]}
  v: 18-30, 'L' = 30 e lode, 'I' = idoneità senza voto, null = da dare. Gli esami di Piano compaiono da soli tra quelli da dare. */
@@ -3306,11 +3316,11 @@ const GUIDE=[
   m:`<div class="row"><span class="tk ok">✓</span><span><span class="tag t-studio">prima lettura</span>pagine 281–290</span></div><div class="row"><span class="tk pc">60%</span><span><span class="tag t-studio">prima lettura</span>pagine 194–204</span></div><div class="row"><span class="tk no"></span><span><span class="tag t-studio">prima lettura</span>pagine 1–15</span></div>`},
  {t:'Ripassi brevi e domande',b:`<p>Ogni capitolo che finisci torna come <b>ripasso breve</b> facoltativo (10–15 minuti) dopo 1, 3, 7, 14 e 30 giorni. Li trovi in una colonna a parte: non tolgono tempo allo studio.</p><ul><li>Alla fine ti chiede <b>quanto ricordavi</b>: «poco» lo fa tornare domani, «bene» lo allontana.</li><li>In <b>Flashcard</b> crei le carte di ogni capitolo, a mano o con il tuo assistente (ChatGPT, Claude, Gemini…): te le ripropone nei ripassi e nei giorni di domande d'esame.</li></ul><p class="sm mut">In Piano, sotto ogni materiale, vedi quali capitoli sono deboli, medi o solidi.</p>`,
   m:`<div class="row"><span class="tk no"></span><span><span class="tag t-richiamo">ripasso breve</span>Cuore · 12 min</span></div><div class="row" style="gap:6px;flex-wrap:wrap"><span class="chipx">Poco · domani</span><span class="chipx">Abbastanza · tra 3 giorni</span><span class="chipx">Bene · tra 7 giorni</span></div>`},
- {t:'Dillo al calendario',b:`<p>In <b>Calendario</b> scrivi come parleresti: scadenze, giorni liberi, materie da mettere in pausa, ore massime. Funziona tutto sul dispositivo.</p><p class="sm mut">Sotto il riquadro trovi «Cosa posso scrivere?» con tutti gli esempi.</p>`,
+ {t:'Dillo al calendario',b:`<p>In <b>Piano › Calendario</b> scrivi come parleresti: scadenze, giorni liberi, materie da mettere in pausa, ore massime. Funziona tutto sul dispositivo.</p><p class="sm mut">Sotto il riquadro trovi «Cosa posso scrivere?» con tutti gli esempi.</p>`,
   m:`<div><span class="chipx">Voglio finire Fisiologia entro il 23 dicembre</span></div><div><span class="chipx">Dal 24 al 26 non studio</span></div><div><span class="chipx">Niente Genetica per una settimana</span></div>`},
  {t:'Sblocca una città',b:`<p>In <b>Città</b> scegli una città vera (Torino, Roma, Firenze, Milano, Venezia): all'inizio è tutta grigia. Ogni ${CPP} pagine dei compiti di ogni giorno si accende un isolato, e ogni materia diventa un quartiere.</p><p class="sm mut">Accendendo gli isolati sblocchi i monumenti più importanti. Quando la finisci, o cambi città, resta nella tua collezione.</p>`,
   m:`<div class="row"><span class="dot" style="background:#ff2d44"></span><b>Roma</b><span class="sp"></span><span class="chipx">51% sbloccata</span><span class="chipx">Pantheon · Fontana di Trevi</span></div>`},
- {t:'Tieni il tuo libretto',b:`<p>In <b>Libretto</b> scrivi CFU, voti e anno di corso: l'app divide gli esami per anno e calcola media ponderata, media aritmetica e base di laurea, e ti dice quanti CFU mancano.</p><p class="sm mut">Gli esami di Piano ci sono già: dopo la data ti chiede com'è andata.</p>`,
+ {t:'Tieni il tuo libretto',b:`<p>In <b>Andamento › Libretto</b> scrivi CFU, voti e anno di corso: l'app divide gli esami per anno e calcola media ponderata, media aritmetica e base di laurea, e ti dice quanti CFU mancano.</p><p class="sm mut">Gli esami di Piano ci sono già: dopo la data ti chiede com'è andata.</p>`,
   m:`<div class="row"><b>Istologia</b><span class="sp"></span><span class="chipx">8 CFU</span><span class="chipx">28</span></div>`},
  {t:'I tuoi dati sono tuoi',b:`<ul><li>Niente account: tutto resta <b>solo su questo ${DEVN}</b>.</li><li>Ogni settimana apri le <b>Impostazioni</b> (l'ingranaggio in alto; quando è ora compare un pallino) e premi <b>Scarica il backup</b>.</li><li>Con <b>Installa</b>, in alto, la aggiungi come app: funziona anche senza internet.</li></ul>`,
   m:`<div class="row"><span class="chipx">Scarica il backup</span><span class="chipx">Installa</span><span class="sm mut">Salvato su questo ${DEVN}</span></div>`}];
