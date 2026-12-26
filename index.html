@@ -654,7 +654,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-26.4-prova';
+const APPV='2026-12-26.5-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -2532,7 +2532,7 @@ const setForm=()=>{const st=S.core.settings,s=stats();return {ritmo:`<form class
 const bkInfo=()=>{let l=null;try{l=localStorage.getItem(BKK)}catch{}const n=l?diffD(l,today()):null,real=S.core.exams.some(e=>!String(e.id).startsWith('demo_'));
  return{due:real&&(n==null||n>=7),t:n==null?'Non hai ancora fatto un backup':`Ultimo backup ${n<=0?'oggi':n===1?'ieri':`${n} giorni fa, il ${fmtD(l,{day:'numeric',month:'long'})}`}`}};
 /* piani dell'abbonamento: nella versione dello Store arrivano da Apple (ABB.plans: id, m = mesi, p = prezzo, t = prezzo scritto, cur = valuta);
- nelle altre copie dell'app Apple si vedono quelli previsti, senza pulsante per abbonarsi. Nella web app la voce non c'è */
+ nelle copie gratuite (anche sullo Store: 2026-12-26) e nella web app la voce non c'è */
 const PL0=[{id:'mensile',m:1,p:3.99},{id:'trimestrale',m:3,p:8.99},{id:'annuale',m:12,p:19.99}];
 const PLN={1:['Mensile','al mese'],3:['Trimestrale','ogni 3 mesi'],6:['Semestrale','ogni 6 mesi'],12:['Annuale',"all'anno"]};
 const APPLE=!!window.__inTempoApple;
@@ -2557,7 +2557,7 @@ const impIc=k=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stro
 function impVoci(){const st=S.core.settings,t=THEMES.find(x=>x[0]===(st.theme||'rosso'))||THEMES[0],b=bkInfo(),sv=st.srsOn===false?0:+st.srsMax||4;
  return [[['tema','Tema',`<i style="background:${t[2]}"></i>${t[1]}`],...(BADGE_OK()?[['icona',"Numero sull'icona",badgeOn()?'Attivo':'Spento']]:[])],
   [['ritmo','Ritmo di studio',`${String(st.pph).replace('.',',')} pagine/ora`],['ripassi','Ripassi',sv?`fino a ${sv} brevi`:'']],
-  ...(APPLE||plOn()?[[['piano','Piano e abbonamento',!plOn()?'':!ABB.ready?'':ABB.active?(ABB.trial?'In prova':'Attivo'):'Non attivo']]]:[]),
+  ...(plOn()?[[['piano','Piano e abbonamento',!ABB.ready?'':ABB.active?(ABB.trial?'In prova':'Attivo'):'Non attivo']]]:[]),
   [...(NV_OK()&&!nvNo()?[['pdf','PDF su iCloud',S.core.pdfCloud?(pvErr?'<span class="due">da controllare</span>':'Accesi'):'Spenti']]:[]),['backup','Backup',b.due?'<span class="due">da fare</span>':''],['copie','Copie automatiche','','data-bkcp'],['azzera',"Azzera l'app",'','data-wipe']],
   [['aiuto','Aiuto e privacy','']]]}
 function impPage(k){const st=S.core.settings,cur=st.theme||'rosso',b=bkInfo();
@@ -3338,8 +3338,8 @@ const GUIDE=[
   m:`<div class="row"><span class="dot" style="background:#ff2d44"></span><b>Roma</b><span class="sp"></span><span class="chipx">51% sbloccata</span><span class="chipx">Pantheon · Fontana di Trevi</span></div>`},
  {t:'Tieni il tuo libretto',b:`<p>In <b>Andamento › Libretto</b> scrivi CFU, voti e anno di corso: l'app divide gli esami per anno e calcola media ponderata, media aritmetica e base di laurea, e ti dice quanti CFU mancano.</p><p class="sm mut">Gli esami di Piano ci sono già: dopo la data ti chiede com'è andata.</p>`,
   m:`<div class="row"><b>Istologia</b><span class="sp"></span><span class="chipx">8 CFU</span><span class="chipx">28</span></div>`},
- {t:'I tuoi dati sono tuoi',b:`<ul><li>Niente account: tutto resta <b>solo su questo ${DEVN}</b>.</li><li>Ogni settimana apri le <b>Impostazioni</b> (l'ingranaggio in alto; quando è ora compare un pallino) e premi <b>Scarica il backup</b>.</li><li>Con <b>Installa</b>, in alto, la aggiungi come app: funziona anche senza internet.</li></ul>`,
-  m:`<div class="row"><span class="chipx">Scarica il backup</span><span class="chipx">Installa</span><span class="sm mut">Salvato su questo ${DEVN}</span></div>`}];
+ {t:'I tuoi dati sono tuoi',b:`<ul><li>Niente account: tutto resta <b>${APPLE?'sui tuoi dispositivi e nel tuo iCloud':`solo su questo ${DEVN}`}</b>.</li><li>Ogni settimana apri le <b>Impostazioni</b> (l'ingranaggio in alto; quando è ora compare un pallino) e premi <b>Scarica il backup</b>.</li><li>${APPLE?'Funziona anche senza internet.':'Con <b>Installa</b>, in alto, la aggiungi come app: funziona anche senza internet.'}</li></ul>`,
+  m:`<div class="row"><span class="chipx">Scarica il backup</span>${APPLE?'':'<span class="chipx">Installa</span>'}<span class="sm mut">Salvato su questo ${DEVN}</span></div>`}];
 function openGuide(i=0){i=clamp(i,0,GUIDE.length-1);try{localStorage.setItem(GK,today())}catch{}
  const g=GUIDE[i],last=i===GUIDE.length-1,empty=!S.core.exams.length;
  $('#dlg').innerHTML=`<div class="guide"><div class="gstep">${i?`Passo ${i} di ${GUIDE.length-1}`:'Guida in 1 minuto'}</div><h2>${g.t}</h2>${g.b}<div class="gm">${g.m}</div>
