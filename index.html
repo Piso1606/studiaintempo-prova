@@ -674,7 +674,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-27.12-prova';
+const APPV='2026-12-27.13-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -2060,7 +2060,7 @@ function openLog(pre={}){
  $('#dlg').innerHTML=`<h2>${pre.timer?'Fine sessione':'Registra sessione'}</h2>${ch?`<p class="mut sm" style="margin:0">${pre.min&&!pre.warn?fmtMin(+pre.min)+' di studio · ':''}Su cosa hai studiato?</p>`+pick:sum?`<p class="lsum">${sum}</p>`:''}${pre.warn?`<p class="warn">${esc(pre.warn)}</p>`:''}
  <form id="lf">${tk?'':fMat}${hasMin?'':fMin}
  <div id="lpgb"><label class="f lpg"><span>A che pagina sei arrivato?</span>
-  <div class="lpgr"><input type="text" name="upto" autocomplete="off" inputmode="numeric" placeholder="es. ${Math.min(from0+9,tk&&tk.type!=='simulazione'?tk.to:fileById(fid0)?.pages||from0+9)}" value="${pre.full&&tk&&tk.type!=='simulazione'?tk.to:rdOf(fid0,from0)}">${tk&&tk.type!=='simulazione'?`<button type="button" data-lend>Fino alla fine · pag. ${tk.to}</button>`:''}<button type="button" id="lpdf" hidden>Apri PDF</button></div>
+  <div class="lpgr"><input type="text" name="upto" autocomplete="off" inputmode="numeric" placeholder="es. ${Math.min(from0+9,tk&&tk.type!=='simulazione'?tk.to:fileById(fid0)?.pages||from0+9)}" value="${pre.full&&tk&&tk.type!=='simulazione'?tk.to:rdOf(fid0,from0)}"><button type="button" id="lpdf" hidden>Apri PDF</button></div>
   <small class="mut" id="pgv"></small></label></div>
  <div class="lrate"><span>Concentrazione</span><div class="rate">${rate('focus',pre.focus||3)}</div><span>Quanto hai capito</span><div class="rate">${rate('comp',pre.comp||3)}</div></div>
  <details class="lmore"><summary>Altri dettagli</summary><div class="fg">
@@ -2085,7 +2085,6 @@ function openLog(pre={}){
   $('#pgv').textContent=sim()?'':r.err?(up.value.trim()?r.err:`Riprendi da pag. ${fr.value}${f?.pages?` di ${f.pages}`:''}`):`dalla ${r.from} alla ${r.to} = ${r.pages} ${r.pages===1?'pagina':'pagine'}${tk&&!sim()?(done?' · compito finito':` · il compito resta aperto (mancano ${tk.to-r.to} pag.)`):''}${upAuto&&up.value===upAuto?' · l\'ultima vista nel PDF':''}`};
  const refrom=()=>{if(!frEdited)fr.value=startOf(fsel.value,tsel.value);if(up.value===upAuto)up.value=upAuto=String(rdOf(fsel.value,+fr.value||1));show()};
  up.oninput=show;fr.oninput=()=>{frEdited=true;show()};fsel.onchange=refrom;tsel.onchange=refrom;show();
- const le=$('#dlg [data-lend]');if(le)le.onclick=()=>{up.value=tk.to;show();up.focus()};
  if(!sim()&&!upAuto)up.focus();
  $('#dlg').querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const x=ch.find(k=>k.id===b.dataset.pk);
   if(x?.type==='simulazione'&&qsOfExam(x.examId).length){closeDlg();return openQuiz({examId:x.examId,task:{...x,min:+F.min?.value||pre.min||x.min},date:today()})}
