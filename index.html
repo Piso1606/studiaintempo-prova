@@ -6,7 +6,7 @@
 <title>In Tempo (prova)</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#09090b">
-<script>try{var T=localStorage.getItem("prova-quaderno-tema");if(T)document.documentElement.dataset.theme=T}catch(e){}addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e})</script>
+<script>try{var T=localStorage.getItem("prova-quaderno-tema");if(T)document.documentElement.dataset.theme=T}catch(e){}try{var F=localStorage.getItem("prova-quaderno-sfondo");if(F==="chiaro"||F!=="scuro"&&matchMedia("(prefers-color-scheme: light)").matches){document.documentElement.dataset.sfondo="chiaro";document.querySelector("meta[name=theme-color]").content="#f5f5f7"}}catch(e){}addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e})</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="In Tempo">
 <link rel="manifest" href="manifest.webmanifest">
@@ -22,6 +22,7 @@
    Firma: il tratto di evidenziatore (.mark), nel logo e sotto il numero chiave di una pagina. Da nessun'altra parte.
    Regole: spaziature a passi di 4, pesi 400/500/600, niente bagliori, niente sfumature tra colori diversi, niente emoji come icone. */
 :root{color-scheme:dark;
+--bar:rgba(15,15,16,.98);--hov:#28282c;--inkt:#111;--inkh:#fff;--pdf:#2a2629;
 --bg:#0f0f10;--card:#161618;--ink:#ededed;--ink2:#a1a1a6;--mut:#8b8b91;--line:rgba(237,237,237,.09);--soft:#1f1f22;
 --blue:#f2777d;--brand:#d93a42;--red:#ef6b70;--hl:#e5484d;--hlink:#fff;--ok:#4cc38a;--orange:#f0a04b;
 --rgb:229,72,77;--rgb2:217,58,66;--dark:#b8323a;--g1:#d9434a;--g2:#b8323a;--g3:#8f262d;
@@ -31,6 +32,13 @@
 :root[data-theme=verde]{--hl:#2fae6b;--brand:#25935a;--blue:#6fd29c;--rgb:47,174,107;--rgb2:37,147,90;--dark:#1d7a4a;--g1:#259a5d;--g2:#1d7a4a;--g3:#165e39}
 :root[data-theme=viola]{--hl:#8b63f0;--brand:#7550d9;--blue:#b39cff;--rgb:139,99,240;--rgb2:117,80,217;--dark:#5f40b5;--g1:#7a55e0;--g2:#5f40b5;--g3:#4a318d}
 :root[data-theme=arancio]{--hl:#e8742c;--brand:#cf6222;--blue:#f5a56f;--rgb:232,116,44;--rgb2:207,98,34;--dark:#a84f1b;--g1:#d0652a;--g2:#a84f1b;--g3:#843d15}
+/* sfondo chiaro (2026-12-27): lo mette applySfondo su <html>. Cambiano fondi, scritte e colori degli stati; il colore usato per le scritte (--blue) diventa la tinta scura del tema */
+:root[data-sfondo=chiaro]{color-scheme:light;
+--bg:#f5f5f7;--card:#fff;--ink:#18181b;--ink2:#505057;--mut:#66666e;--line:rgba(24,24,27,.13);--soft:#ececef;
+--bar:rgba(255,255,255,.98);--hov:#e0e0e5;--inkt:#fff;--inkh:#000;--pdf:#dcdce0;
+--blue:var(--dark);--red:#c2313a;--ok:#1a7a4c;--orange:#a85a0a}
+/* i riquadri col colore del tema restano come sullo sfondo scuro, pulsanti compresi */
+:root[data-sfondo=chiaro] .hero{color-scheme:dark;--card:#161618;--ink:#ededed;--ink2:#a1a1a6;--mut:#8b8b91;--line:rgba(237,237,237,.09);--soft:#1f1f22;--hov:#28282c;--inkt:#111;--inkh:#fff;--blue:#fff;--red:#ef6b70;--ok:#4cc38a;--orange:#f0a04b}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
@@ -38,11 +46,11 @@ h1,h2,h3{font-family:Sora,"Instrument Sans",sans-serif;font-weight:600;letter-sp
 h1{font-size:clamp(30px,4.4vw,44px)}h2{font-size:26px}h3{font-size:20px}
 p{margin:.3em 0}
 .mut{color:var(--mut)}.sm{font-size:14px}
-header{position:sticky;top:0;z-index:5;background:rgba(5,5,6,.97);color:#fff;border-bottom:2px solid var(--brand);box-shadow:0 6px 24px -10px rgba(var(--rgb2),.45)}
-#pdfv{position:fixed;inset:0;z-index:30;background:#09090b;display:none;flex-direction:column}#pdfv.on{display:flex}
+header{position:sticky;top:0;z-index:5;background:var(--bar);color:var(--ink);border-bottom:2px solid var(--brand);box-shadow:0 6px 24px -10px rgba(var(--rgb2),.45)}
+#pdfv{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column}#pdfv.on{display:flex}
 #pdfv .bar2{display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid var(--line)}#pdfv .bar2 b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pdfv iframe{flex:1;border:0;width:100%;background:#fff}#pdfv iframe[hidden]{display:none}
-#pdfpg{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:8px 0;background:#2a2629}#pdfpg[hidden]{display:none}#pdfpg .pg{margin:0 auto 8px;width:calc(100% - 16px);max-width:1000px;background:#fff;position:relative}#pdfpg canvas{display:block;width:100%;height:auto}#pdfpg .pg span{position:absolute;inset:0;display:grid;place-items:center;color:#999;font-size:13px}
+#pdfpg{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:8px 0;background:var(--pdf)}#pdfpg[hidden]{display:none}#pdfpg .pg{margin:0 auto 8px;width:calc(100% - 16px);max-width:1000px;background:#fff;position:relative}#pdfpg canvas{display:block;width:100%;height:auto}#pdfpg .pg span{position:absolute;inset:0;display:grid;place-items:center;color:#999;font-size:13px}
 #pdfv .bar2{padding-top:max(8px,env(safe-area-inset-top))}
 button.lnk0{background:none;border:0;padding:2px 0;min-height:0;font:inherit;font-weight:400;color:var(--mut);cursor:pointer;text-align:left}button.lnk0:hover{color:var(--ink);text-decoration:underline}
 .askhelp{margin-top:8px}.askhelp summary{cursor:pointer;color:var(--blue)}
@@ -161,7 +169,7 @@ label.chip:has(input:checked){background:var(--ink);color:var(--bg);border-color
 .chs{margin-top:8px;display:grid;gap:0}.chr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
 .chr .cht{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chr .chb{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .str{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
-.s-new{background:var(--soft);color:var(--mut)}.s-letto{background:color-mix(in srgb,#fff 10%,transparent);color:var(--ink)}
+.s-new{background:var(--soft);color:var(--mut)}.s-letto{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
 .s-debole{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}.s-medio{background:color-mix(in srgb,var(--orange) 16%,transparent);color:var(--orange)}.s-solido{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
 .unc{font-size:12px;font-weight:600;color:var(--orange)}
 .qz{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
@@ -311,7 +319,7 @@ input[type=range]:focus-visible{outline:none}input[type=range]:focus-visible::-w
 .plg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 20px}.plc{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg)}.plc.best{border-color:var(--hl)}.plc h3{margin:0;font-size:15px;font-weight:500;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.plc h3 span{font-size:12px;font-weight:400;color:var(--mut)}.plc b{font-size:28px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:8px}.plc p{margin:0;font-size:13px;color:var(--mut)}.plc .ps{margin-top:8px;font-size:14px;color:var(--ink)}
 .ply{display:grid;gap:12px;margin:12px 0 0}.ply>div{display:grid;grid-template-columns:88px minmax(0,1fr) 72px 132px;gap:12px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}.ply .bar{height:12px}.ply .bar i{background:color-mix(in srgb,var(--ink) 28%,transparent)}.ply .best .bar i{background:var(--hl)}.ply b{font-weight:500;text-align:right}.ply small{font-size:13px;color:var(--mut)}
 @media(max-width:620px){.plg{grid-template-columns:minmax(0,1fr)}.plc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}.plc h3{display:block}.plc h3 span{display:block;margin-top:2px}.plc h3 span:empty{display:none}.plc b{grid-area:1/2;margin:0;font-size:24px;text-align:right}.plc b+p{grid-area:2/2;text-align:right}.plc .ps{grid-area:2/1;margin:0}.plc .ps+p{grid-area:3/1}.thp{grid-template-columns:auto minmax(0,1fr)!important}.thp>span:last-child{display:none}.ply>div{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.ply .bar{grid-column:1/-1;grid-row:2}.ply small{grid-column:1/-1}}
-.thms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 4px}.thms button{flex-direction:column;gap:8px;min-height:0;padding:12px 4px;border-radius:12px;background:transparent;border:1px solid transparent;color:var(--mut);font-size:13px;font-weight:400}.thms button:hover{background:var(--soft)}.thms button i{width:28px;height:28px;border-radius:50%}.thms button.on{background:var(--soft);border-color:var(--line);color:var(--ink);font-weight:500}
+.thms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 4px}.thms button{flex-direction:column;gap:8px;min-height:0;padding:12px 4px;border-radius:12px;background:transparent;border:1px solid transparent;color:var(--mut);font-size:13px;font-weight:400}.thms button:hover{background:var(--soft)}.thms button i{width:28px;height:28px;border-radius:50%}.thms.sf{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:24px}.thms.sf i{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 30%,transparent)}.thms button.on{background:var(--soft);border-color:var(--line);color:var(--ink);font-weight:500}
 .wck{display:flex;align-items:center;gap:10px;margin-top:16px;cursor:pointer}.wck input{width:18px;height:18px;min-height:0;margin:0;flex:none;accent-color:#d0342c}.wdv{margin-bottom:16px}.wck small{display:block;color:var(--mut);font-size:13px;margin-top:2px}button.danger{background:#d0342c;border-color:#d0342c;color:#fff}button.danger:disabled{opacity:.4;cursor:default}
 .setl{display:flex;align-items:center;gap:12px;width:calc(100% + 24px);min-height:52px;margin:0 -12px;padding:10px 12px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:400;text-align:left;text-decoration:none}.setl:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}.setl>span{flex:1;min-width:0}.setl small{display:block;margin-top:2px;font-size:13px;color:var(--mut)}.setl svg{flex:none;color:var(--mut)}
 .hf .fg{align-items:end}.hf input,.hf select{width:100%;height:46px;box-sizing:border-box}.hf select{appearance:none;-webkit-appearance:none;padding-right:34px;text-overflow:ellipsis;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b8b91' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/16px}@media(max-width:520px){.hf .fg{grid-template-columns:minmax(0,1fr)}}
@@ -453,11 +461,11 @@ a.btn.hlb{background:var(--hl);color:var(--hlink);border-color:var(--hl)}
 @keyframes ovin{from{opacity:0}}@keyframes dlgin{from{transform:translateY(12px)}}
 /* telefono: menu in basso come nelle app, intestazione compatta */
 @media(max-width:700px){
- header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,5,6,.97)}/* altrimenti il menu fisso resta dentro l'intestazione */
+ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bar)}/* altrimenti il menu fisso resta dentro l'intestazione */
  .hd{flex-wrap:nowrap;gap:8px;padding:8px 16px;padding-top:max(8px,env(safe-area-inset-top))}
  .logo{font-size:19px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
  #inst{min-height:32px;padding:0 8px;font-size:12px;flex:none}
- nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(5,5,6,.98);border-top:1px solid var(--line);padding:8px 8px calc(8px + var(--sab,env(safe-area-inset-bottom)));gap:2px;overflow:visible}
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bar);border-top:1px solid var(--line);padding:8px 8px calc(8px + var(--sab,env(safe-area-inset-bottom)));gap:2px;overflow:visible}
  nav a{flex:1;text-align:center;padding:8px 2px;font-size:12.5px;min-width:0}
  main{padding-bottom:calc(96px + var(--sab,env(safe-area-inset-bottom)))}
  #toast{bottom:calc(76px + var(--sab,env(safe-area-inset-bottom)))}
@@ -478,7 +486,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.01em}
 h1{font-size:clamp(28px,3.6vw,36px);letter-spacing:-.02em}h2{font-size:22px}h3{font-size:17px}
 .sm{font-size:13px}.mut{color:var(--mut)}
 /* intestazione e menu: quieti, la voce attiva è un gradino di superficie */
-header{background:rgba(15,15,16,.97);border-bottom:1px solid var(--line);box-shadow:none}
+header{background:var(--bar);border-bottom:1px solid var(--line);box-shadow:none}
 .hd{gap:16px;padding:12px clamp(16px,4vw,50px)}
 .logo{font:500 22px Sora,sans-serif;letter-spacing:-.01em}
 nav a{padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500;color:var(--ink2);transition:background-color .15s var(--ease),color .15s var(--ease)}
@@ -499,22 +507,22 @@ input,select,textarea{background:var(--bg);border-color:var(--line);border-radiu
 input:focus,select:focus,textarea:focus{border-color:color-mix(in srgb,var(--ink) 30%,transparent);outline:none}
 /* pulsanti: primario bianco caldo con testo scuro, l'accento resta per selezione e numeri chiave */
 button,.btn{font-weight:500;font-size:14px;min-height:40px;padding:0 16px;border-radius:8px;border-color:var(--line);background:var(--soft);transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),transform .12s var(--ease)}
-button:hover,.btn:hover{background:#28282c}
+button:hover,.btn:hover{background:var(--hov)}
 button:active,.btn:active{transform:scale(.98)}
-button.pri,button.hl,a.btn.hlb{background:var(--ink);color:#111;border-color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
-button.pri:hover,button.hl:hover,a.btn.hlb:hover{background:#fff;opacity:1}
+button.pri,button.hl,a.btn.hlb{background:var(--ink);color:var(--inkt);border-color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+button.pri:hover,button.hl:hover,a.btn.hlb:hover{background:var(--inkh);opacity:1}
 button.ghost{background:none}button.ghost:hover{background:var(--soft)}
 button.sm{min-height:32px;padding:0 12px;font-size:13px}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,label.chip:focus-within,label.btn:focus-within{outline:2px solid var(--blue);outline-offset:2px}
 a.lnk,label.lnk,.askhelp summary{color:var(--ink);text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent);text-underline-offset:3px}
 label.f{font-weight:500;font-size:13px;color:var(--ink2)}
 label.chip{border-radius:8px;min-height:36px;padding:0 12px;font-size:14px;background:transparent;border-color:var(--line);color:var(--ink2)}
-label.chip:has(input:checked){background:var(--ink);color:#111;border-color:var(--ink)}
+label.chip:has(input:checked){background:var(--ink);color:var(--inkt);border-color:var(--ink)}
 /* etichette: piccole, con angoli da etichetta e non da pillola */
 .tag,.str,.pill,.tag2,.msrc,.exs button,.rule{border-radius:6px}
 .tag{font-weight:500;padding:2px 8px}.pill{font-size:12px;font-weight:500;padding:4px 8px;color:var(--ink2)}
 .str,.tag2,.msrc{font-weight:500}
-.t-simulazione{background:var(--ink);color:#111}
+.t-simulazione{background:var(--ink);color:var(--inkt)}
 .rule{background:transparent;border:1px solid var(--line);font-weight:500;padding:4px 4px 4px 8px}
 .rule::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
 .dlb{font-weight:500}
@@ -584,10 +592,10 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
 .exchev{color:var(--ink2)}.exchev svg{transition:transform .2s var(--ease)}
 .loadbox b{font-size:20px;line-height:1.2}
 @media(max-width:700px){
- header{background:rgba(15,15,16,.98)}
+ header{background:var(--bar)}
  .logo{font-size:18px}
  .hd{gap:6px}#inst{padding:0 8px;font-size:12px}
- nav{background:rgba(15,15,16,.98);border-top:1px solid var(--line)}
+ nav{background:var(--bar);border-top:1px solid var(--line)}
  nav a{font-size:11px;padding:8px 1px;border-radius:8px;letter-spacing:-.1px}
  .hero.h3{--h:84px;padding:20px 12px}.h3n{border-radius:14px}.h3l{font-size:13px}.h3s{font-size:11.5px}
 }
@@ -662,7 +670,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-27.2-prova';
+const APPV='2026-12-27.3-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -2017,6 +2025,16 @@ function withUndo(msg,fn){const snap=JSON.stringify({core:S.core,plan:S.plan,log
 const THEMES=[['rosso','Rosso','#ff2d44'],['blu','Blu','#3d7bff'],['verde','Verde','#19b864'],['viola','Viola','#9b5cff'],['arancio','Arancio','#ff7a1a']];
 function applyTheme(){const t=S.core.settings.theme;const v=THEMES.some(x=>x[0]===t)&&t!=='rosso'?t:'';if((document.documentElement.dataset.theme||'')!==v){if(v)document.documentElement.dataset.theme=v;else delete document.documentElement.dataset.theme}
  try{v?localStorage.setItem('prova-quaderno-tema',v):localStorage.removeItem('prova-quaderno-tema')}catch{}}
+/* sfondo: automatico (segue il dispositivo), chiaro o scuro. Vale per questo dispositivo, quindi sta solo in localStorage; l'app Apple riceve la scelta (messaggio «sfondo») per finestra e widget */
+const SFONDI=[['auto','Automatico','linear-gradient(90deg,#fff 50%,#161618 50%)'],['chiaro','Chiaro','#fff'],['scuro','Scuro','#161618']];
+const sfMq=matchMedia('(prefers-color-scheme: light)');
+const sfondo=()=>{try{const v=localStorage.getItem('prova-quaderno-sfondo');return v==='chiaro'||v==='scuro'?v:'auto'}catch{return'auto'}};
+function applySfondo(){const v=sfondo(),c=v==='chiaro'||v==='auto'&&sfMq.matches,h=document.documentElement;
+ if(c)h.dataset.sfondo='chiaro';else delete h.dataset.sfondo;
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=c?'#f5f5f7':'#09090b';
+ try{window.webkit?.messageHandlers?.sfondo?.postMessage(v)}catch{}}
+function setSfondo(v){try{v==='auto'?localStorage.removeItem('prova-quaderno-sfondo'):localStorage.setItem('prova-quaderno-sfondo',v)}catch{}applySfondo()}
+sfMq.addEventListener?.('change',applySfondo);applySfondo();
 /* colore di una materia: tendina con i dieci colori sotto il pallino */
 function exColorMenu(b){const old=$('#exm');if(old){old.remove();if(old.dataset.for===b.dataset.excol)return}
  const e=examById(b.dataset.excol);if(!e)return;const m=document.createElement('div');m.id='exm';m.dataset.for=e.id;m.setAttribute('role','menu');
@@ -2915,7 +2933,7 @@ function impVoci(){const st=S.core.settings,t=THEMES.find(x=>x[0]===(st.theme||'
   [['aiuto','Aiuto e privacy','']]]}
 function impPage(k){const st=S.core.settings,cur=st.theme||'rosso',b=bkInfo();
  const row=(a,t,d)=>`<button type="button" class="setl" ${a}><span>${t}${d?`<small>${d}</small>`:''}</span>${CHEV}</button>`;
- if(k==='tema')return `<p class="lead">Il colore di pulsanti, grafici e riquadri. I colori degli esami non cambiano.</p><div class="thms" role="radiogroup" aria-label="Colore dell'app">${THEMES.map(([k,n,c])=>`<button type="button" role="radio" aria-checked="${k===cur}" class="${k===cur?'on':''}" data-th="${k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
+ if(k==='tema')return `<p class="lead">Lo sfondo, su questo ${DEVN}. Automatico segue le impostazioni del dispositivo.</p><div class="thms sf" role="radiogroup" aria-label="Sfondo dell'app">${SFONDI.map(([k,n,c])=>`<button type="button" role="radio" aria-checked="${k===sfondo()}" class="${k===sfondo()?'on':''}" data-sf="${k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div><p class="lead">Il colore di pulsanti, grafici e riquadri. I colori degli esami non cambiano.</p><div class="thms" role="radiogroup" aria-label="Colore dell'app">${THEMES.map(([k,n,c])=>`<button type="button" role="radio" aria-checked="${k===cur}" class="${k===cur?'on':''}" data-th="${k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
  <div class="hero thp" aria-hidden="true"><b>24</b><div><p>pagine ancora da fare oggi</p><div class="bar"><i style="width:60%"></i></div></div><span>Inizia</span></div>`;
  if(k==='icona')return badgeBox();
  if(k==='ritmo')return `<p class="lead">Il piano si aggiorna appena cambi un valore.</p>${setForm().ritmo}<p class="sm mut" style="margin:14px 0 0">Per i giorni in cui non puoi studiare: <a href="#calendario">Calendario › Segna giorni di pausa</a>.</p>`;
@@ -2935,6 +2953,7 @@ function vImp(){const g=impVoci(),all=g.flat().filter(v=>!v[3]),has=all.find(v=>
  <div class="impd"><section class="pan" id="imp-${v[0]}"><h2>${v[1]}</h2>${impPage(v[0])}</section></div></div>`}
 function bindImp(){const v=$('#view'),on=(q,f)=>v.querySelectorAll(q).forEach(x=>x.onclick=f);
  v.querySelectorAll('[data-th]').forEach(x=>x.onclick=()=>{S.core.settings.theme=x.dataset.th;save('core');applyTheme();render();$(`#view [data-th="${x.dataset.th}"]`)?.focus({preventScroll:true})});
+ on('[data-sf]',e=>{const k=e.currentTarget.dataset.sf;setSfondo(k);render();$(`#view [data-sf="${k}"]`)?.focus({preventScroll:true})});
  on('[data-badge]',badgeToggle);on('[data-bkdl]',bkDown);on('[data-bkimp]',bkImpDlg);on('[data-bkcp]',cpDlg);on('[data-wipe]',wipeDlg);on('[data-pv]',e=>pvToggle(e.currentTarget.dataset.pv==='1'));pvSizes();
  on('[data-nvon]',()=>{try{localStorage.removeItem(NVX)}catch{}nvErr='';render();nvAuto()});
  const hf=v.querySelector('.hf'),st=S.core.settings;if(!hf)return;hf.onsubmit=e=>{e.preventDefault();document.activeElement?.blur()};
