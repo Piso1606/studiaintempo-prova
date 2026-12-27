@@ -158,7 +158,7 @@ label.chip:has(input:checked){background:var(--ink);color:var(--bg);border-color
 .rts{display:grid;margin-top:12px}.rts>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px;min-height:36px}.rts b{font-weight:500;white-space:nowrap}.rts b:last-child{grid-column:2/-1}.rts small{display:block;font-size:13px;color:var(--mut)}
 .ansr{display:grid;margin:0 0 8px}.ansr>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.ansr .dot{margin:0}.ansr b{font-weight:500}.ansr span:last-child{text-align:right}
 .aireply .effs{margin:0;font-size:14px;color:var(--mut)}.effs .ok{color:var(--ok)}.effs .no{color:var(--red)}.effs span{white-space:nowrap}
-.askai.ans .askeg{display:none}.askai.ans .aireply{margin-top:0;padding:12px 16px}.askai.ans .aireply>:last-child{margin-bottom:0}.aireply .chips+.effs{margin-top:8px}.frop{margin-top:8px}.frl{margin:4px 0 10px}.frl>div{display:flex;gap:8px;align-items:center;justify-content:space-between}.arw{margin:10px 0 0}.askai .aireply p{margin:0}.aireply .ansr{margin:8px 0 0}
+.askai.ans .askeg{display:none}.askai.ans .aireply{margin-top:0;padding:12px 16px}.askai.ans .aireply>:last-child{margin-bottom:0}.aireply .chips+.effs{margin-top:8px}.frop{margin-top:8px}.frop button.ghost{background:var(--card);border-color:var(--line)}.frl{margin:4px 0 10px}.frl>div{display:flex;gap:8px;align-items:center;justify-content:space-between}.arw{margin:10px 0 0}.askai .aireply p{margin:0}.aireply .ansr{margin:8px 0 0}
 .simb{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}.simt{flex:1 1 260px;min-width:0}.simb .ansr{flex:1 1 100%;margin:0}.simr{gap:8px;flex:none}
 .dlb.arb{border:1px solid var(--c)}@media(max-width:700px){.cc .arb{text-align:center;padding:0}.cc .arb span{display:none}}
 .t-esercizi{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
@@ -671,7 +671,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-27.8-prova';
+const APPV='2026-12-27.9-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
