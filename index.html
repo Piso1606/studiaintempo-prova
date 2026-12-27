@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'self' blob:; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>In Tempo (prova)</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
@@ -670,7 +671,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-27.6-prova';
+const APPV='2026-12-27.7-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -800,7 +801,27 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-abb],[data
 const setSync=t=>{$('#sync').textContent=t;/* la scritta è nascosta (rubava spazio al menu): gli avvisi importanti diventano un messaggio */if(/pieno/i.test(t)&&getComputedStyle($('#sync')).display==='none')toast(t)};
 
 /* versione precedente: un solo esame nelle impostazioni -> lo trasformo in esame */
+/* dati da fuori (backup, trasloco, copie, iCloud): i campi che devono essere numeri, date o codici tornano tali, così un file costruito apposta non mette codice nella pagina. I testi liberi restano come sono: li protegge esc() */
+const PU_N=new Set('pages pre diff pph min hour focus comp maxSubj revSpeed fastSpeed srsMax hv cv hardOk p a b lvl iv ok ko tot lode cfu y value sess speed priority examDays studyPD need days'.split(' ')),
+ PU_ID=new Set('id i examId fileId taskId ck color date start by due last added at type kind phase genOn src asset city'.split(' ')),PU_D=/^\d{4}-\d\d-\d\d$/,puS=v=>v.replace(/[<>"'`&]/g,'');
+function pulisci(o,k=''){if(!o||typeof o!=='object')return;
+ for(const x of Object.keys(o)){let v=o[x];
+  if(/[<>"'`]/.test(x)){delete o[x];continue}
+  if(typeof v==='string'){
+   if(k==='hours'||k==='hoursOverride')o[x]=v===''||!isFinite(v)?null:+v;
+   else if(k==='pause')o[x]=puS(v);
+   else if((x==='from'||x==='to')&&!PU_D.test(v))o[x]=isFinite(v)?+v:0;
+   else if(PU_N.has(x)&&!(x==='a'&&'q' in o)&&!(k==='profile'&&x==='diff')&&!((x==='focus'||x==='comp')&&!('fileId' in o)))o[x]=v.trim()&&isFinite(v)?+v:x==='pages'?Math.max(1,parseInt(v)||1):x==='diff'?2:x==='sess'?45:null;
+   else if(PU_ID.has(x)&&/[<>"'`&]/.test(v))o[x]=puS(v)}
+  else if(v&&typeof v==='object')pulisci(v,x)}}
 function migrate(){
+ pulisci(S.core);pulisci(S.plan);pulisci(S.logs);
+ for(const k of ['insights','strategy','aiLast','timer'])if(typeof S.core[k]==='string')S.core[k]=null;
+ /* date e quantità impossibili manderebbero in giro a vuoto i calcoli */
+ const L=x=>Array.isArray(x)?x.filter(y=>y&&typeof y==='object'):[];S.core.exams=L(S.core.exams);S.core.files=L(S.core.files);S.logs.logs=L(S.logs.logs).filter(l=>PU_D.test(l.date));
+ for(const e of S.core.exams){if(!PU_D.test(e.date))e.date=addD(today(),30);if(e.start&&!PU_D.test(e.start))e.start=null}
+ for(const f of S.core.files)if(!(f.pages<=1e5))f.pages=f.pages>1e5?1e5:1;
+ S.core.rules=(Array.isArray(S.core.rules)?S.core.rules:[]).filter(r=>r&&[r.from,r.to,r.by].every(d=>d==null||PU_D.test(d)));
  const c=S.core;c.exams=c.exams||[];const oldHv=c.settings?.hv,oldCv=c.settings?.cv;c.settings=Object.assign(structuredClone(DEF.core.settings),c.settings);
  const orphan=c.files.filter(f=>!f.examId||!c.exams.some(e=>e.id===f.examId));
  if(orphan.length){let e=c.exams[0];
