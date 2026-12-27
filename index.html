@@ -558,6 +558,7 @@ label.chip:has(input:checked){background:var(--ink);color:var(--inkt);border-col
 .stgo:hover{transform:none;background:#f4f4f4}
 .sttm{border-width:4px;font:500 calc(var(--h)*.22)/1 Sora,sans-serif}
 .h3b .nowb,.now .nowb{font-weight:500}
+.h3x{all:unset;cursor:pointer;color:#fff;text-decoration:underline;text-underline-offset:3px;padding:6px 0}.h3x:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
 .nowl{border-radius:6px;font-weight:500;font-size:12px}
 .nowc{font-weight:500}
 /* numeri: stesse cifre larghe ovunque */
@@ -671,7 +672,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-27.10-prova';
+const APPV='2026-12-27.11-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -1845,7 +1846,7 @@ document.querySelectorAll('[data-pz]').forEach(b=>b.onclick=()=>{const z=clamp(M
 /* ref: apertura per consultare (un esercizio), non sposta il segnalibro */
 async function openPdf(id,page=0,ref=false){const f=fileById(id);let b=null;try{b=await pdfGet(id)}catch{}
  if(!b){toast(pvIn.has(id)?'Il PDF sta arrivando da iCloud':'PDF non trovato su questo '+DEVN+': allegalo di nuovo');return}
- const tm=ref?null:S.core.timer;if(tm)page=+tm.rd?.[id]||page||bookmark(id);
+ const tm=ref?null:S.core.timer;if(tm&&tm.rdl!==id){tm.rdl=id;save('core');if(location.hash==='#oggi')render()}if(tm)page=+tm.rd?.[id]||page||bookmark(id);
  if(MOBILE||tm)return openPdfPages(b,f?.name||'PDF',page,tm?id:null);
  pdfRd=null;$('#pdfpn').textContent='';$('#pdfe').hidden=$('#pdfz').hidden=true;$('#pdfpg').hidden=true;
  const fr=$('#pdff');fr.hidden=false;if(fr.dataset.u)URL.revokeObjectURL(fr.dataset.u);
@@ -2514,7 +2515,7 @@ const studyPages=ts=>ts.filter(k=>k.type==='studio').reduce((a,k)=>a+k.to-k.from
 const FLAME=`<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-4 1-7 1-9.5z" fill="#ff8a00"/><path d="M12 12c.6 2 2.5 2.6 2.5 4.6a2.5 2.5 0 0 1-5 0c0-1.3.8-2 1.5-2.6 0 .9.5 1.4 1 1.5-.3-1.4-.2-2.4 0-3.5z" fill="#ffd23f"/></svg>`;
 function ring(p,size=132){const r=size/2-10,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="12"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--hl)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.min(1,p))}" transform="rotate(-90 ${size/2} ${size/2})" style="transition:stroke-dashoffset .8s"/><text x="50%" y="50%" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#fff" font-family="Sora,sans-serif">${Math.round(Math.min(1,p)*100)}%</text></svg>`}
 /* ferma il cronometro e registra il compito su cui stavi lavorando */
-function stopTimer(){if(!S.core.timer)return;if($('#pdfv').classList.contains('on'))$('#pdfc').click();const tm=S.core.timer,rd=tm.rd&&typeof tm.rd==='object'?tm.rd:null,rf=rd&&fileById(tm.rdl)?tm.rdl:null;if(abbL())ABBG=true;/* la sessione già iniziata si può registrare */const m=Math.max(1,Math.round((Date.now()-tm.t)/60000)),h=new Date(tm.t).getHours(),day=dk(new Date(tm.t));S.core.timer=null;save('core');
+function stopTimer(){if(!S.core.timer)return;if($('#pdfv').classList.contains('on'))$('#pdfc').click();const tm=S.core.timer,rd=tm.rd&&typeof tm.rd==='object'?tm.rd:null,rf=fileById(tm.rdl)?tm.rdl:null;if(abbL())ABBG=true;/* la sessione già iniziata si può registrare */const m=Math.max(1,Math.round((Date.now()-tm.t)/60000)),h=new Date(tm.t).getHours(),day=dk(new Date(tm.t));S.core.timer=null;save('core');
  /* il compito si cerca nel giorno in cui hai premuto «Inizia» (anche se nel frattempo è passata la mezzanotte) */
  const[t0,d0]=tm.taskId?findTask(tm.taskId):[];const ts=S.plan.plan?.days.find(d=>d.date===today())?.tasks||[];
  const tk=tm.taskId&&t0&&!t0.done?t0:null;
@@ -2529,13 +2530,19 @@ function stopTimer(){if(!S.core.timer)return;if($('#pdfv').classList.contains('o
  /* cronometro libero: su cosa hai studiato lo scegli nella stessa finestra (proposto il primo compito con pagine) */
  const first=rf?todo.find(x=>!noPg(x.type)&&x.fileId===rf):todo.find(x=>!noPg(x.type));
  openLog({date:today(),min,hour:h,warn,timer:true,rd,choices:todo,taskId:first?.id||null,...(!first&&rf?{fileId:rf}:{})})}
+/* i materiali con PDF da leggere oggi: {f, n: pagina da cui riprendere}, uno per file */
+const rdList=ts=>{const L=[];for(const x of ts){const f=x.done||noPg(x.type)?null:fileById(x.fileId);if(f&&hasPdf(f)&&!L.some(y=>y.f===f))L.push({f,n:taskReach(x).next})}return L};
+function pickPdf(){const tm=S.core.timer,L=rdList(S.plan.plan?.days.find(d=>d.date===today())?.tasks||[]);if(!tm||!L.length)return;
+ $('#dlg').innerHTML=`<h2>Cosa leggi?</h2><div class="lpick">${L.map(x=>{const e=examById(x.f.examId);return `<button type="button" class="${tm.rdl===x.f.id?'on':''}" data-pp="${esc(x.f.id)}" data-n="${x.n}">${exDot(e)}<span><b>${esc(e?.name||'')}</b><small>${esc(x.f.name)} · da pag. ${+tm.rd?.[x.f.id]||x.n}</small></span></button>`}).join('')}</div><div class="row" style="margin-top:16px"><button type="button" id="ppx">Annulla</button></div>`;
+ $('#ov').classList.add('on');$('#ppx').onclick=closeDlg;$('#dlg').querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{closeDlg();openPdf(b.dataset.pp,+b.dataset.n)})}
+document.addEventListener('click',e=>{if(e.target.closest('[data-pickpdf]'))pickPdf()});
 /* riquadro rosso, a destra: «Inizia» che diventa il cronometro del compito */
 function startBox(tasks,tm){const run=tm?.taskId&&tasks.find(k=>k.id===tm.taskId&&!k.done),k=run||null,left=tasks.some(x=>!x.done);
  const name=k?esc(examById(k.examId)?.name||''):'',det=k?`${esc(tWhat(k))} · ${fmtMin(k.min)}`:'';
- /* il PDF da leggere: quello del compito in corso o del primo da fare */
- const pd=x=>x&&!x.done&&!noPg(x.type)&&fileById(x.fileId)&&hasPdf(fileById(x.fileId)),pk=tm?k?pd(k)?k:null:tasks.find(x=>pd(x)&&x.fileId===tm.rdl)||tasks.find(pd)||null:null;
- if(tm)return `<div class="h3f"><span class="sttm" data-tmr>00:00</span></div><p class="h3l">${k?`In corso: ${name}`:'Sessione in corso'}</p>${pk?`<p class="h3s">${k?'':esc(examById(pk.examId)?.name||'')+' '}da pag. ${+tm.rd?.[pk.fileId]||taskReach(pk).next}</p>`:k?'':'<p class="h3s">Premi «Ho finito» e scegli su cosa hai studiato</p>'}
-  <div class="h3b">${pk?`<button type="button" class="nowb" data-openpdf="${esc(pk.fileId)}" data-pdfpage="${taskReach(pk).next}">Apri PDF</button>`:''}<button type="button" class="nowb" data-nowend>Ho finito</button><button type="button" class="nowg" data-nowx title="Annulla il cronometro">Annulla</button></div>`;
+ /* il PDF da leggere: quello del compito in corso o già scelto; con più materie oggi lo sceglie lo studente (pickPdf) */
+ const R=tm?k?rdList([k]):rdList(tasks):[],cf=tm&&!k&&fileById(tm.rdl),cu=cf&&hasPdf(cf)?R.find(x=>x.f===cf)||{f:cf,n:bookmark(cf.id)}:R.length===1?R[0]:null,more=R.some(x=>x.f!==cu?.f);
+ if(tm)return `<div class="h3f"><span class="sttm" data-tmr>00:00</span></div><p class="h3l">${k?`In corso: ${name}`:'Sessione in corso'}</p>${cu?`<p class="h3s">${k?'':esc(examById(cu.f.examId)?.name||'')+' '}da pag. ${+tm.rd?.[cu.f.id]||cu.n}${more?' · <button type="button" class="h3x" data-pickpdf>Cambia</button>':''}</p>`:R.length?'<p class="h3s">Scegli quale materia leggere</p>':k?'':'<p class="h3s">Premi «Ho finito» e scegli su cosa hai studiato</p>'}
+  <div class="h3b">${cu?`<button type="button" class="nowb" data-openpdf="${esc(cu.f.id)}" data-pdfpage="${cu.n}">Apri PDF</button>`:R.length?'<button type="button" class="nowb" data-pickpdf>Apri PDF</button>':''}<button type="button" class="nowb" data-nowend>Ho finito</button><button type="button" class="nowg" data-nowx title="Annulla il cronometro">Annulla</button></div>`;
  if(!left)return `<div class="h3f"><button type="button" class="stgo" data-freego style="font-size:calc(var(--h)*.15)">Studia<br>ancora</button></div><p class="h3l">Tutto fatto per oggi</p><p class="h3s">Avvia il cronometro se continui</p>`;
  const rs=tasks.find(x=>!x.done&&!noPg(x.type)&&taskReach(x).got);
  return `<div class="h3f"><button type="button" class="stgo" data-freego>Inizia</button></div><p class="h3l">Cronometro</p><p class="h3s">${rs?`Riprendi ${esc(examById(rs.examId)?.name||'')} da pag. ${taskReach(rs).next}`:'Studia quello che vuoi: quando finisci scegli su cosa hai lavorato'}</p>`}
