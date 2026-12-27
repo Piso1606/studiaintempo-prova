@@ -444,27 +444,11 @@ a.btn.hlb{background:var(--hl);color:var(--hlink);border-color:var(--hl)}
 .leg2 span{display:inline-flex;align-items:center;gap:8px}
 .leg2 .ch{width:34px;height:16px;padding:0}.leg2 .lgp{display:inline-block;width:34px;height:16px;border-radius:6px;border:1px solid var(--line)}
 @media(max-width:700px){.cal2{gap:3px}.cc{min-height:64px;padding:3px;border-radius:8px}.cc .ch{height:9px;padding:0;font-size:0;border-radius:3px}.exb{font-size:9px;padding:0 3px}.cc .n{font-size:12px}.pzl{font-size:9px}.mk{width:14px;height:14px;font-size:9px}.cc.tod .n>span:first-child{padding:0 4px}}
-.guide .gstep{font-size:12.5px;font-weight:600;color:var(--hl)}
-.guide h2{margin:4px 0 8px}.guide p{margin:8px 0}.guide ul{margin:8px 0;padding-left:20px}.guide li{margin:3px 0}
-.gm{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0;display:grid;gap:8px}
-.gm .row{gap:8px;align-items:center}.gm button.sm{min-height:40px}.gm .grow{flex-wrap:wrap}
-.grng span{display:flex;justify-content:space-between;align-items:baseline}.grng b{font:600 22px Sora,sans-serif;font-variant-numeric:tabular-nums}
-.gwd,.gcs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.gwd{font-size:12px;color:var(--mut);text-align:center;margin-bottom:4px}
-.gc{min-height:44px;padding:3px 2px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--hl) var(--k,0%),var(--card));color:var(--ink);display:grid;align-content:space-between;justify-items:center;text-align:center;font-size:11px;line-height:1.2;font-weight:400;transition:background .3s}
-.gc i{font-style:normal;font-size:11px;color:var(--ink2)}.gc b{font-size:15px;font-variant-numeric:tabular-nums}.gc span{min-height:18px;max-width:100%;overflow:hidden}
-button.gc{cursor:pointer}.gc.gnow{border-color:var(--ink)}.gc.out{opacity:.35}.gc.ex{background:var(--brand);color:#fff;font-weight:600}.gc.ex i{color:#fff}
-.gc.pz{background:repeating-linear-gradient(135deg,var(--soft) 0 6px,transparent 6px 12px),var(--card)}
-.gc.full{background:color-mix(in srgb,var(--ok) 35%,var(--card))}.gc.part{background:color-mix(in srgb,var(--orange) 35%,var(--card))}
-.guide .gmsg{margin:4px 0 0;min-height:3em}
-.gses{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--dark);color:#fff;border-radius:12px;padding:12px 16px}.gses>div:first-child{display:grid}.gclk{font:600 26px Sora,sans-serif;font-variant-numeric:tabular-nums}
-.gsay{display:grid;gap:8px}.gsay button{text-align:left;justify-content:flex-start;white-space:normal}
-.gcard{min-height:130px;display:grid;gap:8px;place-content:center;justify-items:center;text-align:center;white-space:normal;padding:16px;border-radius:12px;background:var(--card);color:var(--ink)}.gcard b{font-size:18px}.gcard span{color:var(--ink2)}.gcard.on{border-color:var(--ok)}
-.gline{display:grid;grid-template-columns:repeat(8,1fr);font-size:12px;color:var(--ink2);text-align:center;margin-top:8px}.gline span{display:grid;justify-items:center;gap:4px;align-content:start;white-space:nowrap;min-height:36px}.gline i{width:10px;height:10px;border-radius:50%;background:var(--line)}.gline .a i{background:var(--ink)}.gline .b i{background:var(--hl);width:14px;height:14px;margin:-2px 0}
-.gtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gm .gtabs button{padding:0 4px;justify-content:center;text-align:center}
-.gses .row{flex-wrap:nowrap;gap:6px}.gm .gses .row button{padding:0 10px;white-space:nowrap}
-@media(max-width:700px){.gm{margin:12px -10px;padding:12px}.gc{padding:3px 0;font-size:10px;letter-spacing:-.01em}.gm .gtabs button{font-size:13px}.guide .gbtn:has([data-demo]) [data-gend]{order:-1;flex:1 0 100%}}
-.gdots{display:flex;gap:8px;justify-content:center;margin:16px 0 4px}.gdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.gdots i.on{background:var(--hl);width:20px;border-radius:99px}
-.guide .gbtn{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:12px}.guide .gbtn .sp{flex:1}
+body.tour{overflow:hidden}body.tour header{z-index:22}body.tour .demob{display:none}
+#tour{position:fixed;inset:0;z-index:21;overflow:hidden;touch-action:none}
+.tho{position:absolute;border-radius:18px;box-shadow:0 0 0 9999px rgba(8,9,12,.72),inset 0 0 0 2px var(--hl);transition:left .3s var(--ease),top .3s var(--ease),width .3s var(--ease),height .3s var(--ease)}
+.tca{position:absolute;width:min(400px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;box-shadow:0 18px 40px -12px rgba(0,0,0,.6)}
+.tca h2{font-size:20px;margin:0}.tca p{margin:8px 0 16px}.tca .tst{margin:0 0 4px;font-size:13px;color:var(--ink2)}.tca .row{gap:8px;flex-wrap:nowrap}
 .demob{max-width:1240px;margin:0 auto 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;border:1px dashed var(--orange);border-radius:14px;background:color-mix(in srgb,var(--orange) 10%,transparent);font-size:14px}.demob b{color:var(--orange)}.demob .sp{flex:1}
 .foot{max-width:1240px;margin:-50px auto 0;padding:0 max(4vw,16px) 32px;font-size:12.5px;color:var(--mut)}.foot a{color:var(--mut)}
 @media(max-width:700px){.foot{margin-top:calc(-86px - var(--sab,env(safe-area-inset-bottom)));padding-bottom:calc(88px + var(--sab,env(safe-area-inset-bottom)))}}
@@ -596,7 +580,6 @@ label.chip:has(input:checked){background:var(--ink);color:var(--inkt);border-col
 .cd.part{background:color-mix(in srgb,var(--orange) 14%,var(--card))}
 .day.today{background:var(--soft)}
 .gdots i.on{background:var(--ink)}
-.guide .gstep{color:var(--ink2);font-weight:500;font-size:13px}
 table.t th{font-weight:500}
 table.t tr.today td{background:var(--soft)}
 .foot{font-size:12px}
@@ -685,7 +668,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-color:color-mix(in 
    APPV va aggiornata a ogni pubblicazione: compare in fondo all'app e nei dettagli degli errori */
 /* app per Mac da scaricare (.dmg): vuoto = non offerta. La prova la mette (prova.py); l'ufficiale quando ci sarà l'account Apple */
 const MAC_DMG='';
-const APPV='2026-12-27.15-prova';
+const APPV='2026-12-27.16-prova';
 /* ---------- accesso su invito: codici firmati, controllati sul dispositivo (niente server) ---------- */
 const ACC_PUB={"kty":"EC","crv":"P-256","x":"1Qjez-KZVydL7jU_WySeOUP1LtVH2IdqSOWuPuY7nkE","y":"jb2OCkI_DwFdw0ZHDykQX9UziRTq30UFLY7gSR6jeCM"},ACC_MAIL='info@studiaintempo.it',ACC_K='prova-quaderno-accesso';
 const ACC_REVOKED=['67696546','704b64b4','9ef9c051'];/* numeri dei codici bloccati (colonna «numero» di elenco-codici.csv) */
@@ -766,7 +749,9 @@ const S={core:structuredClone(DEF.core),plan:structuredClone(DEF.plan),logs:stru
 const LS='prova-quaderno-studio-v1';
 let WIPED=false; /* dopo «Azzera l'app» non si salva più niente fino alla riapertura */
 let NV=null; /* iCloud acceso su questo dispositivo (vedi «iCloud» più sotto); null = spento */
-function lsSave(){if(WIPED)return;if(NV)nvTouch();try{localStorage.setItem(LS,JSON.stringify(S))}catch{setSync('Spazio pieno: fai un backup')}}
+/* TOUR: guida aperta; con TOUR.snap in memoria c'è l'esempio e non si scrive niente */
+let TOUR=null;
+function lsSave(){if(WIPED||TOUR?.snap)return;if(NV)nvTouch();try{localStorage.setItem(LS,JSON.stringify(S))}catch{setSync('Spazio pieno: fai un backup')}}
 function lsLoad(){try{const v=JSON.parse(localStorage.getItem(LS));if(v)for(const k of ['core','plan','logs'])if(v[k])S[k]=Object.assign(structuredClone(DEF[k]),v[k])}catch{}}
 let undoLive=false;
 function save(k){abbGuard();lsSave();/* dopo un'altra modifica «Annulla» non è più sicuro: lo tolgo */if(undoLive){undoLive=false;const t=$('#toast');if(t.classList.contains('act')){clearTimeout(toast.t);t.classList.remove('on','act')}}}
@@ -2325,7 +2310,7 @@ async function nvSync(){if(!NV||LOCKED||WIPED||isDemo())return;if(nvRun){nvAgain
   if(NV.primo){if(r.mancano){later=true;return}
    const dup=nvDup(docs);if(dup.length){if(nvDopo)return;if(nvBusy())later=true;else nvAsk(docs,dup);return}}
   nvDiff();const W=nvWin(docs),nuovo=!nvLive()&&docs.some(d=>Object.keys(d.items).some(k=>/^(exams|logs|lbrow)\//.test(k)&&d.items[k].length>1));
-  if(W.ch.length&&nuovo&&$('#ov').classList.contains('on')&&$('#dlg .guide'))closeDlg();   /* dispositivo nuovo: arrivano i dati, la guida non serve */
+  if(W.ch.length&&nuovo&&TOUR)tourEnd();   /* dispositivo nuovo: arrivano i dati, la guida non serve */
   if(W.ch.length&&nvBusy())later=true;   /* si sta scrivendo o c'è una finestra aperta: le modifiche degli altri aspettano */
   else if(W.ch.length){nvCopy(W);undoLive=false;$('#toast').classList.contains('act')&&$('#toast').classList.remove('on','act');abbFree(()=>{n=nvApply(docs,Date.now(),W);lsSave()});clearTimeout(nvT);if(nuovo&&nvLive())toast('Ho ritrovato i tuoi dati in iCloud')}
   else nvApply(docs,Date.now(),W);
@@ -2707,7 +2692,7 @@ function openReady(eid){const e=examById(eid);if(!e)return;const r=readiness(e);
  $('#dlg').querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>{const w=arRoutes(e).find(x=>x.t===b.dataset.route);if(!w?.acts||abbAsk())return;closeDlg();withUndo('Fatto: piano ricalcolato',()=>{applyActions(w.acts);changed()})})}
 function vOggi(){
  const P=S.plan.plan,t=today(),s=stats();
- if(!S.core.exams.length)return `<div class="hero empty"><h1>Inizia aggiungendo un esame</h1><p>In Piano aggiungi ogni esame con la sua data e i materiali da cui studi.<br>Il calendario con le pagine al giorno per ogni materia si crea da solo.</p><p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn hlb" href="#piano">Aggiungi il primo esame</a><button type="button" data-demo>Prova con un esempio</button><button type="button" data-guide>Guida interattiva</button></p></div>`;
+ if(!S.core.exams.length)return `<div class="hero empty"><h1>Inizia aggiungendo un esame</h1><p>In Piano aggiungi ogni esame con la sua data e i materiali da cui studi.<br>Il calendario con le pagine al giorno per ogni materia si crea da solo.</p><p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn hlb" href="#piano">Aggiungi il primo esame</a><button type="button" data-demo>Prova con un esempio</button><button type="button" data-guide>Fai un giro dell'app</button></p></div>`;
  const day=P?.days.find(d=>d.date===t);const tasks=mainT(day?.tasks||[]),rv=optT(day?.tasks||[]);
  const studyP=studyPages(tasks),nDone=tasks.filter(k=>k.done).length;
  const mins=tasks.reduce((a,k)=>a+k.min,0),doneMin=S.logs.logs.filter(l=>l.date===t).reduce((a,l)=>a+l.min,0);
@@ -3072,7 +3057,7 @@ function impPage(k){const st=S.core.settings,cur=st.theme||'rosso',b=bkInfo();
  if(k==='pdf')return pvBox();
  if(k==='backup')return `<p class="bkst ${b.due?'due':''}">${b.t}${b.due?': è il momento di farne uno':''}</p><button type="button" class="hl" data-bkdl>Scarica il backup</button>
  <p class="sm mut" style="margin:12px 0 8px">${NV?'I dati sono anche nel tuo iCloud e sugli altri tuoi dispositivi, ma un\'eliminazione vale ovunque: il backup ti permette di tornare indietro.':`I dati stanno solo su questo ${DEVN}: il backup serve a non perderli.`} Contiene tutto tranne i PDF, che si ricaricano a parte.</p>${row('data-bkimp','Importa un backup','Da un file o da un testo copiato')}${nvLine()}`;
- return `${row('data-guide','Guida','Impara provando, su un piano finto')}${row('data-gloss',"Le parole dell'app",'Cosa vogliono dire compito, sessione, ripasso')}
+ return `${row('data-guide','Guida','Un giro nelle pagine dell\'app')}${row('data-gloss',"Le parole dell'app",'Cosa vogliono dire compito, sessione, ripasso')}
  <a class="setl" href="mailto:${ACC_MAIL}?subject=${encodeURIComponent('In Tempo, versione '+APPV)}"><span>Scrivi all'assistenza<small>${ACC_MAIL}</small></span>${CHEV}</a>
  <a class="setl" href="privacy.html"><span>Privacy e termini</span>${CHEV}</a>
  <p class="sm mut" style="margin:12px 0 0">In Tempo, versione ${APPV}</p>`}
@@ -3844,75 +3829,65 @@ function bindLib(v){const set=(k,x)=>{S.core.libretto={...lbFix(S.core.libretto)
  sc.oninput=()=>{const n=+sc.value;lbSim.cfu=Number.isInteger(n)&&n>=1&&n<=60?n:0;lbSim.k='';if(sk)sk.value='';out()};
  sv.oninput=()=>{lbSim.v=+sv.value;sv.style.setProperty('--p',lbP());sv.setAttribute('aria-valuetext',lbV(lbSim.v===31?'L':lbSim.v));out()}}
 
-/* ---------- guida al primo avvio ---------- */
+/* ---------- guida: un giro nelle pagine vere ---------- */
+/* (2026-12-27, chiesta dall'utente) a ogni «Avanti» apre la pagina giusta e illumina la parte di cui parla. Durante il giro l'app non si tocca (inert).
+   Chi non ha esami lo fa sui dati dell'esempio, solo in memoria: con TOUR.snap lsSave non scrive niente e alla fine torna tutto com'era */
 const GK='prova-quaderno-guida-vista';
-/* guida interattiva (2026-12-27, chiesta dall'utente): si impara provando su un piano finto (GT), che non tocca mai S né i dati salvati.
-   Lo stesso calendario in piccolo passa da un passo all'altro e cambia a ogni gesto. Attributi data-g…: mai data-tm o data-tmr, che muovono il cronometro vero */
-let GT=null,gtInt=0;
-const GEX='Fisiologia',gtNew=()=>({i:0,pg:240,gg:21,got:null,pz:[],goal:null,ok:{},tm:0,t0:0,run:false,end:false,say:null,flip:false,mem:null,tab:null,msg:''});
-/* piano finto: pagine uguali ogni giorno fino a tre giorni prima dell'esame (o all'obiettivo), poi due giorni di ripasso */
-function gtPlan(g=GT){const t=today(),ex=addD(t,g.gg),last=g.goal||addD(ex,-3),D=[];for(let d=t;d<=last;d=addD(d,1))if(!g.pz.includes(d))D.push(d);
- const by={},rest=g.got==null?D:D.filter(d=>d!==t),n=g.pg-(g.got||0),q=Math.floor(n/rest.length),r=n%rest.length;rest.forEach((d,i)=>by[d]=q+(i<r?1:0));
- if(g.got!=null)by[t]=g.got;return{t,ex,last,by,day:Math.ceil(n/rest.length),n:rest.length,end:D[D.length-1]}}
-const gtQ=()=>gtPlan({...GT,got:null,pz:[],goal:null}).by[today()];
-function gtCal(pick){const P=gtPlan(),a=addD(P.t,-wdi(P.t)),z=addD(P.ex,6-wdi(P.ex)),mx=Math.max(...Object.values(P.by)),c=[];
- for(let d=a;d<=z;d=addD(d,1)){const n=P.by[d],now=d===P.t,pz=GT.pz.includes(d),ex=d===P.ex,rip=d<P.ex&&d>=addD(P.ex,-2),fin=now&&GT.got!=null,can=pick&&d>P.t&&d<=P.last;
-  const w=ex?'esame':pz?'pausa':rip?'ripasso':n?`${n} pagine${fin?' fatte':''}`:'libero',tx=ex?'Esame':pz?'pausa':rip?'ripasso':n!=null?`<b>${n}</b>`:'';
-  const cl=`gc${now?' gnow':''}${pz?' pz':''}${ex?' ex':''}${d<P.t||d>P.ex?' out':''}${fin?GT.got>=gtQ()?' full':' part':''}`,st=n?` style="--k:${Math.round(12+38*n/mx)}%"`:'',lb=`${fmtD(d,{weekday:'long',day:'numeric',month:'long'})}: ${w}`;
-  const in_=`<i>${pd(d).getDate()}${fin?GT.got>=gtQ()?' ✓':' ½':''}</i><span>${tx}</span>`;
-  c.push(can?`<button type="button" class="${cl}"${st} data-gd="${d}" aria-pressed="${pz}" aria-label="${esc(lb)}">${in_}</button>`:`<div class="${cl}"${st} role="img" aria-label="${esc(lb)}">${in_}</div>`)}
- return `<div class="gcal"><div class="gwd" aria-hidden="true">${WD.map(w=>`<span>${w}</span>`).join('')}</div><div class="gcs">${c.join('')}</div></div>`}
-const gtBtn=(k,v,l,on)=>`<button type="button" class="sm${on?' hl':''}" data-g="${k}" data-v="${esc(v)}" aria-pressed="${!!on}">${esc(l)}</button>`;
-const gtMsg=d=>`<p class="gmsg" role="status">${GT.msg||d}</p>`;
-/* le frasi del passo «Dillo al calendario» sono capite anche dal calendario vero */
-function gtSays(){const P=gtPlan({...GT,pz:GT.say0||GT.pz,goal:null}),t=today(),f=Object.keys(P.by).filter(d=>d>t).sort()[0],g=addD(P.ex,-7);
- return[{k:'no',d:f,l:f===addD(t,1)?'Domani non studio':`${arI(f).replace(/^./,c=>c.toUpperCase())} non studio`},{k:'goal',d:g,l:`Voglio finire ${GEX} entro ${arI(g)}`},{k:'when',l:`Quando finisco ${GEX}?`}]}
-const GTAB=[['Oggi','I compiti di oggi e il cronometro.'],['Calendario','Tutto il piano, giorno per giorno. Sotto il mese c\'è «Dillo al calendario».'],['Piano','Qui aggiungi esami, PDF e libri. Se hai già studiato delle pagine, scrivilo: il piano parte da lì.'],['Andamento','Come stai andando, e il libretto con voti, CFU e media.'],['Città',`Ogni ${CPP} pagine si accende un isolato di una città vera.`],
- ['Impostazioni',`L'ingranaggio in alto. ${APPLE?'I dati restano sui tuoi dispositivi e nel tuo iCloud':`I dati restano solo su questo ${DEVN}`}: ogni settimana scarica il backup.`]];
-const GUIDE=[
- {k:'piano',t:'Crea un piano di prova',p:'Sposta le pagine e cambia la data: il calendario si riempie da solo.',b:()=>`<label class="grng"><span>Pagine da studiare <b id="gpn">${GT.pg}</b></span><input type="range" min="100" max="500" step="20" value="${GT.pg}" data-gr style="--p:${(GT.pg-100)/400}" aria-label="Pagine da studiare"></label>
-  <div class="row grow"><span>Settimane all'esame</span><span class="sp"></span>${[14,21,28].map(n=>gtBtn('gg',n,n/7,GT.gg===n)).join('')}</div><div id="gcal">${gtCal()}</div><div id="gmsg">${gtMsg(gtDay())}</div>`},
- {k:'studio',t:'Studia la tua parte di oggi',p:()=>GT.end?'Fin dove sei arrivato? Prova più risposte.':'Premi inizio e, quando vuoi, fine.',b:()=>{const q=gtQ(),b=(k,l,d,off)=>`<button type="button" data-g="tm" data-v="${k}" aria-label="${l}" title="${l}"${off?' disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></button>`;
-  return `<div class="gses"><div><b>${GEX}</b><span class="sm">${q} pagine per oggi</span></div>${GT.end?`<div class="row grow">${gtBtn('got',Math.round(q/2),`Metà: ${Math.round(q/2)}`,GT.got===Math.round(q/2))}${gtBtn('got',q,`Tutte: ${q}`,GT.got===q)}${gtBtn('got',q+10,`Di più: ${q+10}`,GT.got===q+10)}</div>`
-   :`<span class="gclk" id="gclk">${tmTxt(gtMs())}</span><div class="tmc">${b('go','Inizio','<path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/>',GT.run)}${b('pause','Pausa','<rect x="5.5" y="4" width="4.5" height="16" rx="1.2"/><rect x="14" y="4" width="4.5" height="16" rx="1.2"/>',!GT.run)}${b('end','Fine','<rect x="5" y="5" width="14" height="14" rx="2.2"/>',!GT.run&&!GT.tm)}</div>`}</div>${gtCal()}${gtMsg(GT.end?'Il resto del piano si adatta a quello che hai fatto.':'Qui il tempo corre: un secondo vale cinque minuti.')}`}},
- {k:'pausa',t:'Un giorno non puoi studiare?',p:'Tocca un giorno nel calendario per metterlo in pausa. Toccalo di nuovo per toglierla.',b:()=>gtCal(true)+gtMsg(gtDay())},
- {k:'dillo',t:'Oppure dillo al calendario',p:'Tocca una frase. Nell\'app scrivi con parole tue.',b:()=>`<div class="gsay">${gtSays().map(x=>gtBtn('say',x.k,x.l,GT.say===x.k)).join('')}</div>${gtCal()}${gtMsg(gtDay())}`},
- {k:'ricorda',t:'Ripassa prima di dimenticare',p:()=>GT.flip?'Quanto ricordavi? Tocca una risposta.':'Prova a rispondere, poi gira la carta.',b:()=>`<button type="button" class="gcard${GT.flip?' on':''}" data-g="flip" data-v="1"><span class="sm">${GT.flip?'Risposta':'Domanda'}</span><b>${GT.flip?'Il nodo del seno, nell\'atrio destro':'Da dove parte il battito del cuore?'}</b>${GT.flip?'':'<span class="sm">Tocca per girare</span>'}</button>
-  ${GT.flip?`<div class="row grow">${[[1,'Poco'],[3,'Abbastanza'],[7,'Bene']].map(([n,l])=>gtBtn('mem',n,l,GT.mem===n)).join('')}</div><div class="gline" aria-hidden="true">${Array.from({length:8},(_,n)=>`<span class="${n===0?'a':n===GT.mem?'b':''}"><i></i>${n===0?'oggi':n===GT.mem?n===1?'domani':`tra ${n}`:''}</span>`).join('')}</div>${gtMsg('Meno ricordi, prima ritorna.')}`:''}`},
- {k:'dove',t:'Dove trovi tutto',p:'Tocca le voci del menu.',b:()=>`<div class="gtabs">${GTAB.map(([l],n)=>gtBtn('tab',n,l,GT.tab===n)).join('')}</div>${gtMsg('Cinque pagine e le impostazioni.')}`}];
-const gtDay=()=>{const P=gtPlan();return `<b>${P.day} pagine al giorno</b>, e finisci ${arI(P.end)}.`};
-const gtMs=()=>(GT.tm+(GT.run?Date.now()-GT.t0:0))*300;
-function gtTick(){clearInterval(gtInt);if(GT?.run)gtInt=setInterval(()=>{const c=$('#gclk');if(!c||!$('#ov').classList.contains('on')){clearInterval(gtInt);return}c.textContent=tmTxt(gtMs())},200)}
-/* ogni gesto: cambia il piano finto, dice cosa è successo e accende «Avanti» */
-function gtDo(k,v){const was=gtPlan().day,cmp=()=>{const n=gtPlan().day;return n===was?`Restano <b>${n} pagine al giorno</b>.`:`Da ${was} a <b>${n} pagine al giorno</b>.`};let ok=true;GT.msg='';
- if(k==='gg')Object.assign(GT,{gg:+v,got:null,pz:[],goal:null,say0:null,say:null,end:false,run:false,tm:0});
- else if(k==='tm'){ok=false;if(v==='go'){GT.t0=Date.now();GT.run=true}else{if(GT.run)GT.tm+=Date.now()-GT.t0;GT.run=false;if(v==='end')GT.end=true}}
- else if(k==='got'){const q=gtQ();GT.got=null;const a=gtPlan().day;GT.got=+v;const n=gtPlan().day;GT.msg=GT.got<q?`Nessun problema: le pagine rimaste si dividono sugli altri giorni. Da domani <b>${n} al giorno</b>${n>a?` invece di ${a}`:''}.`:GT.got>q?`Sei avanti: da domani <b>${n} al giorno</b>${n<a?` invece di ${a}`:''}.`:`Giornata completa ✓ Da domani ancora <b>${n} al giorno</b>.`}
- else if(k==='day'){const on=GT.pz.includes(v);if(!on&&gtPlan().n<=4){GT.msg='Restano pochi giorni: togli prima un\'altra pausa.';ok=false}else{GT.pz=on?GT.pz.filter(x=>x!==v):[...GT.pz,v];GT.msg=(on?'Pausa tolta. ':'Le sue pagine passano agli altri giorni. ')+cmp()}}
- else if(k==='say'){GT.say0=GT.say0||[...GT.pz];const x=gtSays().find(y=>y.k===v);GT.pz=[...GT.say0];GT.goal=null;const a=gtPlan().day;if(v==='no')GT.pz.push(x.d);if(v==='goal'){GT.goal=x.d;GT.pz=GT.pz.filter(d=>d<x.d||d>x.d)}GT.say=v;const P=gtPlan();
-  GT.msg=v==='when'?`A questo ritmo finisci ${GEX} <b>${arI(P.end)}</b>.`:`Fatto: da ${a} a <b>${P.day} pagine al giorno</b>.`}
- else if(k==='flip'){GT.flip=!GT.flip;GT.mem=null;ok=false}
- else if(k==='mem'){GT.mem=+v;GT.msg=GT.mem===1?'Torna <b>domani</b>, così la fissi.':`Torna <b>tra ${v} giorni</b>.`}
- else if(k==='tab'){GT.tab=+v;GT.msg=GTAB[v][1]}
- if(ok)GT.ok[GUIDE[GT.i].k]=1;gtDraw(k==='day'?`[data-gd="${v}"]`:`[data-g="${k}"][data-v="${v}"]`);gtTick()}
-function gtDraw(foc){const i=GT.i,g=GUIDE[i],last=i===GUIDE.length-1,empty=!S.core.exams.length,D=$('#dlg'),y=D.scrollTop,pri=GT.ok[g.k]?'pri':'';
- D.innerHTML=`<div class="guide"><div class="gstep">${i+1} di ${GUIDE.length} · prova libera, i tuoi dati non cambiano</div><h2>${g.t}</h2><p>${typeof g.p==='function'?g.p():g.p}</p><div class="gm">${g.b()}</div>
- <div class="gdots" aria-hidden="true">${GUIDE.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>
- <div class="gbtn">${i?`<button type="button" data-gp="${i-1}">← Indietro</button>`:`<button type="button" class="ghost" data-gx>Salta</button>`}<span class="sp"></span>
- ${last?`${empty?'<button type="button" data-demo>Prova con un esempio</button>':''}<button type="button" class="pri" data-gend>${empty?'Aggiungi il primo esame':'Ho capito'}</button>`:`<button type="button" class="${pri}" data-gp="${i+1}">Avanti →</button>`}</div></div>`;
- D.scrollTop=foc?y:0;const f=foc&&D.querySelector(foc);(f&&!f.disabled?f:foc?D.querySelector('.gm button:not(:disabled)'):D.querySelector('[data-gp="'+(i+1)+'"],[data-gend]'))?.focus({preventScroll:true})}
-function openGuide(i=0){i=clamp(i,0,GUIDE.length-1);try{localStorage.setItem(GK,today())}catch{}
- if(!GT||!$('#ov').classList.contains('on')||!$('#dlg .guide'))GT=gtNew();
- if(GT.run){GT.tm+=Date.now()-GT.t0;GT.run=false}
- if(GUIDE[i].k!=='dillo'&&GT.say0){GT.pz=GT.say0;GT.say0=GT.say=GT.goal=null}
- GT.i=i;GT.msg='';$('#ov').classList.add('on');gtDraw()}
-document.addEventListener('input',e=>{if(!e.target.matches?.('[data-gr]'))return;Object.assign(GT,{pg:+e.target.value,got:null,pz:[],goal:null,say0:null,say:null,end:false,run:false,tm:0,msg:''});GT.ok.piano=1;
- e.target.style.setProperty('--p',(GT.pg-100)/400);$('#gpn').textContent=GT.pg;$('#gcal').innerHTML=gtCal();$('#gmsg').innerHTML=gtMsg(gtDay());$('#dlg [data-gp="1"]')?.classList.add('pri')});
-document.addEventListener('click',e=>{const g=e.target.closest('#dlg [data-g],#dlg [data-gd]');if(g&&GT)g.dataset.gd?gtDo('day',g.dataset.gd):gtDo(g.dataset.g,g.dataset.v)});
+const tPan=q=>()=>$('#view '+q)?.closest('.pan');
+const GIRO=[
+ {h:'oggi',q:'.hero',t:'La tua giornata',p:'Quante pagine fare oggi e quante ne hai già fatte. Il conto lo fa l\'app.'},
+ {h:'oggi',q:()=>$('#view .hero .tmc')?.closest('.h3c'),t:'Il cronometro',p:'Inizio, pausa e fine. Quando finisci scrivi a che pagina sei arrivato.'},
+ {h:'oggi',q:tPan('#logb'),t:'I compiti di oggi',p:'Le pagine da fare per ogni materia. Se ne fai meno o di più, il piano si sistema da solo.'},
+ {h:'oggi',q:tPan('.prg'),t:'A che punto sei',p:'Per ogni esame: quanto hai letto, quanti giorni mancano e se sei in linea.'},
+ {h:'calendario',q:'.calm',t:'Tutto il piano, giorno per giorno',p:'Ogni colore è una materia. Trovi anche gli esami, le pause e i giorni fatti.',in:()=>{calSel=today();calM=today().slice(0,8)+'01';if(+today().slice(8)>20)calM=addD(calM,32).slice(0,8)+'01'}},
+ {h:'calendario',q:'.askai',t:'Dillo al calendario',p:'Scrivi come parli: «domani non studio», oppure «voglio finire entro il 20». Il piano cambia subito.'},
+ {h:'calendario',q:'#daydet',t:'Il giorno che hai scelto',p:'Tocca un giorno nel mese: qui vedi cosa c\'è da fare e puoi metterlo in pausa.',in:()=>{calM=calSel.slice(0,8)+'01'}},
+ {h:'piano',q:tPan('#nex'),t:'Aggiungi i tuoi esami',p:'Materia, data e pagine, oppure il PDF. Se hai già studiato una parte, scrivila in «Altro».',in:()=>KEEP.add('newex')},
+ {h:'piano',q:'.exc',t:'Le tue materie',p:'Tocca una materia per aprirla: dentro ci sono i libri, i PDF e i capitoli.'},
+ {h:'flashcard',q:'.fch',t:'Le flashcard',p:'Crei le carte di ogni capitolo e l\'app te le ripropone prima che le dimentichi.'},
+ {h:'andamento',q:tPan('#cum'),t:'Come stai andando',p:'Le pagine studiate confrontate con quelle previste dal piano.'},
+ {h:'libretto',q:'.hero',t:'Il tuo libretto',p:'Voti e CFU: la media e la base di laurea si calcolano da sole.'},
+ {h:'citta',q:'.pan',t:'La tua città',p:`Ogni ${CPP} pagine dei compiti si accende un isolato di una città vera.`},
+ {h:'impostazioni',q:'.imp',t:'Impostazioni',p:`Dall'ingranaggio in alto cambi colori e ritmo e fai il backup. ${APPLE?'I dati restano sui tuoi dispositivi e nel tuo iCloud':`I dati restano solo su questo ${DEVN}`}.`}];
+function openGuide(){if(TOUR||LOCKED)return;try{localStorage.setItem(GK,today())}catch{}
+ closeDlg();const w=document.createElement('div');w.id='tour';w.innerHTML='<div class="tho" aria-hidden="true"></div><section class="tca" role="dialog" aria-modal="true" aria-labelledby="ttl"></section>';document.body.append(w);
+ TOUR={i:-1,w,back:location.hash||'#oggi',nex:KEEP.has('newex'),cal:[calM,calSel],snap:null};
+ document.body.classList.add('tour');document.querySelectorAll('header,#view,.foot').forEach(x=>x.inert=true);
+ w.addEventListener('wheel',e=>e.preventDefault(),{passive:false});w.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+ w.onclick=e=>{const b=e.target.closest('[data-tour]')?.dataset.tour;if(b==='x')tourEnd();else if(b==='new')tourEnd('#piano');else if(b)tourGo(TOUR.i+(b==='next'?1:-1))};
+ TOUR.int=setInterval(tourPlace,150);
+ if(S.core.exams.length)tourGo(0);else tourCard('Benvenuto in In Tempo','Un giro veloce nelle pagine dell\'app, con esami di esempio. Poi aggiungi i tuoi.')}
+function tourCard(t,p){const i=TOUR.i,g=GIRO[i],last=i===GIRO.length-1,c=TOUR.w.querySelector('.tca');
+ c.innerHTML=`${g?`<p class="tst">${PGN[g.h]} · ${i+1} di ${GIRO.length}</p>`:''}<h2 id="ttl">${t}</h2><p>${p}</p><div class="row">${last?'':'<button type="button" class="ghost" data-tour="x">Salta</button>'}<span class="sp"></span>${i>0?'<button type="button" data-tour="prev" aria-label="Indietro">←</button>':''}${last?TOUR.snap?'<button type="button" class="pri" data-tour="new">Aggiungi il primo esame</button>':'<button type="button" class="pri" data-tour="x">Fine</button>':`<button type="button" class="pri" data-tour="next">${g?'Avanti →':'Inizia'}</button>`}</div>`;
+ tourPlace(true);c.querySelector('.pri').focus({preventScroll:true})}
+function tourGo(i){if(!TOUR)return;const dir=i>=TOUR.i?1:-1;
+ if(!S.core.exams.length){TOUR.snap=JSON.stringify({core:S.core,plan:S.plan,logs:S.logs});loadDemo(true);
+  /* Roma già accesa a metà, per far vedere la mappa: 100 isolati finti, rimessi in proporzione su quelli veri (citySim, mappa «conv») */
+  S.core.city={id:'roma',from:today(),seen:[],skip:[],base:{v:'giro',own:Array.from({length:100},(_,k)=>k<32?'demo_a':k<52?'demo_b':null),ex:{}}};cityLoad('roma')}
+ for(;i>=0&&i<GIRO.length;i+=dir){const g=GIRO[i];if(!TOUR.nex)KEEP.delete('newex');g.in?.();history.replaceState(null,'','#'+g.h);render();if(tourEl(g))break}
+ if(i<0||i>=GIRO.length)return tourEnd();
+ TOUR.i=i;const el=tourEl(GIRO[i]);scrollTo(0,Math.max(0,el.getBoundingClientRect().top+scrollY-tourTop()-12));tourCard(GIRO[i].t,GIRO[i].p)}
+const tourEl=g=>typeof g.q==='function'?g.q():$('#view '+g.q);
+const tourTop=()=>$('header').getBoundingClientRect().bottom,tourBot=()=>{const n=$('#nav').getBoundingClientRect();return n.top>innerHeight/2?n.top:innerHeight};
+/* il riquadro sta sotto la parte illuminata, o sopra; se non c'è posto la parte illuminata si accorcia (telefono) o il riquadro va nell'angolo (computer) */
+function tourPlace(now){if(!TOUR)return;const h=TOUR.w.querySelector('.tho'),c=TOUR.w.querySelector('.tca'),g=GIRO[TOUR.i],el=g&&tourEl(g),W=innerWidth,T=tourTop()+8,B=tourBot()-8,ch=c.offsetHeight,cw=c.offsetWidth;let x=(W-cw)/2,y=(innerHeight-ch)/2,k='none';
+ if(el){const r=el.getBoundingClientRect(),l=Math.max(6,r.left-6),t=Math.max(T-4,r.top-6),rt=Math.min(W-6,r.right+6);let b=Math.min(B,r.bottom+6);
+  x=clamp(l,12,W-cw-12);
+  if(b+12+ch<=B)y=b+12;else if(t-12-ch>=T)y=t-12-ch;else if(W<=700){b=Math.max(t+60,B-ch-12);y=b+12}else{x=Math.max(12,rt-cw-20);y=B-ch-12}
+  k=[l,t,rt-l,b-t].map(Math.round).join()}
+ const s=k+'|'+Math.round(x)+','+Math.round(y);if(s===TOUR.s&&now!==true)return;TOUR.s=s;
+ if(k==='none')h.style.cssText='left:50%;top:50%;width:0;height:0';else{const[a,b,w,z]=k.split(',');h.style.cssText=`left:${a}px;top:${b}px;width:${w}px;height:${z}px`}
+ c.style.left=Math.round(x)+'px';c.style.top=Math.round(y)+'px'}
+function tourEnd(to){if(!TOUR)return;const T=TOUR;clearInterval(T.int);T.w.remove();document.body.classList.remove('tour');document.querySelectorAll('header,#view,.foot').forEach(x=>x.inert=false);if(!T.nex)KEEP.delete('newex');
+ TOUR=null;[calM,calSel]=T.cal;if(T.snap){const d=JSON.parse(T.snap);S.core=d.core;S.plan=d.plan;S.logs=d.logs;clearTimeout(toast.t);$('#toast').classList.remove('on','act');if(!abbDemo())abbKeep()}
+ if(to!==false)history.replaceState(null,'',to||T.back);render();scrollTo(0,0);if(T.snap){if(NV)nvTouch(300);else nvAuto()}
+ if(to==='#piano')$('#nex [name=name]')?.focus()}
+addEventListener('hashchange',()=>tourEnd(false));
+document.addEventListener('keydown',e=>{if(!TOUR)return;if(e.key==='Escape'){e.stopImmediatePropagation();tourEnd()}else if(e.key==='ArrowRight'&&TOUR.i<GIRO.length-1)tourGo(TOUR.i+1);else if(e.key==='ArrowLeft'&&TOUR.i>0)tourGo(TOUR.i-1)},true);
 
 /* ---------- esempio da esplorare ---------- */
 const isDemo=()=>S.core.exams.some(e=>String(e.id).startsWith('demo_'));
-function loadDemo(){if(S.core.exams.length&&!isDemo()){toast('Hai già i tuoi esami: l\'esempio serve solo per iniziare');return}
+function loadDemo(giro){if(S.core.exams.length&&!isDemo()){toast('Hai già i tuoi esami: l\'esempio serve solo per iniziare');return}
  const t=today(),ol=(names,step)=>names.map((n,i)=>({t:n,p:1+i*step}));
  S.core.exams=[{id:'demo_a',name:'Fisiologia (esempio)',date:addD(t,40),color:COLS[0],pph:null},{id:'demo_b',name:'Anatomia (esempio)',date:addD(t,58),color:COLS[1],pph:null}];
  S.core.files=[{id:'demo_fa',examId:'demo_a',name:'Manuale di Fisiologia',pages:420,pre:60,outline:ol(['Cellula e membrane','Muscolo','Cuore','Circolazione','Respiro','Rene','Digerente','Endocrino'],52),diff:2,asset:null,added:t},
@@ -3923,7 +3898,7 @@ function loadDemo(){if(S.core.exams.length&&!isDemo()){toast('Hai già i tuoi es
  S.logs.logs=[{id:'demo_l1',date:addD(t,-2),type:'studio',fileId:'demo_fa',pages:10,from:61,to:70,min:85,focus:4,comp:4,note:'',hour:10,taskId:null},
   {id:'demo_l2',date:addD(t,-1),type:'studio',fileId:'demo_fa',pages:12,from:71,to:82,min:95,focus:3,comp:4,note:'',hour:16,taskId:null}];
  if(!LB().rows.length)S.core.libretto={...LB(),rows:[['Istologia',8,28,-300],['Biochimica',12,26,-190],['Genetica',6,'L',-150],['Inglese',3,'I',-120]].map(([n,cfu,v,d],i)=>({id:'demo_v'+i,name:n+' (esempio)',cfu,v,date:addD(t,d),examId:null})).concat({id:'demo_v9',name:'Fisiologia (esempio)',cfu:12,v:null,date:null,examId:'demo_a'})};
- S.core.aiLast=null;closeDlg();save('logs');changed();location.hash='#oggi';toast('Esempio pronto: esplora pure, poi cancellalo dal riquadro arancio')}
+ S.core.aiLast=null;closeDlg();save('logs');regen();if(giro)return;save('core');render();location.hash='#oggi';toast('Esempio pronto: esplora pure, poi cancellalo dal riquadro arancio')}
 function clearDemo(){const ex=new Set(S.core.exams.filter(e=>String(e.id).startsWith('demo_')).map(e=>e.id));const fs=new Set(S.core.files.filter(f=>ex.has(f.examId)).map(f=>f.id));
  S.core.exams=S.core.exams.filter(e=>!ex.has(e.id));S.core.files=S.core.files.filter(f=>!fs.has(f.id));S.core.rules=(S.core.rules||[]).filter(r=>!ex.has(r.examId));
  S.core.libretto={...LB(),rows:LB().rows.filter(r=>!r.id.startsWith('demo_')&&!String(r.examId||'').startsWith('demo_'))};
@@ -3931,20 +3906,17 @@ function clearDemo(){const ex=new Set(S.core.exams.filter(e=>String(e.id).starts
  S.core.questions=(S.core.questions||[]).filter(q=>!fs.has(q.fileId));for(const k of Object.keys(S.core.srs||{}))if(fs.has(k.split(':')[0]))delete S.core.srs[k];
  if(!S.core.exams.length){S.core.settings.pause=[];S.core.settings.hoursOverride={};S.core.settings.hours=[null,null,null,null,null,null,null]}
  save('logs');changed();setTimeout(pdfClean,500);location.hash='#piano';toast('Esempio cancellato: ora aggiungi il tuo primo esame')}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-guide],[data-gp],[data-gx],[data-gend],[data-demo],[data-cleardemo],[data-gloss],[data-lim],[data-unpause]');if(!g)return;e.preventDefault();
- if(g.dataset.guide!=null)openGuide(0);else if(g.dataset.gp!=null)openGuide(+g.dataset.gp);else if(g.dataset.gx!=null)closeDlg();
- else if(g.dataset.gend!=null){closeDlg();if(!S.core.exams.length)location.hash='#piano'}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-guide],[data-demo],[data-cleardemo],[data-gloss],[data-lim],[data-unpause]');if(!g)return;e.preventDefault();
+ if(g.dataset.guide!=null)openGuide();
  else if(g.dataset.demo!=null)loadDemo();
  else if(g.dataset.cleardemo!=null)withUndo('Esempio cancellato',()=>abbFree(clearDemo));
  else if(g.dataset.gloss!=null)openGloss();
  else if(g.dataset.lim!=null){S.core.settings.hoursOverride=S.core.settings.hoursOverride||{};const d=g.dataset.lim;withUndo(`${fmtD(d,{weekday:'long',day:'numeric'})}: massimo 5 ore, il resto passa agli altri giorni`,()=>{S.core.settings.hoursOverride[d]=5;changed()})}
  else if(g.dataset.unpause!=null){const d=g.dataset.unpause;withUndo(`Tolta la pausa di ${fmtD(d,{weekday:'long',day:'numeric'})}`,()=>{S.core.settings.pause=(S.core.settings.pause||[]).filter(x=>x!==d);changed()})}});
-document.addEventListener('keydown',e=>{if(!$('#ov').classList.contains('on')||!$('#dlg .guide')||e.target.matches?.('input'))return;const on=GT.i;
- if(e.key==='ArrowRight'&&on<GUIDE.length-1)openGuide(on+1);if(e.key==='ArrowLeft'&&on>0)openGuide(on-1)});
 
 /* l'app può restare aperta per giorni (nel Dock): a ogni cambio di data rifà quello che farebbe all'apertura */
 let curDay=today();
-function dayCheck(){if(today()===curDay)return;const ae=document.activeElement,busy=$('#ov').classList.contains('on')||(/^(INPUT|TEXTAREA|SELECT)$/.test(ae?.tagName||'')&&!ae.closest('#ov'));if(busy)return;
+function dayCheck(){if(today()===curDay)return;const ae=document.activeElement,busy=TOUR||$('#ov').classList.contains('on')||(/^(INPUT|TEXTAREA|SELECT)$/.test(ae?.tagName||'')&&!ae.closest('#ov'));if(busy)return;
  curDay=today();cpDone=false;cpDaily();const P=S.plan.plan;if(!P||P.v!==9||P.genOn!==today())regen();bkCheck();render();nvSync();if(!abbL())toast('È un nuovo giorno: il piano è aggiornato')}
 setInterval(dayCheck,60000);addEventListener('focus',dayCheck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayCheck()});
 /* ---------- pagina d'installazione: l'app aperta nel browser, senza codice, spiega come salvarla.
@@ -4028,7 +4000,7 @@ async function accStart(){const h=location.hash.startsWith('#codice=')?decodeURI
  if(p&&!p.revoked&&!p.other){ACC=p;LOCKED=false;document.body.classList.remove('locked');boot()}else{LOCKED=true;render()}}
 function boot(){if(LOCKED){render();return}nvLoad();migrate();if(!abbDemo())abbKeep();cpDaily();const P=S.plan.plan;if(!P||P.v!==9||P.genOn!==today())regen();render();nvFoot();if(NV)nvTouch(300);else nvAuto();
  /* primo avvio: guida, una volta sola */
- let seen=null;try{seen=localStorage.getItem(GK)}catch{}if(!S.core.exams.length&&!seen)setTimeout(()=>{if(!nvLive()&&!$('#ov').classList.contains('on'))openGuide(0)},450)}
+ let seen=null;try{seen=localStorage.getItem(GK)}catch{}if(!S.core.exams.length&&!seen)setTimeout(()=>{if(!nvLive()&&!$('#ov').classList.contains('on'))openGuide()},450)}
 lsLoad();accStart();
 initStore().then(()=>{if(!LOCKED)boot()});
 
@@ -4078,7 +4050,7 @@ $('#appv').textContent='versione '+APPV;
 /* ---------- funziona senza internet ---------- */
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 /* quando arriva una versione nuova mentre l'app è aperta, si ricarica da sola (una volta) */
-if('serviceWorker' in navigator&&navigator.serviceWorker.controller){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;const busy=$('#ov').classList.contains('on')||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')||$('#askq')?.value;if(busy)toast('Nuova versione pronta: chiudi e riapri l\'app');else location.reload()})}
+if('serviceWorker' in navigator&&navigator.serviceWorker.controller){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;const busy=TOUR||$('#ov').classList.contains('on')||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')||$('#askq')?.value;if(busy)toast('Nuova versione pronta: chiudi e riapri l\'app');else location.reload()})}
 }
 </script>
 </body>
